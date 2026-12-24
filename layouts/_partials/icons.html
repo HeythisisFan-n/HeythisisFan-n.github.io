@@ -1,0 +1,5 @@
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48">
+{{ range slice 16 32 48 }}
+<link rel="icon" type="image/png" sizes="{{ . }}x{{ . }}" href="{{ printf "icons/favicon-%d.png" . | relURL }}">
+{{ end }}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "icons/apple-touch-icon.png" | relURL }}">

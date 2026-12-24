@@ -11,7 +11,7 @@
   {{ partial "head-extra.html" . }}
 </head>
 <body>
-  <header><a class="brand" href="{{ site.Home.RelPermalink }}"><b>凡</b>{{ site.Title }}</a>
+  <header><a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "icons/avatar.png" | relURL }}" width="36" height="36" alt="">{{ site.Title }}</a>
     <nav>{{ range slice "/" "/posts/" "/about/" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ if .IsHome }}首页{{ else if .IsSection }}归档{{ else }}{{ .Title }}{{ end }}</a>{{ end }}{{ end }}
     <a href="{{ "index.xml" | relURL }}">RSS</a></nav>
   </header>
