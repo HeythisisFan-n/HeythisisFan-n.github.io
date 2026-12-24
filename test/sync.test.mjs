@@ -23,7 +23,10 @@ test('已发表列表、历史导入、草稿增量写入与冲突保护', async
     const body = Buffer.concat(chunks).toString()
     let data
     if (path === 'stable_token') data = {access_token:'dummy',expires_in:7200}
-    else if (path.endsWith('/batchget')) {
+    else if (path === 'material/batchget_material') {
+      const item = [{media_id:'material',content:{create_time:1700000000,news_item:[article,{title:'empty',content:''}]}}]
+      data = {item,total_count:1,item_count:1}
+    } else if (path.endsWith('/batchget')) {
       const item = path.startsWith('draft') ? drafts : published
       data = {item,total_count:item.length,item_count:item.length}
     } else if (path === 'material/add_material') data = {media_id:'cover'}
@@ -73,4 +76,10 @@ test('已发表列表、历史导入、草稿增量写入与冲突保护', async
   article.content = '再次更新'
   await assert.rejects(run('pull'),/双端冲突/)
   assert.match(readFileSync(path,'utf8'),/本地修改/)
+  await run('catalog')
+  const catalog = JSON.parse(readFileSync(join(cwd,'.wechat/catalog.json')))
+  assert.deepEqual(catalog.map(a=>a.hasBody),[true,false])
+  writeFileSync(join(cwd,'.wechat/materials.json'),JSON.stringify([catalog[0].id]))
+  await run('pull')
+  assert.equal(readdirSync(posts).length,3)
 })

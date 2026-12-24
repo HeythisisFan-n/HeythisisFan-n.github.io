@@ -3,6 +3,7 @@ title = 'Fan 的笔记'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
+timeZone = 'Asia/Shanghai'
 enableRobotsTXT = true
 summaryLength = 96
 [taxonomies]

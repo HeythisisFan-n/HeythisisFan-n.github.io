@@ -36,12 +36,34 @@ function wx(...args) {
 function list(kind) {
   const items = []
   for (;;) {
-    const page = wx(kind,'list','--offset',String(items.length),'--count','20','--no-content=false')
+    const flags = kind === 'asset' ? ['--type','news'] : ['--no-content=false']
+    const page = wx(kind,'list','--offset',String(items.length),'--count','20',...flags)
     if (!Array.isArray(page.item) && page.total_count !== 0) throw Error('列表格式异常')
     items.push(...(page.item || []))
     if (items.length >= page.total_count) return items
     if (!page.item?.length || !Number.isInteger(page.total_count)) throw Error('微信分页不完整')
   }
+}
+
+async function materials(review) {
+  const entries = list('asset').flatMap(row => row.content.news_item.map((article,i) => ({
+    article_id: hash(`${row.media_id}:${i}`),
+    content: {...row.content,news_item:[article]}
+  })))
+  const allowFile = `${dir}/materials.json`
+  if (review) {
+    const catalog = entries.map(({article_id,content}) => ({
+      id:article_id,title:content.news_item[0].title,hasBody:Boolean(content.news_item[0].content?.trim())
+    }))
+    writeFileSync(`${dir}/catalog.json`, JSON.stringify(catalog,null,2))
+    console.log('图文素材',catalog.length,'非空正文',catalog.filter(a=>a.hasBody).length)
+    return
+  }
+  const approved = new Set(JSON.parse(read(allowFile)))
+  const selected = entries.filter(a=>approved.has(a.article_id) && a.content.news_item[0].content?.trim())
+  if (selected.length !== approved.size) throw Error('已批准的素材缺失或为空，请重新审核')
+  console.log('同步已批准素材',selected.length,'跳过',entries.length-selected.length)
+  await pull(selected)
 }
 
 async function localImage(src, folder) {
@@ -192,13 +214,25 @@ async function run() {
     return pull(data.data?.item || data.item || data)
   }
   if (cmd === 'preview') return push(false)
-  if (!['check','pull','push','sync'].includes(cmd)) throw Error('用法：npm run wx -- check|pull|import <file>|preview|push|sync')
+  if (!['catalog','check','pull','push','sync'].includes(cmd)) throw Error('用法：npm run wx -- catalog|check|pull|import <file>|preview|push|sync')
   if (!app || !process.env.WECHAT_MP_CLI_APP_SECRET) throw Error('请先在本机 .env 中配置公众号 AppID 和 AppSecret')
   if (cmd === 'check') {
-    for (const kind of ['publish','draft']) console.log(kind,wx(kind,'list','--count','1').total_count)
+    for (const kind of ['draft','asset','publish']) {
+      try {
+        const flags = kind === 'asset' ? ['--type','news'] : []
+        console.log(kind,wx(kind,'list','--count','1',...flags).total_count)
+      } catch(error) {
+        console.error(kind,error.message)
+        process.exitCode = 1
+      }
+    }
     return
   }
-  if (cmd !== 'push') await pull(list('publish'))
+  if (cmd === 'catalog') return materials(true)
+  if (cmd !== 'push') {
+    if (existsSync(`${dir}/materials.json`)) await materials(false)
+    else await pull(list('publish'))
+  }
   if (cmd !== 'pull') push(true)
 }
 run().catch(error => { console.error(error.message); process.exitCode = 1 })

@@ -35,7 +35,15 @@ npm run dev
 
 `pull` 按每页 20 组读取接口可见的已发表图文，按 `article_id` 与图文序号生成稳定目录 `content/posts/wx-…/`。HTML 转为 Markdown，微信 CDN 正文图片和封面保存到文章目录。请核对文章数、日期、链接和图片，尤其是视频、小程序卡片、复杂表格和排版；接口可见范围可能小于后台全部历史消息。遇到缺图或异常数据先修复后重跑。
 
-没有读取接口权限时，可以导入自己已获授权的 JSON 导出：
+### 已发表列表报 48001 时
+
+[微信发布接口权限说明](https://developers.weixin.qq.com/doc/subscription/guide/product/publish.html)：自 2025 年 7 月起部分账号不再有发布接口权限。`check` 分别显示草稿箱 `draft`、永久图文素材 `asset` 和已发表列表 `publish` 的结果，任一无权限时退出码非零。若 `asset` 可用，按下列步骤选择性导入：
+
+1. `npm run wx -- catalog` 生成 `.wechat/catalog.json`，仅在本机列出素材编号、标题和是否有正文。
+2. 确认素材可公开后，将选定的 `id` 字符串写为 JSON 数组保存到 `.wechat/materials.json`，例如 `["编号一","编号二"]`。空正文不能入选。素材库可能包含未发表内容，逐篇核对。
+3. 该文件存在时，`pull`、`sync`、`release` 改为只读取清单内的图文素材。新增素材需重新生成目录并人工追加编号。备份清单；切换到已发表列表前先核对重复文章。素材日期取创建时间，微信链接可能仅供预览。素材库无法覆盖所有历史发表记录，尤其是新版后台发表的文章。
+
+还可以导入自己已获授权的 JSON 导出：
 
 ```sh
 npm run wx -- import .wechat/export.json
