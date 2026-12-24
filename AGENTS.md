@@ -12,9 +12,9 @@
 | 任务 | 首先查看 | 验证 |
 | --- | --- | --- |
 | 写作、配图、历史文章 | `content/posts/<slug>/index.md`、`archetypes/default.md` | `npm run dev`、`npm run wx -- preview` |
-| 首页、归档、文章页 | `layouts/home.html`、`list.html`、`single.html`、`baseof.html` | `npm run build`，检查窄屏、内链与 RSS |
-| 剪贴簿预览 | `shiyi.toml`、`themes/shiyi/` | `npm run build:shiyi`、`npm run shiyi`；切换默认主题前先确认 |
-| 组件、HTML 扩展、配色 | `layouts/_partials/`、`layouts/shortcodes/`、`assets/site.css` | 预览组件与正文，避免启用全局 unsafe |
+| 首页、归档、文章页 | `themes/shiyi/layouts/` 下的 `home.html`、`list.html`、`single.html`、`baseof.html` | `npm run build`，检查窄屏、内链与 RSS |
+| 默认主题与相册 | `hugo.toml`、`themes/shiyi/data/scrapbook.toml` | `npm run shiyi`；移动或删除文章前检查相册引用 |
+| 组件、HTML 扩展、配色 | `themes/shiyi/layouts/_partials/`、`layouts/shortcodes/`、`themes/shiyi/assets/shiyi.css` | 预览组件与正文，避免启用全局 unsafe |
 | 站点元数据、域名 | `hugo.toml`、`content/about/` | 检查 canonical、RSS 和微信原文 URL |
 | 公众号接口、导入、去重 | `scripts/wechat.mjs`、`wechat.toml`、`layouts/home.json` | `npm ci --ignore-scripts`、`npm test`、`npm run wx -- preview` |
 | 发布与 CI | `scripts/release.mjs`、`.github/workflows/pages.yml` | `npm run build`、`gh run list` |

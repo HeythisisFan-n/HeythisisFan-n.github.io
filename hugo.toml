@@ -1,5 +1,6 @@
 baseURL = 'https://heythisisfan-n.github.io/'
-title = 'Fan 的笔记'
+theme = 'shiyi'
+title = '时以的剪贴簿'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
@@ -9,4 +10,10 @@ summaryLength = 96
 [taxonomies]
 tag = 'tags'
 [params]
-description = '记录技术、阅读和生活里的思考。'
+description = '收集生活里的照片、日记和小小的心事。'
+
+# HTML 由主题提供，保留共享图标、短代码和微信导出模板。
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+includeFiles = ["home.json", "shortcodes/**", "_partials/icons.html"]

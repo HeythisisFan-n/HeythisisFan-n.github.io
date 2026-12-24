@@ -7,8 +7,8 @@
   },
   "scripts": {
     "dev": "hugo server -D",
-    "shiyi": "hugo server --config hugo.toml,shiyi.toml --port 1314 --disableFastRender",
-    "build:shiyi": "hugo --config hugo.toml,shiyi.toml --destination .preview/shiyi --minify --panicOnWarning",
+    "shiyi": "hugo server --port 1314 --disableFastRender",
+    "build:shiyi": "hugo --destination .preview/shiyi --minify --panicOnWarning",
     "build": "hugo --minify --gc --panicOnWarning",
     "release": "node --env-file-if-exists=.env scripts/release.mjs",
     "wx": "node --env-file-if-exists=.env scripts/wechat.mjs",

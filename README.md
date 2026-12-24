@@ -1,8 +1,8 @@
-# Fan 的笔记
+# 时以的剪贴簿
 
 [网站](https://heythisisfan-n.github.io/) · [归档](https://heythisisfan-n.github.io/posts/) · [RSS](https://heythisisfan-n.github.io/index.xml) · [构建记录](https://github.com/HeythisisFan-n/HeythisisFan-n.github.io/actions)
 
-Hugo 生成静态站点，GitHub Actions 将 `main` 部署到 GitHub Pages。站点直接使用仓库里的 HTML 和 CSS，没有主题依赖。微信同步在有公众号权限的本地电脑上运行。
+Hugo 使用仓库内的 `themes/shiyi/` 主题生成静态站点，GitHub Actions 将 `main` 部署到 GitHub Pages。微信同步在有公众号权限的本地电脑上运行。
 
 ## 工具与安装
 
@@ -105,16 +105,16 @@ npm run release
 
 两套页面共用同一组头像和图标。更换头像时将方形原图存为 `.local/avatar.jpg`，在 Windows PowerShell 执行 `powershell -NoProfile -File scripts/icons.ps1`。脚本按当前照片的人脸位置裁切，可通过 `-CenterX`、`-CenterY` 调整中心（相对宽高，默认 `0.46`、`0.4`）。仅提交 `static/` 下的衍生图片，正常 Hugo 构建不需要原图。
 
-### 「时以的剪贴簿」本地主题预览
+### 默认主题「时以的剪贴簿」
 
-运行 `npm run shiyi`，打开 http://localhost:1314/ 。`npm run build:shiyi` 将独立预览输出到 `.preview/shiyi/`。这两条命令使用 `shiyi.toml`，不会更改默认站点、微信同步或 Pages 发布配置。
+本地与 Pages 共用 `hugo.toml`。运行 `npm run shiyi` 可在 http://localhost:1314/ 预览公开内容，`npm run build:shiyi` 将独立构建输出到 `.preview/shiyi/`。
 
 - `themes/shiyi/data/scrapbook.toml`：修改手写标题、便笺和相册。每项 `post` 是 `content/posts/` 下的目录名，`file` 为该文章中的图片文件名，`caption` 为照片标题。引用的文章须已公开。第一项是首页首图。
 - `themes/shiyi/layouts/home.html`：首页拼贴；`layouts/_partials/stickers.html`（主题内）：内联 SVG 插画。样式和翻页交互在主题的 `assets/shiyi.css` 与 `assets/shiyi.js` 中。
-- 主题内置的 `content/photos/index.md` 仅在预览时添加相册页。字体 Caveat、Caveat Brush 来自 Google Fonts，附带 SIL OFL 许可，均从本地加载。
+- 主题内置的 `content/photos/index.md` 提供[相册页](https://heythisisfan-n.github.io/photos/)。字体 Caveat、Caveat Brush 来自 Google Fonts，附带 SIL OFL 许可，均从本地加载。
 
-### 默认站点
+### 模板与发布
 
-`hugo.toml` 管站点名称、语言与域名；`layouts/baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分别管首页、列表和正文。`layouts/_partials/` 存放可替换组件，`assets/site.css` 管样式。新增 `layouts/shortcodes/*.html` 可插入自定义 HTML，例如 `{{< note >}}提示文字{{< /note >}}`。保持全局原始 HTML 执行关闭。接入主题时检查同名模板覆盖，保留微信用的 `layouts/home.json` 和 `wechat.toml`。
+在 `themes/shiyi/layouts/` 中，`baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分别管首页、列表和正文。根目录 `layouts/` 仅挂载共享图标、微信导出模板 `home.json` 和短代码。新增 `layouts/shortcodes/*.html` 可插入自定义 HTML，例如 `{{< note >}}提示文字{{< /note >}}`。保持全局原始 HTML 执行关闭。
 
 Pages 的 Source 选 **GitHub Actions**。工作流见 `.github/workflows/pages.yml`，PR 只构建，`main` 推送后部署 `public/`。`gh run list --workflow pages.yml` 查看记录，`gh run view <ID> --log-failed` 排错。首次用 gh 推送工作流需要 `workflow` 权限。

@@ -10,7 +10,8 @@ import { promisify } from 'node:util'
 test('已发表列表、历史导入、草稿增量写入与冲突保护', async t => {
   const cwd = mkdtempSync(join(tmpdir(),'fan-blog-'))
   t.after(() => rmSync(cwd,{recursive:true,force:true}))
-  for (const file of ['hugo.toml','wechat.toml','layouts','assets'])
+  // 只加载主题模板，隔离依赖真实文章的相册内容。
+  for (const file of ['hugo.toml','wechat.toml','layouts','assets','themes/shiyi/layouts','themes/shiyi/assets'])
     cpSync(file,join(cwd,file),{recursive:true})
   const article = {title:'旧文',content:'<p>正文</p>',url:'https://mp.weixin.qq.com/s/example'}
   const published = [{article_id:'one',content:{create_time:1700000000,news_item:[article]}}]
