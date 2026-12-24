@@ -1,0 +1,11 @@
+baseURL = 'https://heythisisfan-n.github.io/'
+title = 'Fan 的笔记'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+enableRobotsTXT = true
+summaryLength = 96
+[taxonomies]
+tag = 'tags'
+[params]
+description = '记录技术、阅读和生活里的思考。'

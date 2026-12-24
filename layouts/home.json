@@ -1,0 +1,5 @@
+{{- $posts := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $posts = $posts | append (dict "title" .Title "url" .Permalink "html" .Content "path" .File.Path "cover" .Params.cover "id" .Params.wechat_id "original" .Params.wechat_hash) -}}
+{{- end -}}
+{{- $posts | jsonify -}}

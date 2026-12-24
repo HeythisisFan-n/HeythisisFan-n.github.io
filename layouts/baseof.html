@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ partial "head-extra.html" . }}
+</head>
+<body>
+  <header><a class="brand" href="{{ site.Home.RelPermalink }}"><b>凡</b>{{ site.Title }}</a>
+    <nav>{{ range slice "/" "/posts/" "/about/" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ if .IsHome }}首页{{ else if .IsSection }}归档{{ else }}{{ .Title }}{{ end }}</a>{{ end }}{{ end }}
+    <a href="{{ "index.xml" | relURL }}">RSS</a></nav>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer>© {{ now.Year }} Fan <a href="https://github.com/HeythisisFan-n">GitHub ↗</a></footer>
+</body>
+</html>

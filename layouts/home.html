@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="intro">
+  <div><small>FAN’S JOURNAL</small><h1>你好，我是 Fan。</h1><p>{{ site.Params.description }}</p></div>
+  {{ partial "landscape.html" . }}
+</section>
+<div class="line"><h2>最近更新</h2><a href="{{ "posts/" | relURL }}">全部文章 →</a></div>
+{{ partial "entries.html" (first 8 (where site.RegularPages "Section" "posts")) }}
+{{ end }}

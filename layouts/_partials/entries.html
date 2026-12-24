@@ -1,0 +1,5 @@
+{{ range . }}
+<a class="entry" href="{{ .RelPermalink }}"><time>{{ .Date.Format "2006.01.02" }}</time><strong>{{ .Title }}</strong><span>↗</span></a>
+{{ else }}
+<p class="empty">还没有文章。<a href="{{ "index.xml" | relURL }}">订阅 RSS</a>，在第一篇发布时收到更新。</p>
+{{ end }}
