@@ -2,10 +2,18 @@
 
 先读 README 的对应章节，执行 `git status --short`。保护未提交修改；所有命令从仓库根目录运行。
 
+## 长期规范
+
+- 用户提出的持久性项目规范，必须在当次任务中主动合并至根目录 `AGENTS.md`；先查重，更新过时条目，并同步 README 的相关操作与示例。不要将一次性授权、临时状态或秘密写成长期规则。
+- 所有 Git 提交（含文档、文章、合并、回滚）使用英文 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)，格式为 `type(scope): description`，scope 可省略，破坏性变更在冒号前加 `!` 或使用 `BREAKING CHANGE:`。标题、正文、尾注均用英文；标题以动词原形开头，例如 `feat(blog): add profile icons`。本地启用 `git config --local core.hooksPath .githooks`；钩子只检查格式与明显的非英文内容，提交者仍需检查语义。
+- 强制推送必须有当次明确授权，先备份并核对远端，使用指定期望提交的 `--force-with-lease`，远端有意外变化时停止。
+- 头像原图放在被忽略的 `.local/avatar.jpg`，禁止上传原图。用 `scripts/icons.ps1` 生成去除原始元数据的 `static/icons/` 和 `static/favicon.ico`，两个主题共享 `layouts/_partials/icons.html`；更换后检查小尺寸裁切和两套构建输出。
+
 | 任务 | 首先查看 | 验证 |
 | --- | --- | --- |
 | 写作、配图、历史文章 | `content/posts/<slug>/index.md`、`archetypes/default.md` | `npm run dev`、`npm run wx -- preview` |
 | 首页、归档、文章页 | `layouts/home.html`、`list.html`、`single.html`、`baseof.html` | `npm run build`，检查窄屏、内链与 RSS |
+| 剪贴簿预览 | `shiyi.toml`、`themes/shiyi/` | `npm run build:shiyi`、`npm run shiyi`；切换默认主题前先确认 |
 | 组件、HTML 扩展、配色 | `layouts/_partials/`、`layouts/shortcodes/`、`assets/site.css` | 预览组件与正文，避免启用全局 unsafe |
 | 站点元数据、域名 | `hugo.toml`、`content/about/` | 检查 canonical、RSS 和微信原文 URL |
 | 公众号接口、导入、去重 | `scripts/wechat.mjs`、`wechat.toml`、`layouts/home.json` | `npm ci --ignore-scripts`、`npm test`、`npm run wx -- preview` |

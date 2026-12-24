@@ -1,4 +1,6 @@
 /public/
+/.preview/
+/.local/
 /resources/
 /.hugo_build.lock
 /node_modules/
