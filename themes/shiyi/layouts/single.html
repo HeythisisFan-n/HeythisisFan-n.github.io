@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article>
+  {{ if eq .Section "about" }}<img class="avatar" src="{{ "icons/avatar.png" | relURL }}" width="108" height="108" alt="时以的头像">{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Section "posts" }}<time>{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{ with .Params.wechat_url }}<a href="{{ . }}">阅读公众号原文 ↗</a>{{ end }}
+</article>
+{{ end }}

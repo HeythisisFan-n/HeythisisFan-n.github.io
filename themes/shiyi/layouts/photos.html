@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<div class="photos">
+{{ range site.Data.scrapbook.photos }}
+  {{ $page := site.GetPage (printf "/posts/%s" .post) }}
+  {{ $image := $page.Resources.GetMatch .file }}
+  <a href="{{ $page.RelPermalink }}"><img src="{{ $image.RelPermalink }}" loading="lazy" alt="{{ .caption }}">{{ .caption }}</a>
+{{ end }}
+</div>
+{{ end }}

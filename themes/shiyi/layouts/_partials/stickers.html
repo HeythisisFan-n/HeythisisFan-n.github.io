@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="pencil" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="3" result="rough"/>
+    <feDisplacementMap in="SourceGraphic" in2="rough" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="4" result="grain"/>
+    <feComposite in="grain" in2="ink" operator="in" result="dust"/>
+    <feBlend in="dust" in2="ink" mode="soft-light"/>
+  </filter>
+  <linearGradient id="blue" x2=".7" y2="1"><stop stop-color="#58b3d3"/><stop offset="1" stop-color="#204f75"/></linearGradient>
+  <radialGradient id="gold"><stop stop-color="#ffcd47"/><stop offset=".75" stop-color="#ef9c22"/><stop offset="1" stop-color="#bb6517"/></radialGradient>
+  <g id="spark" fill="#df7929" filter="url(#pencil)">
+    <path d="M40 4L44 32 69 20 50 40 76 51 47 48 44 77 36 50 10 65 29 42 4 31 33 34Z"/>
+  </g>
+  <g id="wing">
+    <path fill="#352d28" d="M59 56Q16 100 10 39Q-9 -1 15 5Q44 10 59 50Q90 73 59 56M58 55Q24 43 15 62Q9 86 35 91Q51 98 58 55" stroke="white" stroke-width="5"/>
+    <path fill="#352d28" d="M59 56Q18 100 10 39Q-9 -1 15 5Q44 10 59 50L58 55Q24 43 15 62Q9 86 35 91Q51 98 58 55"/>
+    <path fill="url(#blue)" stroke="#252f37" d="M55 49Q37 15 14 13Q19 31 55 49M54 51Q22 36 12 23Q12 34 24 42ZM51 52L16 40Q21 55 51 52M55 55Q26 51 23 61Q20 75 33 82Q44 88 55 55"/>
+    <path stroke="#2a383b" fill="none" d="M52 56L22 65M29 80L53 55L39 85M53 48L30 20M54 49L16 18"/>
+    <g fill="#fff2ce">{{ range slice (slice 9 13) (slice 11 20) (slice 16 10) (slice 10 30) (slice 14 39) (slice 18 48) (slice 20 68) (slice 24 77) (slice 30 84) (slice 39 87) (slice 46 82) }}<circle cx="{{ index . 0 }}" cy="{{ index . 1 }}" r="1.7"/>{{ end }}</g>
+  </g>
+  <g id="butterfly" filter="url(#pencil)">
+    <use href="#wing"/><use href="#wing" transform="translate(120 0) scale(-1 1)"/>
+    <ellipse cx="60" cy="57" rx="4" ry="23" fill="#332019"/>
+    <path d="M60 40Q55 21 48 18M60 40Q63 19 73 14" fill="none" stroke="#38291e" stroke-width="1.8"/>
+  </g>
+  <g id="daisy" filter="url(#pencil)">
+    {{ range seq 20 }}<g transform="rotate({{ mul 18 . }} 55 55)">
+      <path fill="#fffef5" stroke="#d9ceb7" d="M54 52Q37 6 51 3Q70 -2 57 52Z"/>
+      <path d="M55 50L53 11L57 28Z" fill="#e9ddc7"/>
+    </g>{{ end }}
+    <circle cx="55" cy="55" r="18" fill="url(#gold)" stroke="#d88711" stroke-width="2" stroke-dasharray="1 2"/>
+    <circle cx="55" cy="55" r="11" stroke="#c27521" stroke-dasharray="1 3" fill="none"/>
+  </g>
+  <g id="sprig" filter="url(#pencil)">
+    <path d="M22 118Q54 76 53 22M45 73L78 41M40 86L20 58" stroke="#596639" stroke-width="3" fill="none"/>
+    <path d="M39 90Q61 63 90 75Q70 96 39 90M34 99Q4 94 7 62Q34 73 34 99M51 49Q20 43 24 15Q49 19 51 49" fill="#737944"/>
+    {{ range slice (slice 55 20) (slice 78 40) (slice 20 59) }}<g transform="translate({{ index . 0 }} {{ index . 1 }})">
+      {{ range seq 6 }}<ellipse rx="7" ry="10" cy="9" transform="rotate({{ mul 60 . }})" fill="#b7442a"/>{{ end }}
+      <circle r="6" fill="#f6b633"/>
+    </g>{{ end }}
+  </g>
+  <g id="cat" stroke="#633e27" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" filter="url(#pencil)">
+    <path fill="#df923b" d="M15 77Q8 42 21 8L46 29Q60 25 76 30L103 7Q111 43 105 77Z"/>
+    <path fill="#ffc099" stroke="none" d="M21 38L24 18L37 31M83 32L99 17L101 39"/>
+    <path fill="#9f5725" stroke="none" d="M48 29L54 42L54 28M58 28L64 45L67 28M71 29L72 41L78 30M15 44L30 51L14 51M106 44L92 52L106 50"/>
+    <path fill="#fff2d5" stroke="none" d="M33 76Q46 46 60 57Q75 46 89 76"/>
+    <path fill="none" d="M40 53v4M80 53v4M53 64q4 6 7-2q5 8 8 1M6 56L26 61M5 67L24 66M94 60L114 55M95 66L115 67"/>
+    <path d="M57 59H63L60 62Z"/>
+    {{ range slice 14 81 }}<g transform="translate({{ . }} 0)">
+      <path fill="#fff0d8" d="M0 78C-3 58 26 59 25 78Q22 91 5 86Z"/><path d="M9 78V85M16 78V85" stroke-width="2"/>
+    </g>{{ end }}
+  </g>
+  <g id="mirror" filter="url(#pencil)" transform="rotate(-10 50 50)" stroke="#73462b" stroke-width="3" stroke-linejoin="round">
+    <path fill="#9d693c" d="M20 8H82V90H18Z"/><path fill="#eeca86" d="M15 6H77V86H15Z"/>
+    <path fill="#bcd3d0" d="M23 14H69V78H23Z"/>
+    <path fill="#fff7df" stroke="none" d="M25 59L67 17V29L25 71M25 49L57 16H62L25 54"/>
+    <use href="#daisy" transform="translate(58 -3) scale(.32)"/>
+    <use href="#sprig" transform="translate(1 48) scale(.42)"/>
+  </g>
+  <g id="book" filter="url(#pencil)" transform="rotate(-13 50 50)" stroke="#70391f" stroke-width="3" stroke-linejoin="round">
+    <path d="M21 13L81 9V88H24Q15 86 16 80V21Z" fill="#a54824"/>
+    <path d="M23 11L81 9L77 18L21 22Q16 17 23 11Z" fill="#fff2c5"/>
+    <path d="M16 18Q16 22 26 20L75 16V81L24 86Q17 86 16 81Z" fill="#c6582b"/>
+    <path d="M25 22V83M69 17V81" stroke="#f19855"/>
+    <path d="M33 35L64 33V51L33 54Z" fill="#fff1c5" stroke-width="2"/>
+    <path d="M38 41L58 39M38 47L54 45" stroke-width="1.5"/>
+    <path fill="#988644" d="M55 83V97L60 92L65 96V82Z" stroke-width="1.5"/>
+  </g>
+  <g id="camera" filter="url(#pencil)" transform="rotate(8 50 50)" stroke="#422f22" stroke-width="3">
+    <path fill="#d8b07a" d="M8 36L11 24H33L38 15H62L69 24H92V71L86 80H9Z"/>
+    <rect x="6" y="31" width="84" height="49" rx="6" fill="#59766b"/>
+    <path fill="#f2d29a" d="M6 32H90V46H6Z"/>
+    <circle cx="49" cy="56" r="23" fill="#efc686"/><circle cx="49" cy="56" r="17" fill="#363931"/>
+    <circle cx="49" cy="56" r="11" fill="#567e80"/><circle cx="43" cy="51" r="5" stroke="none" fill="#fffacd"/>
+    <rect x="69" y="36" width="15" height="6" fill="#b1d9dd" stroke-width="2"/>
+    <circle cx="16" cy="55" r="4" fill="#ee7944"/>
+  </g>
+  <g id="dice" filter="url(#pencil)" transform="rotate(12 50 50)" stroke="#803525" stroke-width="3" stroke-linejoin="round">
+    <path fill="#c44d32" d="M11 32L54 12L88 28V70L46 92L11 74Z"/>
+    <path fill="#e77148" d="M11 32L46 49V92L11 74Z"/>
+    <path fill="#ffa37b" d="M11 32L54 12L88 28L46 49Z"/>
+    <g fill="#fff3ca" stroke="none"><ellipse cx="50" cy="30" rx="7" ry="4"/>
+    {{ range slice (slice 20 48) (slice 37 76) (slice 57 56) (slice 78 44) (slice 67 61) (slice 57 78) (slice 78 66) }}<circle cx="{{ index . 0 }}" cy="{{ index . 1 }}" r="4.6"/>{{ end }}</g>
+  </g>
+  <g id="mail" filter="url(#pencil)" stroke="#663922" stroke-width="3" stroke-linejoin="round" transform="rotate(-9 50 50)">
+    <path fill="#ffdfa6" d="M6 29L91 24L94 81L8 84Z"/>
+    <path fill="#fff0c2" d="M8 83L48 46L93 80ZM6 28L50 62L91 24Z"/>
+    <path d="M50 50C36 34 22 54 51 71C79 52 62 35 50 50" fill="#d94b30" stroke-width="2"/>
+    <path d="M70 18L78 4M78 20L94 12M61 17V8" stroke="#eb8e20" stroke-width="5"/>
+  </g>
+</defs>
+</svg>

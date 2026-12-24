@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $book := site.Data.scrapbook }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+<div class="desk">
+  <div class="title">
+    <h1>{{ $book.heading }}</h1>
+    <div>{{ site.Title }}</div>
+    <svg class="spark" aria-hidden="true" viewBox="0 0 80 80"><use href="#spark"/></svg>
+  </div>
+  <aside class="note">
+    <h2>Dear diary,</h2>
+    <p>{{ $book.note }}<br>{{ $book.line }}</p>
+    <span aria-hidden="true">♡</span>
+    <svg class="butterfly" aria-hidden="true" viewBox="0 0 120 100"><use href="#butterfly"/></svg>
+  </aside>
+  <section class="updates">
+    <svg aria-hidden="true" class="peeking" viewBox="0 0 120 92"><use href="#cat"/></svg>
+    <h2><b>✳</b> Updates <b>✳</b></h2>
+    {{ range first 5 $posts }}
+    <a class="update" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "06.01.02" }}</time><span>{{ .Title }}</span></a>
+    {{ end }}
+    <a class="all" href="{{ "posts/" | relURL }}">全部日记 <span>→</span></a>
+    <svg class="sprig" aria-hidden="true" viewBox="0 0 100 120"><use href="#sprig"/></svg>
+  </section>
+  <section class="frame" aria-label="照片手记" aria-roledescription="轮播">
+    <div class="stamp" aria-hidden="true">✈<small>AIR MAIL</small></div>
+    <div class="print">
+      {{ range $i,$item := $book.photos }}
+        {{ $page := site.GetPage (printf "/posts/%s" .post) }}
+        {{ $image := $page.Resources.GetMatch .file }}
+        <a class="slide" href="{{ $page.RelPermalink }}" {{ if $i }}hidden{{ end }}>
+          <img src="{{ $image.RelPermalink }}" alt="{{ .caption }}" {{ if $i }}loading="lazy"{{ end }}>
+          <span>{{ .caption }} · {{ $page.Title }}</span>
+        </a>
+      {{ end }}
+      <div class="turn">
+        <button aria-label="上一张" data-step="-1">←</button>
+        <output aria-live="polite">01 / {{ printf "%02d" (len $book.photos) }}</output>
+        <button aria-label="下一张" data-step="1">→</button>
+      </div>
+    </div>
+    <svg class="daisy" aria-hidden="true" viewBox="0 0 110 110"><use href="#daisy"/></svg>
+  </section>
+</div>
+<nav class="shortcuts" aria-label="手帐入口">
+  {{ $urls := slice }}{{ range $posts }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+  {{ range slice (slice "mirror" "about/" "关于我") (slice "book" "posts/" "日记本") (slice "camera" "photos/" "相册") (slice "dice" "posts/" "随机一篇") (slice "mail" "index.xml" "订阅 RSS") }}
+  <a href="{{ index . 1 | relURL }}" {{ if eq (index . 0) "dice" }}data-random="{{ $urls | jsonify }}"{{ end }}>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#{{ index . 0 }}"/></svg>
+    {{ index . 2 }}
+  </a>
+  {{ end }}
+</nav>
+{{ end }}

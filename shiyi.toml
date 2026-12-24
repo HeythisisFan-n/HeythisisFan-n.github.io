@@ -1,0 +1,10 @@
+theme = "shiyi"
+title = "时以的剪贴簿"
+[params]
+description = "收集生活里的照片、日记和小小的心事。"
+
+# 仅在预览时让主题接手 HTML，继续使用项目的短代码和微信导出模板。
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+includeFiles = ["home.json", "shortcodes/**", "_partials/icons.html"]

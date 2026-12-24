@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ partial "icons.html" . }}
+  <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}">
+  {{ with resources.Get "shiyi.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "shiyi.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+{{ partial "stickers.html" . }}
+<header><nav aria-label="主导航">
+  <a href="{{ site.Home.RelPermalink }}" aria-label="首页">Home</a><i>✦</i>
+  <a href="{{ "posts/" | relURL }}" aria-label="文章归档">Journal</a><i>✦</i>
+  <a href="{{ "photos/" | relURL }}" aria-label="相册">Photos</a><i>✦</i>
+  <a href="{{ "about/" | relURL }}" aria-label="关于我">About</a><i>✦</i>
+  <a href="{{ "index.xml" | relURL }}">RSS</a>
+</nav></header>
+<main {{ if not .IsHome }}class="sheet"{{ end }}>{{ block "main" . }}{{ end }}</main>
+<footer>✧ &nbsp; © {{ now.Year }} Shiyi &nbsp; · &nbsp; <a href="https://github.com/HeythisisFan-n">GitHub</a> &nbsp; ✧</footer>
+</body></html>

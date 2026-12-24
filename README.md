@@ -15,6 +15,7 @@ Hugo 生成静态站点，GitHub Actions 将 `main` 部署到 GitHub Pages。站
 
 ```sh
 npm ci --ignore-scripts
+git config --local core.hooksPath .githooks
 npm run dev
 ```
 
@@ -62,7 +63,7 @@ npm run wx -- import .wechat/export.json
 ```sh
 git add content/posts
 git diff --cached --stat
-git commit -m "导入公众号历史文章"
+git commit -m "feat(posts): import articles from WeChat"
 npm run release
 ```
 
@@ -77,7 +78,7 @@ hugo new content posts/my-first-note/index.md
 ```sh
 npm run wx -- preview
 git add content/posts/my-first-note
-git commit -m "发布新文章"
+git commit -m "feat(posts): publish my first note"
 npm run release
 ```
 
@@ -99,6 +100,20 @@ npm run release
 - 微信报 `40164` 通常需检查 IP 白名单，`48001` 需检查接口授权。不要把 `.env` 放进 Actions 或公开日志。GitHub 托管的 runner 出口地址会变化，因此微信写入保留在本地发布命令中。
 
 ## 自定义与部署
+
+项目规范统一维护在 [AGENTS.md](AGENTS.md)。所有提交使用英文 Conventional Commits；启用上述 Git 钩子后，提交时会检查标题格式和中文字符。
+
+两套页面共用同一组头像和图标。更换头像时将方形原图存为 `.local/avatar.jpg`，在 Windows PowerShell 执行 `powershell -NoProfile -File scripts/icons.ps1`。脚本按当前照片的人脸位置裁切，可通过 `-CenterX`、`-CenterY` 调整中心（相对宽高，默认 `0.46`、`0.4`）。仅提交 `static/` 下的衍生图片，正常 Hugo 构建不需要原图。
+
+### 「时以的剪贴簿」本地主题预览
+
+运行 `npm run shiyi`，打开 http://localhost:1314/ 。`npm run build:shiyi` 将独立预览输出到 `.preview/shiyi/`。这两条命令使用 `shiyi.toml`，不会更改默认站点、微信同步或 Pages 发布配置。
+
+- `themes/shiyi/data/scrapbook.toml`：修改手写标题、便笺和相册。每项 `post` 是 `content/posts/` 下的目录名，`file` 为该文章中的图片文件名，`caption` 为照片标题。引用的文章须已公开。第一项是首页首图。
+- `themes/shiyi/layouts/home.html`：首页拼贴；`layouts/_partials/stickers.html`（主题内）：内联 SVG 插画。样式和翻页交互在主题的 `assets/shiyi.css` 与 `assets/shiyi.js` 中。
+- 主题内置的 `content/photos/index.md` 仅在预览时添加相册页。字体 Caveat、Caveat Brush 来自 Google Fonts，附带 SIL OFL 许可，均从本地加载。
+
+### 默认站点
 
 `hugo.toml` 管站点名称、语言与域名；`layouts/baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分别管首页、列表和正文。`layouts/_partials/` 存放可替换组件，`assets/site.css` 管样式。新增 `layouts/shortcodes/*.html` 可插入自定义 HTML，例如 `{{< note >}}提示文字{{< /note >}}`。保持全局原始 HTML 执行关闭。接入主题时检查同名模板覆盖，保留微信用的 `layouts/home.json` 和 `wechat.toml`。
 

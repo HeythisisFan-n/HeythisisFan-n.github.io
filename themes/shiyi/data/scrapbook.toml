@@ -1,0 +1,28 @@
+heading = "Shiyi’s Scrapbook"
+note = "欢迎来到时以的温暖世界！"
+line = "在这里，收集一些平凡日子里的欢喜。"
+
+[[photos]]
+post = "wx-6cfe75e9f66f6bc3112a"
+file = "1085ec3907d7420faeca.jpg"
+caption = "开往夏天的小巴"
+[[photos]]
+post = "wx-40a1a68505b58310cb4f"
+file = "d2027e663b3e0ab857ce.jpg"
+caption = "窗外的红色列车"
+[[photos]]
+post = "wx-cdae39456ffd72e5d316"
+file = "09d7b5a09505520f3310.jpg"
+caption = "红山的一抹红"
+[[photos]]
+post = "wx-70854993596d771ca802"
+file = "20834e7215aa27b03f6d.jpg"
+caption = "雨滴里的落日"
+[[photos]]
+post = "wx-40a1a68505b58310cb4f"
+file = "31c4133690c78c0a6eea.jpg"
+caption = "远方的蓝"
+[[photos]]
+post = "wx-1b413a1572ae89dd70fe"
+file = "b8ddc2803091e11d6eb3.jpg"
+caption = "等一盏灯亮起"
