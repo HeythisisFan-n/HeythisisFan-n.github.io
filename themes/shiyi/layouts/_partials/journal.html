@@ -1,0 +1,71 @@
+{{- $book := site.Data.journal -}}
+{{- $id := .File.ContentBaseName -}}
+{{- if not (isset $book.omit $id) -}}
+  {{ .Content }}
+{{- else -}}
+  {{- $omit := index $book.omit $id -}}
+  {{- $passages := index $book.passages $id -}}
+  {{- $seen := slice -}}
+  {{- $photos := slice -}}
+  {{- $mounts := slice "tape" "corners" "instant" "clip" "stamp" "washi" "linen" -}}
+  {{- $group := .Date.Day -}}
+  {{- $quote := false -}}
+  {{- $body := replace .RawContent "\r\n" "\n" -}}
+  {{- if and (eq $id "wx-7ee705cd8ed4f50f706b") (eq (strings.TrimSpace $body) (replace .Title "\n" " ")) -}}
+    {{- $body = replace .Title "\n" "  \n" -}}
+  {{- else if eq $id "wx-936a11deab7d0b9e0378" -}}
+    {{- $body = strings.TrimPrefix "答应自己：" (strings.TrimSpace $body) | replaceRE `([1-4])\.` "\n$1. " -}}
+  {{- end -}}
+  {{- $blocks := split $body "\n\n" -}}
+  {{- range $i, $block := $blocks | append "" -}}
+    {{- $text := strings.TrimSpace $block -}}
+    {{- $last := eq $i (len $blocks) -}}
+    {{- if and (eq $id "wx-40a1a68505b58310cb4f") (hasPrefix $text "固定布局") }}{{ continue }}{{ end -}}
+    {{- with findRE `^!\[\]\([a-f0-9]+\.\w+\)` $text 1 -}}
+      {{- $name := strings.TrimSuffix ")" (strings.TrimPrefix "![](" (index . 0)) -}}
+      {{- if and (not (in $omit (substr $name 0 6))) (not (in $seen $name)) -}}
+        {{- with $.Resources.GetMatch $name -}}
+          {{- $photos = $photos | append . -}}
+          {{- $seen = $seen | append $name -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $text = strings.TrimPrefix (index . 0) $text -}}
+    {{- end -}}
+    {{- $label := trim $text "&*_" -}}
+    {{- if and (not $last) (or (not $text) (in $book.skip $label)) }}{{ continue }}{{ end -}}
+    {{- with $photos -}}
+      <div class="prints" data-mount="{{ index $mounts (mod $group (len $mounts)) }}">
+        {{- range $n, $photo := . -}}
+          <a href="{{ .RelPermalink }}" aria-label="查看原图 · {{ partial "entry-title.html" $ }} · {{ add $n 1 }}" style="--ratio:{{ div (float .Width) .Height }}"><img loading="lazy" decoding="async" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""></a>
+        {{- end -}}
+      </div>
+      {{- $group = add $group 1 -}}
+      {{- $photos = slice -}}
+    {{- end -}}
+    {{- if $last }}{{ break }}{{ end -}}
+    {{- range $passages -}}
+      {{- $anchor := index . 0 -}}
+      {{- if or (eq $label $anchor) (and (not (in $book.headings $anchor)) (hasPrefix $label $anchor)) -}}
+        {{ partial "margin.html" (slice (index . 1) (index . 2)) }}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq $label "一切终" }}{{ $label = "一切终将过去" }}{{ end -}}
+    {{- if and (eq $label "20岁") (eq $id "wx-7da00fccccb687fcac93") }}{{ continue }}{{ end -}}
+    {{- if in (slice "生活不是上帝的诗篇，" "很希望自己是一棵树，") $text | or (hasPrefix $text "最喜欢的一段话↓") -}}
+      {{- $quote = true -}}<blockquote>
+    {{- end -}}
+    {{- if in $book.headings $label -}}
+      <h2>{{ $label }}</h2>
+    {{- else if eq $label "ALMOST" -}}
+      <h2>Almost Lover</h2>
+    {{- else if hasPrefix $text "◎" -}}
+      <p class="aside">{{ strings.TrimPrefix "◎" $text }}</p>
+    {{- else -}}
+      {{- $.RenderString (dict "display" "block") $text -}}
+    {{- end -}}
+    {{- if and $quote (in (slice "—迟子建" "——黎戈" "——三毛") $text) -}}
+      </blockquote>{{- $quote = false -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $quote }}</blockquote>{{ end -}}
+{{- end -}}

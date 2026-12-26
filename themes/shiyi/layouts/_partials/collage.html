@@ -1,0 +1,95 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <g id="lined">
+    <path fill="#faf0cb" d="M22 32H261V275L235 268L208 279L180 273L147 280L109 271L70 283L46 275L22 278Z"/>
+    {{ range seq 0 9 }}<path stroke="#879d994f" stroke-width="1.5" d="M22 {{ add 63 (mul 21 .) }}H261"/>{{ end }}
+    <path d="M62 33V274" stroke="#cd796e" opacity=".6"/>
+    {{ range seq 1 6 }}<circle cx="40" cy="{{ add 29 (mul 37 .) }}" r="5" fill="#b09b7266"/>{{ end }}
+    <text x="75" y="82" font-family="Pen" font-size="37" fill="#88563c">little things</text>
+    <path d="M73 92Q127 84 215 93" stroke="#b75a3f" fill="none" stroke-width="2"/>
+  </g>
+  <g id="winter">
+    <circle cx="156" cy="157" r="126" fill="#fdf6df" stroke="#96654c" stroke-width="3" stroke-dasharray="2 6"/>
+    <circle cx="156" cy="157" r="113" fill="#a9c9c7" stroke="#42635f" stroke-width="2"/>
+    {{ range slice "114 90" "86 130" "182 74" "238 164" "213 106" "160 115" }}
+      <path transform="translate({{ . }})" stroke="#fffdf5" stroke-width="2.5" d="M0 -10V10M-9 -5L9 5M-9 5L9 -5"/>
+    {{ end }}
+  </g>
+  <linearGradient id="lake-sky" x2="0" y2="1">
+    <stop stop-color="#739caa"/><stop offset=".7" stop-color="#f9ddaf"/><stop offset="1" stop-color="#d89a75"/>
+  </linearGradient>
+  <linearGradient id="leaf-ink" x2="1" y2=".4">
+    <stop stop-color="#344f45"/><stop offset=".6" stop-color="#799373"/><stop offset="1" stop-color="#b5b674"/>
+  </linearGradient>
+  <g id="leaf">
+    <path fill="url(#leaf-ink)" d="M0 0Q-22 -33 8 -74Q31 -38 0 0"/>
+    <path fill="none" stroke="#e2d597" opacity=".65" stroke-width="1" d="M0 0L8 -70M3 -24L-6 -41M3 -26L15 -42M5 -42L0 -56M5 -44L14 -54"/>
+  </g>
+  <g id="fern">
+    <path d="M0 0Q-12 -118 0 -214" stroke="#67724d" stroke-width="2.4" fill="none"/>
+    {{ range $i := seq 0 5 }}
+      <g transform="translate(-5 -{{ add 23 (mul 32 $i) }}) scale({{ sub 1.06 (mul .104 $i) }})">
+        <use href="#leaf" transform="rotate(-58)"/>
+        <use href="#leaf" transform="translate(0 -14) rotate(47)"/>
+      </g>
+    {{ end }}
+    <use href="#leaf" transform="translate(0 -204) scale(.63)"/>
+  </g>
+  <g id="wildflowers">
+    <use href="#fern" transform="translate(148 315) rotate(-32) scale(1.18)"/>
+    <use href="#fern" transform="translate(143 319) rotate(33) scale(.93)" opacity=".8"/>
+    <path fill="none" stroke="#758358" stroke-width="2" d="M148 326Q161 203 124 57M143 310Q103 210 30 195M154 315Q183 130 223 90"/>
+    <use href="#daisy" transform="translate(91 21) scale(.65)"/>
+    <use href="#daisy" transform="translate(196 65) scale(.49)"/>
+    <use href="#daisy" transform="translate(4 171) scale(.44)"/>
+    <path d="M87 272L208 258L204 266L209 274L205 288L88 301L92 289L86 281Z" fill="#c9a875" opacity=".68"/>
+  </g>
+  <g id="lake-print">
+    <path d="M0 0H256V220H0Z" fill="#fffaf0"/>
+    <path d="M11 11H245V168H11Z" fill="url(#lake-sky)"/>
+    <circle cx="174" cy="71" r="28" fill="#fdf3c0"/>
+    <path d="M11 80L53 55L68 62L77 56L141 98L209 63L245 82V126H11Z" fill="#879997"/>
+    <path d="M11 90L35 78L90 111L133 87L173 104L218 78L245 85V128H11Z" fill="#507576"/>
+    <path d="M11 113H245V168H11Z" fill="#84a6a0"/>
+    <path d="M11 113L55 114L91 131L46 126ZM245 113L192 114L150 133L245 125" fill="#577d78"/>
+    <path stroke="#f7d99c" stroke-width="2" fill="none" d="M155 116H186M169 121H182M163 126H174M149 133H183M172 139H197M157 143H175M119 151H172M174 154H186M85 161H131"/>
+    <path fill="#344f48" d="M11 98L42 114L74 119L11 118ZM245 135L198 151L129 168H245Z"/>
+    {{ range slice "27 116 1" "39 117 .68" "18 116 .83" "229 150 1.4" "211 156 .87" "190 162 .6" }}
+      {{ $p := split . " " }}
+      <path fill="#304d44" transform="translate({{ index $p 0 }} {{ index $p 1 }}) scale({{ index $p 2 }})" d="M-1 0V-7H-11L-4 -18H-9L-3 -29H-7L0 -48L6 -29H3L10 -18H5L12 -7H1V0Z"/>
+    {{ end }}
+    <path stroke="#534537" fill="none" stroke-width="1.4" d="M89 45q6 -3 10 3q2 -7 9 -6M74 35q4 -2 7 2q2 -5 6 -4"/>
+    <text x="128" y="201" text-anchor="middle" fill="#70513c" font-family="Pen" font-size="25">by the water</text>
+  </g>
+  <g id="letter-paper">
+    <path fill="#e5c895" d="M1 13L23 11L56 14L84 8L141 13L207 7L218 23L213 68L220 96L215 137L218 212L195 210L158 217L105 212L62 216L3 211L7 172L0 105L5 56Z"/>
+    <path d="M10 3L208 0L210 191L189 194L164 191L131 195L121 192L93 196L68 191L45 195L13 191Z" fill="#fff6dc"/>
+    <path d="M32 4V191" stroke="#c26a54" opacity=".5"/>
+    {{ range seq 1 9 }}<path d="M12 {{ mul . 19 }}h196" stroke="#749692" opacity=".32"/>{{ end }}
+    <g stroke="#846a4c" stroke-linecap="round" stroke-width="1.3" fill="none" opacity=".68">
+      {{ range slice 0 19 57 76 }}
+        <path transform="translate(40 {{ add . 54 }})" d="M0 1q12 -14 5 -1t10 -4q-5 11 6 2t4 0q-6 7 12 -2m6 3q10 -16 5 -5t5 0t4 1t10 -4q-5 9 4 4l8 -2m5 2q20 -19 9 -1t0 -2q8 -6 7 0t14 -2m6 3l7 -6q-5 9 2 4t3 2l13 -4"/>
+      {{ end }}
+    </g>
+    <text x="39" y="35" font-family="Pen" font-size="22" fill="#724b30">Dear diary,</text>
+    <text x="133" y="166" font-family="Pen" font-size="22" fill="#ad573d">Shiyi</text>
+  </g>
+  <g id="wander">
+    <path d="M3 275C54 312 219 238 173 177C123 113 84 207 159 204C232 199 207 100 249 73" fill="none" stroke="#a0623c" stroke-width="2.2" stroke-dasharray="5 8" stroke-linecap="round"/>
+    <g transform="translate(41 180) rotate(-15)" fill="none" stroke="#aa5237" opacity=".68">
+      <circle r="42" stroke-width="2"/><circle r="36"/><path d="M-34 -10H34M-34 10H34"/>
+      <text fill="#aa5237" stroke="none" text-anchor="middle" y="5" font-family="monospace" font-size="14">AIR MAIL</text>
+      <path d="M28 -7q19 -7 36 0t36 0M28 0q19 -7 36 0t36 0M28 7q19 -7 36 0t36 0"/>
+    </g>
+  </g>
+  <g id="orbit" fill="none" stroke="#ae7d3f" opacity=".74">
+    <ellipse cx="143" cy="161" rx="166" ry="97" transform="rotate(-33 143 161)"/>
+    <ellipse cx="143" cy="161" rx="211" ry="59" transform="rotate(-27 143 161)" stroke-dasharray="3 5"/>
+    <circle cx="65" cy="58" r="7" fill="#dfab63"/>
+    <circle cx="240" cy="254" r="13" fill="#bb6546"/>
+    {{ range slice "29 133" "126 280" "200 31" "257 65" "59 240" "270 195" }}
+      <path transform="translate({{ . }})" fill="#c2893d" d="M0 -11L2 -2L9 0L2 2L0 11L-2 2L-9 0L-2 -2Z"/>
+    {{ end }}
+  </g>
+</defs>
+</svg>

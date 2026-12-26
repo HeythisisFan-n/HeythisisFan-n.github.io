@@ -1,9 +1,22 @@
 {{ define "main" }}
+{{ $entry := . }}
+{{ with .Params.source }}{{ $entry = site.GetPage . }}{{ end }}
 <article>
-  {{ if eq .Section "about" }}<img class="avatar" src="{{ "icons/avatar.png" | relURL }}" width="108" height="108" alt="时以的头像">{{ end }}
-  <h1>{{ .Title }}</h1>
-  {{ if eq .Section "posts" }}<time>{{ .Date.Format "2006.01.02" }}</time>{{ end }}
-  <div class="prose">{{ .Content }}</div>
-  {{ with .Params.wechat_url }}<a href="{{ . }}">阅读公众号原文 ↗</a>{{ end }}
+  {{ $pair := $entry.Params.stickers | default (index site.Data.journal.stickers $entry.File.ContentBaseName) | default (slice "crayon" "daisy") }}
+  {{ partial "paper-art.html" . }}
+  {{ partial "collage.html" . }}
+  {{ partial "margin.html" (slice "left first" (index $pair 0)) }}
+  {{ partial "margin.html" (slice "right last" (index $pair 1)) }}
+  <div class="mast">
+    {{ if .Params.source }}<img class="avatar" src="{{ "icons/avatar.png" | relURL }}" width="128" height="128" alt="时以的头像">{{ end }}
+    <h1>{{ partial "entry-title.html" $entry }}</h1>
+    {{ if .Params.source }}<a href="{{ $entry.RelPermalink }}">收录于日记 · {{ $entry.Date.Format "2006.01.02" }}</a>
+    {{ else }}<time>{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+  </div>
+  <div class="prose">{{ partial "journal.html" $entry }}</div>
+  <nav class="endnote">
+    {{ if .Params.source }}<a href="{{ "index.xml" | relURL }}">订阅 RSS</a>{{ else }}<a href="{{ "posts/" | relURL }}">← 全部日记</a>{{ end }}
+    {{ with $entry.Params.wechat_url }}<a href="{{ . }}">阅读公众号原文 ↗</a>{{ end }}
+  </nav>
 </article>
 {{ end }}

@@ -17,7 +17,7 @@
     <svg aria-hidden="true" class="peeking" viewBox="0 0 120 92"><use href="#cat"/></svg>
     <h2><b>✳</b> Updates <b>✳</b></h2>
     {{ range first 5 $posts }}
-    <a class="update" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "06.01.02" }}</time><span>{{ .Title }}</span></a>
+    <a class="update" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "06.01.02" }}</time><span>{{ partial "entry-title.html" . }}</span></a>
     {{ end }}
     <a class="all" href="{{ "posts/" | relURL }}">全部日记 <span>→</span></a>
     <svg class="sprig" aria-hidden="true" viewBox="0 0 100 120"><use href="#sprig"/></svg>

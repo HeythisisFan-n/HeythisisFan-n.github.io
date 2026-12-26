@@ -1,7 +1,12 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
+<h1 class="index-title"><svg viewBox="-6 -6 112 112" aria-hidden="true"><use href="#book"/></svg>{{ .Title }} <span>Journal</span></h1>
+<div class="spread">
 {{ range .Pages.GroupByDate "2006" }}
-<h2>{{ .Key }}</h2>
-{{ range .Pages }}<a class="row" href="{{ .RelPermalink }}"><time>{{ .Date.Format "01.02" }}</time>{{ .Title }}</a>{{ end }}
+<section>
+<h2>{{ .Key }} <small>{{ len .Pages }} 篇</small></h2>
+{{ range .Pages }}<a class="row" href="{{ .RelPermalink }}"><time>{{ .Date.Format "01.02" }}</time><span>{{ partial "entry-title.html" . }}</span></a>{{ end }}
+{{ if le (len .Pages) 7 }}<svg class="pressed" aria-hidden="true" viewBox="0 0 110 110"><use href="#daisy"/></svg>{{ end }}
+</section>
 {{ end }}
+</div>
 {{ end }}

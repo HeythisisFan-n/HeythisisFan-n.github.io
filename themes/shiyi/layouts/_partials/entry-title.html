@@ -1,0 +1,5 @@
+{{- $title := .Title -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- $title = index site.Data.journal.titles .File.ContentBaseName | default .Title -}}
+{{- end -}}
+{{- return $title -}}

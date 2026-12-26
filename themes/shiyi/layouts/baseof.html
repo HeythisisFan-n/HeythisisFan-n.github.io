@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <title>{{ if not .IsHome }}{{ partial "entry-title.html" . }} · {{ end }}{{ site.Title }}</title>
   <meta name="description" content="{{ .Description | default site.Params.description }}">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ partial "icons.html" . }}
@@ -14,12 +14,12 @@
 <body>
 {{ partial "stickers.html" . }}
 <header><nav aria-label="主导航">
-  <a href="{{ site.Home.RelPermalink }}" aria-label="首页">Home</a><i>✦</i>
-  <a href="{{ "posts/" | relURL }}" aria-label="文章归档">Journal</a><i>✦</i>
-  <a href="{{ "photos/" | relURL }}" aria-label="相册">Photos</a><i>✦</i>
-  <a href="{{ "about/" | relURL }}" aria-label="关于我">About</a><i>✦</i>
+  <a href="{{ site.Home.RelPermalink }}" aria-label="首页"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a><i>✦</i>
+  <a href="{{ "posts/" | relURL }}" aria-label="文章归档"{{ if eq .Section "posts" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>Journal</a><i>✦</i>
+  <a href="{{ "photos/" | relURL }}" aria-label="相册"{{ if eq .Layout "photos" }} aria-current="page"{{ end }}>Photos</a><i>✦</i>
+  <a href="{{ "about/" | relURL }}" aria-label="关于我"{{ if .Params.source }} aria-current="page"{{ end }}>About</a><i>✦</i>
   <a href="{{ "index.xml" | relURL }}">RSS</a>
 </nav></header>
-<main {{ if not .IsHome }}class="sheet"{{ end }}>{{ block "main" . }}{{ end }}</main>
+<main class="{{ if .IsHome }}home{{ else if .IsNode }}archive{{ else if eq .Layout "photos" }}album{{ else }}sheet{{ if .Params.source }} profile{{ else if and (lt .WordCount 180) (not (strings.Contains .RawContent "![")) }} brief{{ end }}{{ end }}">{{ block "main" . }}{{ end }}</main>
 <footer>✧ &nbsp; © {{ now.Year }} Shiyi &nbsp; · &nbsp; <a href="https://github.com/HeythisisFan-n">GitHub</a> &nbsp; ✧</footer>
 </body></html>

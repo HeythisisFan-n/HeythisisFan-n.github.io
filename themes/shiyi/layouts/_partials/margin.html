@@ -1,0 +1,16 @@
+{{- $art := index . 1 -}}
+{{- $back := "" -}}
+{{- if in (slice "openbook" "mirror" "sprig" "daisy") $art }}{{ $back = "wildflowers" }}
+{{- else if in (slice "crayon" "mail" "cake") $art }}{{ $back = "letter-paper" }}
+{{- else if in (slice "plane" "ticket" "bus") $art }}{{ $back = "wander" }}
+{{- else if in (slice "moon" "stars" "sun") $art }}{{ $back = "orbit" }}
+{{- else if in (slice "lily" "camera") $art }}{{ $back = "lake-print" }}
+{{- else if in (slice "poppy" "butterfly") $art }}{{ $back = "fern" }}
+{{- else if in (slice "book" "cat") $art }}{{ $back = "lined" }}
+{{- else if eq $art "peaks" }}{{ $back = "winter" }}{{ end -}}
+<div class="margin-art {{ index . 0 }}" data-art="{{ $art }}" data-back="{{ $back }}" aria-hidden="true">
+  {{ with $back }}<svg class="scrap" viewBox="{{ if eq . "lake-print" }}0 0 256 220{{ else if eq . "letter-paper" }}0 0 220 220{{ else if eq . "fern" }}-70 -265 140 270{{ else }}0 0 300 330{{ end }}"><use href="#{{ . }}"/></svg>{{ end }}
+  <svg class="motif" viewBox="-6 -6 112 112">
+    <use href="#{{ $art }}"{{ if in (slice "butterfly" "cat" "sprig") $art }} transform="translate(5 5) scale(.82)"{{ else if eq $art "daisy" }} transform="scale(.91)"{{ end }}/>
+  </svg>
+</div>

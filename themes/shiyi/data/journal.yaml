@@ -1,0 +1,141 @@
+# Only the reviewed imports use these print layouts. Keep the WeChat originals intact.
+titles:
+  wx-70854993596d771ca802: 学期总结
+  wx-7ee705cd8ed4f50f706b: 被坚定地选择
+  wx-936a11deab7d0b9e0378: 答应自己
+  wx-2750887e1742cf697ed5: 告别式
+  wx-3efdffc4dc4a0a50cba6: 原来云知道
+
+# 左右页边贴画，顺序与正文主题对应。
+stickers:
+  wx-17916e9b8425a5501bfa: [sun, moon]          # 从此昼夜不相逢
+  wx-1b413a1572ae89dd70fe: [crayon, sprig]      # 答应自己
+  wx-2750887e1742cf697ed5: [mail, butterfly]    # 告别式
+  wx-3efdffc4dc4a0a50cba6: [cloud, sun]         # 原来云知道
+  wx-40a1a68505b58310cb4f: [camera, sun]        # 十八岁所见
+  wx-53ce9b9dbc32a3f83da4: [mail, daisy]        # 此时此刻.
+  wx-6cfe75e9f66f6bc3112a: [bus, clock]         # 时间尽头
+  wx-70854993596d771ca802: [book, stars]        # 学期总结
+  wx-721171e9be5b4d0f7db7: [moon, mail]         # 此时此刻
+  wx-7da00fccccb687fcac93: [cake, sprig]        # 你好，20岁
+  wx-7ee705cd8ed4f50f706b: [cat, mail]          # 被坚定地选择
+  wx-84f8a9a826513ab87ea3: [mirror, butterfly]  # 我是时以
+  wx-936a11deab7d0b9e0378: [book, daisy]        # 答应自己（短笺）
+  wx-af0285070d16d9bc33ef: [clock, moon]        # 星期三
+  wx-cdae39456ffd72e5d316: [peaks, camera]      # 遇见·红山
+  wx-e4eef9305b2636eb7c51: [openbook, lily]     # 茵梦湖
+
+# 按段首文字定位，随段落移动。每项为 [段首, 页边, 插画]。
+passages:
+  wx-e4eef9305b2636eb7c51:
+    - [在高中举办, right, tea]
+    - [少年的时光, right, mail]
+    - [她坐在百里香, left, poppy]
+    - [光阴荏苒, right, clock]
+  wx-17916e9b8425a5501bfa:
+    - [时光仿佛, right, clock]
+    - [我年少的梦想, left, plane]
+  wx-2750887e1742cf697ed5:
+    - [最近陷入, right, tea]
+    - [夕阳没有, left, sun]
+  wx-40a1a68505b58310cb4f:
+    - [春, right, poppy]
+    - [天桥也是, left, cloud]
+    - [当黑夜, right, stars]
+    - [夏, left, ticket]
+    - ['#水磨沟公园', right, lily]
+    - ['#凌晨一点半', left, moon]
+    - ['#驾校', right, bus]
+    - ['#领通知书', left, mail]
+    - ['#伊犁之行', right, plane]
+    - [秋, left, sprig]
+    - [冬, right, peaks]
+  wx-6cfe75e9f66f6bc3112a:
+    - [有了一个漫长, right, ticket]
+    - [我也怀疑过, left, stars]
+  wx-70854993596d771ca802:
+    - [入校, right, ticket]
+    - [放一张手机, left, cat]
+    - [上课, right, crayon]
+    - [遗传实验课, left, butterfly]
+    - [520限定, right, mail]
+    - [大家都在, left, openbook]
+    - [20岁, right, cake]
+    - [“给自己买花, left, poppy]
+    - [一些景, right, camera]
+    - [初春, left, sprig]
+    - [雨后透过, right, cloud]
+    - [每天都能看到雪山, left, peaks]
+    - [宿舍自习室, right, moon]
+  wx-7da00fccccb687fcac93:
+    - [说到二十岁, right, ticket]
+    - [我想，长大, left, plane]
+  wx-84f8a9a826513ab87ea3:
+    - [关于时以, right, stars]
+    - [经常会写, left, crayon]
+    - [最喜欢的一段话, right, poppy]
+  wx-af0285070d16d9bc33ef:
+    - [九点钟, right, tea]
+  wx-cdae39456ffd72e5d316:
+    - [一抹红, right, ticket]
+    - [同心锁, left, padlock]
+    - [红山塔, right, sun]
+    - [滑冰场, left, cloud]
+
+# File prefixes: borders, QR codes, sliced copies of the same photo and stickers.
+omit:
+  wx-17916e9b8425a5501bfa: [d530bb, dfc343]
+  wx-2750887e1742cf697ed5: [a318ef, 865b40, 0bdd58]
+  wx-40a1a68505b58310cb4f: [d33b66]
+  wx-53ce9b9dbc32a3f83da4: [28455c]
+  wx-6cfe75e9f66f6bc3112a: [3caacc, 55234b, 77fbec, afb314, 2ee7cd, e19713, dfc343]
+  wx-70854993596d771ca802: [b91907, 9a4b36, dd70f3, 89908b, 77867a, a54fec, 0bd5cd, b2ee4e]
+  wx-721171e9be5b4d0f7db7: [16c31d, '6292e2', b289d6, dfc343]
+  wx-7da00fccccb687fcac93: [3099d0, 8d181b]
+  wx-84f8a9a826513ab87ea3: [10cdd1, dfc343]
+  wx-af0285070d16d9bc33ef: [dfc343]
+  wx-cdae39456ffd72e5d316: [cc95d9, fa6cb6, a68303, 719c36, fb9f1e]
+  wx-e4eef9305b2636eb7c51: []
+  wx-7ee705cd8ed4f50f706b: []
+  wx-936a11deab7d0b9e0378: []
+
+headings: [关于时以, 关于我, 来日方长, 原来, 一切终将过去, 春, 夏, 秋, 冬, 冰瀑, 一抹红, 同心锁, 红山塔, 滑冰场, 入校, 上课, 20岁, 一些景]
+skip:
+  - 新建文本，单击两次进入编辑
+  - 如果喜欢就点击右下角『在看』哦
+  - 如果喜欢 记得点击右下角的『在看』哦
+  - 固定布局
+  - 工具条上设置固定宽高
+  - 背景可以设置被包含
+  - 可以完美对齐背景图和文字
+  - 以及制作自己的模板
+  - 这里是时以的温暖世界
+  - 欢迎关注
+  - 欢 迎 关 注
+  - 感谢关注
+  - '“'
+  - '”'
+  - ◐◑◒◓◔◕
+  - ♪
+  - ＋
+  - '01'
+  - '02'
+  - '03'
+  - '04'
+  - '05'
+  - END
+  - '\-END-'
+  - '~ THE  END ~'
+  - 欢迎光临
+  - 开启20岁 ：
+  - 再 见 19岁
+  - 你好
+  - 再见19岁
+  - 你好20岁
+  - 从此
+  - 昼夜不相逢
+  - 时间尽头
+  - 此时此刻
+  - '\-遇见·红山-'
+  - 将过去
+  - LOVER
