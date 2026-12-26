@@ -56,8 +56,8 @@ time{color:#9d522c;font:13px 'Courier New',monospace;white-space:nowrap}
   .frame{height:clamp(355px,40vw,525px)}
   .slide:not([hidden]){min-height:0}
 }
-.slide span{display:block;margin:0 156px 0 10px;line-height:52px;font-size:15px;letter-spacing:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.turn{position:absolute;bottom:0;right:34px;height:52px;gap:6px}
+.slide span{display:block;margin:0 226px 0 10px;line-height:52px;font-size:15px;letter-spacing:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.turn{position:absolute;bottom:0;right:87px;height:52px;gap:6px}
 .turn button{color:var(--ink);background:none;border:none;cursor:pointer;width:36px;height:40px;padding:0}
 .turn button:hover{color:var(--rust);transform:scale(1.2)}
 .turn output{font:18px Pen}
@@ -74,65 +74,29 @@ footer{margin-top:auto;font:17px Pen;text-align:center;color:#906849;padding:36p
 .sheet:before{content:"";position:absolute;top:-12px;left:43%;width:14%;height:27px;transform:rotate(-4deg);
   background:repeating-linear-gradient(45deg,#cb854d66 0 6px,#f1ce8f99 6px 12px)}
 .margin-art{position:absolute;pointer-events:none;z-index:1;width:clamp(42px,6vw,58px);rotate:-10deg}
-.margin-art svg{display:block;width:100%;overflow:visible;
-  filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 2px white) drop-shadow(0 -2px white) drop-shadow(1px 3px 2px #59361d40)}
+.margin-art img{display:block;width:100%;height:auto;filter:drop-shadow(1px 3px 2px #68462b26)}
 .margin-art.first{left:0;top:0;translate:-21% -45%}
 .margin-art.last{right:0;bottom:0;translate:21% 45%;rotate:10deg}
-.prose .margin-art,.margin-art .scrap{display:none}
+.prose .margin-art{display:none}
 @media(min-width:960px){
   .sheet{width:clamp(650px,60vw,900px);max-width:900px;padding-inline:clamp(48px,5vw,80px)}
-  /* Size each composition from the actual gutter. Let outer leaves and pencil lines bleed. */
-  .margin-art{--space:min(490px,50vw - 50%);--size:.94;--gap:.04;
-    width:calc(var(--space) * var(--size));aspect-ratio:1;rotate:0deg;translate:0 -26%}
+  /* Follow the paragraph, with size and offset relative to the available gutter. */
+  .margin-art{--space:min(490px,50vw - 50%);--size:.8;--gap:.12;
+    width:calc(var(--space) * var(--size));aspect-ratio:1;rotate:-11deg;translate:0 -26%}
   .margin-art.left{left:auto;right:calc(100% + var(--space) * var(--gap))}
   .margin-art.right{right:auto;left:calc(100% + var(--space) * var(--gap))}
-  .margin-art.first{top:clamp(36px,9%,108px);translate:none}
-  .margin-art.last{bottom:clamp(32px,4%,100px);translate:none}
-  .prose .margin-art{display:block}
-  .margin-art .scrap{display:block;position:absolute;filter:drop-shadow(1px 4px 3px #54331a30)}
-  .margin-art .motif{position:absolute;width:68%;left:15%;top:10%;rotate:-9deg}
-  [data-back=wildflowers] .scrap{width:105%;left:-14%;top:-9%;rotate:23deg}
-  [data-back=wildflowers] .motif{top:42%;left:15%;width:76%;rotate:-12deg;filter:drop-shadow(1px 5px 4px #5a321e44)}
-  [data-back=fern] .scrap{width:58%;left:9%;top:-5%;rotate:24deg}
-  [data-back=fern] .motif{filter:drop-shadow(1px 4px 2px #59361d35)}
-  [data-back=fern]:after{content:"";position:absolute;top:77%;left:10%;width:54%;height:10%;rotate:-7deg;background:#c5a16f99}
-  [data-art=butterfly] .motif{top:4%;left:47%;width:51%;rotate:32deg}
-  [data-art=poppy]{--size:1.12;--gap:-.05}
-  [data-art=poppy] .motif,[data-art=sprig] .motif{top:20%;left:21%;rotate:-12deg;width:71%}
-  [data-art=daisy] .scrap,[data-art=sprig] .scrap{rotate:-30deg;left:13%}
-  [data-art=daisy] .motif{width:54%;left:5%;top:27%}
-  [data-back=letter-paper] .scrap{width:79%;left:12%;top:6%;rotate:13deg}
-  [data-back=letter-paper] .motif{top:31%;left:0;rotate:-11deg}
-  [data-art=tea]{--size:.75;--gap:.23}
-  [data-art=tea] .motif{width:87%;rotate:8deg}
-  [data-art=tea]:before{content:"";position:absolute;width:66%;aspect-ratio:1;border-radius:50%;border:4px double #a66c3738;top:17%;left:0}
-  [data-art=crayon] .motif{left:43%;width:62%;rotate:-20deg}
-  [data-back=lined] .scrap{rotate:-12deg}
-  [data-art=book] .motif{top:28%;left:33%;rotate:25deg}
-  [data-art=cat] .scrap{display:none}
-  [data-art=cat] .motif{top:22%;left:3%;rotate:12deg}
-  [data-art=cat]:after{content:"z  z  Z";color:#8b5d43;font:32px Pen;position:absolute;top:11%;right:14%;rotate:-20deg}
-  [data-art=mail] .motif{left:21%;top:35%;width:76%;rotate:4deg}
-  [data-back=wander] .motif{top:-3%;left:32%;rotate:-15deg}
-  [data-art=bus] .motif{left:5%;width:86%;rotate:7deg}
-  [data-back=orbit] .scrap{filter:none}
-  [data-back=orbit] .motif{left:20%;top:20%;width:61%;rotate:14deg}
-  [data-art=clock]{--size:.68;--gap:.25}
-  [data-art=clock] .motif{width:89%;left:0;rotate:-22deg}
-  [data-back=lake-print] .scrap{width:85%;left:8%;top:4%;rotate:-11deg}
-  [data-back=lake-print] .motif{top:48%;left:34%;width:63%;rotate:7deg}
-  [data-back=lake-print]:after,[data-back=letter-paper]:after{content:"";position:absolute;top:3%;left:24%;width:41%;height:9%;rotate:-19deg;
-    background:repeating-linear-gradient(45deg,#b8804f77 0 7px,#ddb16c88 7px 14px)}
-  [data-back=letter-paper]:after{rotate:10deg;left:36%}
-  [data-art=peaks] .motif{left:8%;top:24%;width:82%;rotate:-4deg}
-  .prose [data-art=cloud]{--size:.72;--gap:.19}
-  .prose [data-art=cloud] .motif{width:95%;rotate:11deg}
-  .prose [data-art=stars]{--size:.76;--gap:.21}
-  .prose [data-art=mail]{--size:.73;--gap:.13}
-  .prose [data-art=ticket]{--size:.85;--gap:.09}
-  .prose [data-art=padlock]{--size:.68;--gap:.24;rotate:23deg}
-  .prose [data-art=padlock]:before{content:"";position:absolute;width:120%;left:-14%;top:29%;border-top:5px double #90683288;rotate:-12deg}
-  .prose [data-art=plane]{translate:0 -49%}
+  .margin-art.first{top:clamp(50px,12%,180px);translate:none}
+  .margin-art.last{bottom:clamp(44px,8%,210px);translate:none;--size:.68;--gap:.21}
+  .prose .margin-art{display:block;--size:.71;--gap:.18}
+  .margin-art.right{rotate:9deg}
+  .margin-art[data-art^="flora/"]{--size:.94;--gap:.03;rotate:14deg}
+  .margin-art[data-art^="places/"],.margin-art[data-art^="sky/"]{rotate:-3deg}
+  .margin-art[data-art^="animals/"]{--size:.65;--gap:.23;rotate:5deg}
+  .margin-art[data-art="travel/plane"]{rotate:-19deg;--gap:.09}
+  .margin-art[data-art="flora/maple"]{rotate:31deg;--size:.59;--gap:.29}
+  .margin-art[data-art="study/novel"]{rotate:-16deg;--size:.89;--gap:.06}
+  .margin-art[data-art="study/checklist"]:after,.margin-art[data-art="study/diary"]:after{
+    content:"";position:absolute;top:7%;left:32%;width:34%;height:9%;rotate:-7deg;background:#d7bb8ca1}
 }
 .sheet h1{font-size:clamp(25px,4vw,36px);line-height:1.4;margin-bottom:12px;text-wrap:balance}
 .mast,.endnote{font-size:15px;border-bottom:1px dashed #c89e75;padding-bottom:18px;display:flow-root}
@@ -249,8 +213,8 @@ body:has(.brief) footer{padding-top:52px}
   .note p,.update span{font-size:14px}
   .updates{padding:19px 16px 11px}
   .update{gap:7px;padding:8px 0}
-  .slide span{margin-right:130px;font-size:14px;letter-spacing:0}
-  .turn{right:19px;gap:0}
+  .slide span{margin-right:182px;font-size:14px;letter-spacing:0}
+  .turn{right:64px;gap:0}
   .daisy{width:90px;right:-46px;bottom:20px}
   .stamp{right:-32px}
 }
@@ -267,12 +231,12 @@ body:has(.brief) footer{padding-top:52px}
   .frame{order:2;margin-bottom:30px}
   .print{padding:8px 8px 0}
   .slide img{flex:none;height:auto;aspect-ratio:1.65}
-  .slide span{margin:0 98px 0 2px;font-size:12px;line-height:44px}
+  .slide span{margin:0 113px 0 2px;font-size:12px;line-height:44px}
   .turn{height:44px;right:4px}
   .turn button{width:32px;font:21px Georgia}
   .turn output{font-size:15px}
-  .daisy{right:-26px;bottom:30px;width:74px}
-  .stamp{right:-12px;bottom:67px;font-size:24px}
+  .daisy{right:-26px;bottom:55px;width:74px}
+  .stamp{right:-12px;bottom:103px;font-size:24px}
   .updates{order:3;padding:20px 27px 17px}
   .update{gap:18px;padding:10px 0}
   .update span{font-size:16px}

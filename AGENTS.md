@@ -107,7 +107,8 @@ npm run release
 ## 主题与部署
 
 - 保持简约手账风格，调整布局先参考成熟设计，检查宽屏与手机的比例、留白及动效；尊重 `prefers-reduced-motion`。About 的 `source` 指向《我是时以》，改路径时同步更新。
-- 贴画固定在相关段落旁，随纸页滚走。宽屏充分利用两侧空间，让大幅拼贴自然散落，变化大小、角度和间距，避免整齐列队或强求与纸页重叠；窄屏只留页角。新稿可设置 `stickers: [book, crayon]`，历史稿在 `journal.yaml` 的 `stickers` 中配置首尾，`passages` 用唯一段首匹配中间贴画。图案见 `stickers.html`、`paper-art.html`，组合见 `margin.html`、`collage.html`。照片装裱按组轮换，同组统一，至少保留五种样式。
+- 贴画随相关段落滚走。短文通常一张，长文只在转折处点缀，照片密集处留白，避免跨篇重复和叠加底图。宽屏让大幅贴画自然散落，变化大小、角度和间距；窄屏只留页角。首页轮播的花与箭头须留出间距，检查手机、平板及宽屏。照片装裱按组轮换，同组统一，至少保留五种样式。
+- 本地打开 `themes/shiyi/assets/paint/index.html` 搜索并复制素材名。新稿可设置 `stickers: [study/novel, flora/lotus]`，第二张可省略；历史稿在 `journal.yaml` 的 `stickers` 中配置首尾，`passages` 用唯一段首匹配中间贴画。`margin.html` 仅发布引用的素材。图鉴至少保留 200 张独立作品，优先选有手绘纹理和柔和边缘的插画，避免生硬矢量感。新增素材使用 480×480 透明 WebP，同步更新 `paint/library.js` 和测试。
 - `themes/shiyi/data/journal.yaml` 记录已审核历史稿的展示标题与装饰图文件名前缀；`_partials/journal.html` 只为清单内文章整理段落、引用和照片。新增或重新拉取素材后逐篇核对，不自动过滤未审核文章。保留原稿、图片和微信导出逻辑，避免仅因博客排版触发回传。
 - 本地与 Pages 共用 `hugo.toml`。`themes/shiyi/data/scrapbook.toml` 配置标题、便笺和照片。`post` 为 `content/posts/` 下的目录名，`file` 为配图文件名，`caption` 为照片标题。首项是首页首图，引用的文章必须公开。
 - `themes/shiyi/layouts/baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分管首页、列表、正文。`_partials/stickers.html` 存放 SVG 插画，主题内 `assets/shiyi.css` 和 `assets/shiyi.js` 控制样式和交互。`themes/shiyi/content/photos/index.md` 提供相册页。Caveat 和 Caveat Brush 从本地加载，附 SIL OFL 许可。

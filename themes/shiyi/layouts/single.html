@@ -2,11 +2,12 @@
 {{ $entry := . }}
 {{ with .Params.source }}{{ $entry = site.GetPage . }}{{ end }}
 <article>
-  {{ $pair := $entry.Params.stickers | default (index site.Data.journal.stickers $entry.File.ContentBaseName) | default (slice "crayon" "daisy") }}
-  {{ partial "paper-art.html" . }}
-  {{ partial "collage.html" . }}
-  {{ partial "margin.html" (slice "left first" (index $pair 0)) }}
-  {{ partial "margin.html" (slice "right last" (index $pair 1)) }}
+  {{ $art := $entry.Params.stickers | default (index site.Data.journal.stickers $entry.File.ContentBaseName) }}
+  {{ if .Params.source }}{{ $art = .Params.stickers }}{{ end }}
+  {{ with $art }}
+    {{ partial "margin.html" (slice "left first" (index . 0)) }}
+    {{ if gt (len .) 1 }}{{ partial "margin.html" (slice "right last" (index . 1)) }}{{ end }}
+  {{ end }}
   <div class="mast">
     {{ if .Params.source }}<img class="avatar" src="{{ "icons/avatar.png" | relURL }}" width="128" height="128" alt="时以的头像">{{ end }}
     <h1>{{ partial "entry-title.html" $entry }}</h1>

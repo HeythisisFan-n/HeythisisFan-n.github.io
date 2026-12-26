@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时以的贴画图鉴</title>
+<style>
+  *{box-sizing:border-box}
+  body{max-width:1220px;margin:auto;padding:3vw;color:#583b29;background:#f6f0e4;font:17px/1.6 KaiTi,serif}
+  h1{margin:0}p{margin:.3em 0 1em}
+  header{position:sticky;top:0;background:#f6f0e4f5;padding:.65em 0;display:flex;gap:.6em;flex-wrap:wrap;z-index:1}
+  input,select,button{color:inherit;font:inherit;background:#fffdf7;border:1px solid #dbcbae;padding:.4em .75em;border-radius:5px}
+  input{min-width:0;flex:1 1 12em}output{align-self:center}
+  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin:1em 0}
+  button{cursor:pointer;padding:10px 4px;overflow-wrap:anywhere}
+  button:hover,button:focus-visible{border-color:#b55926;box-shadow:0 3px 6px #63372022}
+  img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+  small{display:block;font:12px/1.6 monospace;color:#895637}
+</style>
+<h1>时以的贴画图鉴</h1>
+<p>点击贴画复制素材名，写入文章头部，例如 <code>stickers: [study/novel, flora/lotus]</code>。</p>
+<header>
+  <select aria-label="分类"><option value="">全部分类</option></select>
+  <input type="search" placeholder="搜中文名或文件名" aria-label="搜索贴画">
+  <output aria-live="polite"></output>
+</header>
+<main></main>
+<script src="library.js"></script>
+<script>
+  const groups={animals:'动物',flora:'花草',food:'美食',fruit:'水果',home:'日常',keepsakes:'纪念物',places:'风景',sky:'天空',study:'学习',travel:'旅行'}
+  const select=document.querySelector('select'), input=document.querySelector('input')
+  const main=document.querySelector('main'), statusLine=document.querySelector('output')
+  for(const [name,label] of Object.entries(groups))select.add(new Option(label,name))
+  function render(){
+    main.replaceChildren()
+    const query=input.value.trim().toLowerCase()
+    for(const [key,label] of Object.entries(library)){
+      const category=key.split('/')[0]
+      if(select.value && select.value!==category) continue
+      if(!(key+label+groups[category]).includes(query))continue
+      const card=document.createElement('button'),image=new Image(),id=document.createElement('small')
+      image.loading='lazy'
+      image.src=key+'.webp'
+      image.alt=''
+      id.textContent=key
+      card.append(image,label,id)
+      card.onclick=async()=>{
+        try{
+          await navigator.clipboard.writeText(key)
+          statusLine.textContent='已复制 '+key
+        }catch{
+          const range=document.createRange()
+          range.selectNodeContents(id)
+          getSelection().removeAllRanges()
+          getSelection().addRange(range)
+          statusLine.textContent='已选中素材名，请手动复制'
+        }
+      }
+      main.append(card)
+    }
+    statusLine.textContent=`${main.childElementCount} 张`
+  }
+  select.onchange=input.oninput=render
+  render()
+</script>
+</html>

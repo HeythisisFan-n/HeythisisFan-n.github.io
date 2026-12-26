@@ -6,81 +6,39 @@ titles:
   wx-2750887e1742cf697ed5: 告别式
   wx-3efdffc4dc4a0a50cba6: 原来云知道
 
-# 左右页边贴画，顺序与正文主题对应。
+# 首图与可选的尾图。短笺只放一张，留出完整的阅读空间。
 stickers:
-  wx-17916e9b8425a5501bfa: [sun, moon]          # 从此昼夜不相逢
-  wx-1b413a1572ae89dd70fe: [crayon, sprig]      # 答应自己
-  wx-2750887e1742cf697ed5: [mail, butterfly]    # 告别式
-  wx-3efdffc4dc4a0a50cba6: [cloud, sun]         # 原来云知道
-  wx-40a1a68505b58310cb4f: [camera, sun]        # 十八岁所见
-  wx-53ce9b9dbc32a3f83da4: [mail, daisy]        # 此时此刻.
-  wx-6cfe75e9f66f6bc3112a: [bus, clock]         # 时间尽头
-  wx-70854993596d771ca802: [book, stars]        # 学期总结
-  wx-721171e9be5b4d0f7db7: [moon, mail]         # 此时此刻
-  wx-7da00fccccb687fcac93: [cake, sprig]        # 你好，20岁
-  wx-7ee705cd8ed4f50f706b: [cat, mail]          # 被坚定地选择
-  wx-84f8a9a826513ab87ea3: [mirror, butterfly]  # 我是时以
-  wx-936a11deab7d0b9e0378: [book, daisy]        # 答应自己（短笺）
-  wx-af0285070d16d9bc33ef: [clock, moon]        # 星期三
-  wx-cdae39456ffd72e5d316: [peaks, camera]      # 遇见·红山
-  wx-e4eef9305b2636eb7c51: [openbook, lily]     # 茵梦湖
+  wx-17916e9b8425a5501bfa: [sky/eclipse, travel/plane]        # 从此昼夜不相逢
+  wx-1b413a1572ae89dd70fe: [study/checklist]                  # 答应自己
+  wx-2750887e1742cf697ed5: [keepsakes/letters, sky/wind]     # 告别式
+  wx-3efdffc4dc4a0a50cba6: [places/meadow]                   # 原来云知道
+  wx-40a1a68505b58310cb4f: [travel/camera, food/tanghulu]    # 十八岁所见
+  wx-53ce9b9dbc32a3f83da4: [flora/forget-me-not]              # 此时此刻.
+  wx-6cfe75e9f66f6bc3112a: [home/pocketwatch, sky/daybreak]   # 时间尽头
+  wx-70854993596d771ca802: [study/schoolbag, places/streetlight] # 学期总结
+  wx-721171e9be5b4d0f7db7: [sky/dipper]                      # 此时此刻
+  wx-7da00fccccb687fcac93: [keepsakes/birthday, sky/balloon] # 你好，20岁
+  wx-7ee705cd8ed4f50f706b: [animals/sleeping-cat]             # 被坚定地选择
+  wx-84f8a9a826513ab87ea3: [flora/daisies, animals/bluewings] # 我是时以
+  wx-936a11deab7d0b9e0378: [study/pencil]                    # 答应自己（短笺）
+  wx-af0285070d16d9bc33ef: [home/alarm, sky/sleepy-moon]      # 星期三
+  wx-cdae39456ffd72e5d316: [places/pagoda, travel/skate]      # 遇见·红山
+  wx-e4eef9305b2636eb7c51: [study/novel, flora/lotus]         # 茵梦湖
 
 # 按段首文字定位，随段落移动。每项为 [段首, 页边, 插画]。
 passages:
   wx-e4eef9305b2636eb7c51:
-    - [在高中举办, right, tea]
-    - [少年的时光, right, mail]
-    - [她坐在百里香, left, poppy]
-    - [光阴荏苒, right, clock]
-  wx-17916e9b8425a5501bfa:
-    - [时光仿佛, right, clock]
-    - [我年少的梦想, left, plane]
-  wx-2750887e1742cf697ed5:
-    - [最近陷入, right, tea]
-    - [夕阳没有, left, sun]
+    - [她坐在百里香, left, flora/lavender]
   wx-40a1a68505b58310cb4f:
-    - [春, right, poppy]
-    - [天桥也是, left, cloud]
-    - [当黑夜, right, stars]
-    - [夏, left, ticket]
-    - ['#水磨沟公园', right, lily]
-    - ['#凌晨一点半', left, moon]
-    - ['#驾校', right, bus]
-    - ['#领通知书', left, mail]
-    - ['#伊犁之行', right, plane]
-    - [秋, left, sprig]
-    - [冬, right, peaks]
-  wx-6cfe75e9f66f6bc3112a:
-    - [有了一个漫长, right, ticket]
-    - [我也怀疑过, left, stars]
+    - [夏, right, travel/ferris]
+    - ['#领通知书', left, keepsakes/letter]
+    - [秋, right, flora/maple]
   wx-70854993596d771ca802:
-    - [入校, right, ticket]
-    - [放一张手机, left, cat]
-    - [上课, right, crayon]
-    - [遗传实验课, left, butterfly]
-    - [520限定, right, mail]
-    - [大家都在, left, openbook]
-    - [20岁, right, cake]
-    - [“给自己买花, left, poppy]
-    - [一些景, right, camera]
-    - [初春, left, sprig]
-    - [雨后透过, right, cloud]
-    - [每天都能看到雪山, left, peaks]
-    - [宿舍自习室, right, moon]
-  wx-7da00fccccb687fcac93:
-    - [说到二十岁, right, ticket]
-    - [我想，长大, left, plane]
-  wx-84f8a9a826513ab87ea3:
-    - [关于时以, right, stars]
-    - [经常会写, left, crayon]
-    - [最喜欢的一段话, right, poppy]
-  wx-af0285070d16d9bc33ef:
-    - [九点钟, right, tea]
+    - [最难忘的就是机能实验, right, study/microscope]
+    - [20岁, left, flora/bouquet]
+    - [雨后透过, right, sky/umbrella]
   wx-cdae39456ffd72e5d316:
-    - [一抹红, right, ticket]
-    - [同心锁, left, padlock]
-    - [红山塔, right, sun]
-    - [滑冰场, left, cloud]
+    - [同心锁, left, keepsakes/lock]
 
 # File prefixes: borders, QR codes, sliced copies of the same photo and stickers.
 omit:
