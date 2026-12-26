@@ -283,3 +283,6 @@ body:has(.brief) footer{padding-top:52px}
   .row:hover,.update:hover{transform:translateX(4px)}
 }
 @media(prefers-reduced-motion:reduce){.shortcuts svg{transition:none}}
+
+.post-video{margin:1.4em 0}
+.post-video video{display:block;width:100%;height:auto;border-radius:6px;box-shadow:var(--shadow);background:#000}

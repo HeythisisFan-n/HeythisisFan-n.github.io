@@ -5,6 +5,7 @@
 /.hugo_build.lock
 /node_modules/
 /.wechat/
+/.workbuddy/
 .env*
 !.env.example
 *.log

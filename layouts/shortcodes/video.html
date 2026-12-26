@@ -1,0 +1,10 @@
+<figure class="post-video">
+  {{- $src := .Get "src" -}}
+  {{- $v := .Page.Resources.GetMatch $src -}}
+  {{- if not $v }}{{ errorf "video resource missing: %s" $src }}{{ end -}}
+  {{- $poster := "" -}}
+  {{- with .Get "poster" -}}{{- with $.Page.Resources.GetMatch . -}}{{- $poster = .RelPermalink -}}{{- end -}}{{- end -}}
+  <video controls playsinline preload="metadata"{{ with $poster }} poster="{{ . }}"{{ end }}>
+    <source src="{{ $v.RelPermalink }}" type="video/mp4">
+  </video>
+</figure>
