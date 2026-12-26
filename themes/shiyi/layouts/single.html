@@ -12,12 +12,22 @@
     {{ if .Params.source }}<img class="avatar" src="{{ "icons/avatar.png" | relURL }}" width="128" height="128" alt="时以的头像">{{ end }}
     <h1>{{ partial "entry-title.html" $entry }}</h1>
     {{ if .Params.source }}<a href="{{ $entry.RelPermalink }}">收录于日记 · {{ $entry.Date.Format "2006.01.02" }}</a>
-    {{ else }}<time>{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+    {{ else }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      {{ if and (strings.Contains .RawContent "{{< video ") (ne .Title (partial "entry-title.html" .)) }}
+        <span class="video-note"> · {{ .Title }}</span>
+      {{ end }}
+    {{ end }}
   </div>
   <div class="prose">{{ partial "journal.html" $entry }}</div>
   <nav class="endnote">
-    {{ if .Params.source }}<a href="{{ "index.xml" | relURL }}">订阅 RSS</a>{{ else }}<a href="{{ "posts/" | relURL }}">← 全部日记</a>{{ end }}
+    {{ if .Params.source }}<a href="{{ "index.xml" | relURL }}">订阅 RSS</a>{{ else }}<a href="{{ "posts/" | relURL }}#entry-{{ .File.ContentBaseName }}">← 全部日记</a>{{ end }}
     {{ with $entry.Params.wechat_url }}<a href="{{ . }}">阅读公众号原文 ↗</a>{{ end }}
   </nav>
+  {{ if eq .Section "posts" }}
+    <nav class="neighbors" aria-label="继续阅读">
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>← 更早一篇</small>{{ partial "entry-title.html" . }}</a>{{ end }}
+      {{ with .NextInSection }}<a class="newer" href="{{ .RelPermalink }}"><small>更新一篇 →</small>{{ partial "entry-title.html" . }}</a>{{ end }}
+    </nav>
+  {{ end }}
 </article>
 {{ end }}

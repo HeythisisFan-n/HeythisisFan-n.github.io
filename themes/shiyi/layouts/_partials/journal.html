@@ -5,16 +5,23 @@
 {{- else -}}
   {{- $omit := index $book.omit $id -}}
   {{- $passages := index $book.passages $id -}}
+  {{- $edits := index $book.edits $id | default dict -}}
+  {{- $caption := false -}}
+  {{- $chapter := 0 -}}
   {{- $seen := slice -}}
   {{- $photos := slice -}}
+  {{- $photoNumber := 0 -}}
   {{- $mounts := slice "tape" "corners" "instant" "clip" "stamp" "washi" "linen" -}}
   {{- $group := .Date.Day -}}
   {{- $quote := false -}}
   {{- $body := replace .RawContent "\r\n" "\n" -}}
   {{- if and (eq $id "wx-7ee705cd8ed4f50f706b") (eq (strings.TrimSpace $body) (replace .Title "\n" " ")) -}}
     {{- $body = replace .Title "\n" "  \n" -}}
-  {{- else if eq $id "wx-936a11deab7d0b9e0378" -}}
-    {{- $body = strings.TrimPrefix "答应自己：" (strings.TrimSpace $body) | replaceRE `([1-4])\.` "\n$1. " -}}
+  {{- else if in (slice "wx-936a11deab7d0b9e0378" "wx-1b413a1572ae89dd70fe") $id -}}
+    {{- $body = strings.TrimPrefix "答应自己：" (strings.TrimSpace $body) | replaceRE `\s*([1-4])\.` "\n$1. " -}}
+  {{- end -}}
+  {{- range $edits.breaks -}}
+    {{- $body = replace $body (print "。" .) (print "。\n\n" .) -}}
   {{- end -}}
   {{- $blocks := split $body "\n\n" -}}
   {{- range $i, $block := $blocks | append "" -}}
@@ -31,12 +38,21 @@
       {{- end -}}
       {{- $text = strings.TrimPrefix (index . 0) $text -}}
     {{- end -}}
-    {{- $label := trim $text "&*_" -}}
+    {{- $text = replace $text "散步  \n**" "散步**" -}}
+    {{- $label := strings.TrimPrefix `\# ` (trim $text "&*_") -}}
+    {{- if and (eq $id "wx-ef130292ba54a325c692") (hasPrefix $label "💙") }}{{ continue }}{{ end -}}
+    {{- if or (in $edits.skip $label) (in $edits.skip $text) }}{{ continue }}{{ end -}}
+    {{- if and (eq $label "ALMOST") (gt $chapter 0) }}{{ continue }}{{ end -}}
+    {{- with index ($edits.rename | default dict) $label -}}
+      {{- $text = . -}}{{- $label = . -}}
+    {{- end -}}
+    {{- if eq $label "↑" }}{{ $caption = true }}{{ continue }}{{ end -}}
     {{- if and (not $last) (or (not $text) (in $book.skip $label)) }}{{ continue }}{{ end -}}
     {{- with $photos -}}
       <div class="prints" data-mount="{{ index $mounts (mod $group (len $mounts)) }}">
-        {{- range $n, $photo := . -}}
-          <a href="{{ .RelPermalink }}" aria-label="查看原图 · {{ partial "entry-title.html" $ }} · {{ add $n 1 }}" style="--ratio:{{ div (float .Width) .Height }}"><img loading="lazy" decoding="async" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""></a>
+        {{- range . -}}
+          {{- $photoNumber = add $photoNumber 1 -}}
+          <a href="{{ .RelPermalink }}" aria-label="查看原图 · {{ partial "entry-title.html" $ }} · {{ $photoNumber }}" style="--ratio:{{ div (float .Width) .Height }}"{{ if gt .Height (mul .Width 2) }} class="long-print"{{ end }}><img loading="lazy" decoding="async" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""></a>
         {{- end -}}
       </div>
       {{- $group = add $group 1 -}}
@@ -51,21 +67,25 @@
     {{- end -}}
     {{- if eq $label "一切终" }}{{ $label = "一切终将过去" }}{{ end -}}
     {{- if and (eq $label "20岁") (eq $id "wx-7da00fccccb687fcac93") }}{{ continue }}{{ end -}}
-    {{- if in (slice "生活不是上帝的诗篇，" "很希望自己是一棵树，") $text | or (hasPrefix $text "最喜欢的一段话↓") -}}
+    {{- if eq $text "我来到这个世界为的是看太阳，" }}<div class="verse">{{ end -}}
+    {{- if in (slice "生活不是上帝的诗篇，" "很希望自己是一棵树，" "我一边踉跄前行，" "《肖申克的救赎》") $label | or (hasPrefix $text "最喜欢的一段话↓") -}}
       {{- $quote = true -}}<blockquote>
     {{- end -}}
-    {{- if in $book.headings $label -}}
-      <h2>{{ $label }}</h2>
-    {{- else if eq $label "ALMOST" -}}
-      <h2>Almost Lover</h2>
+    {{- if or (in $book.headings $label) (eq $label "ALMOST") -}}
+      {{- $chapter = add $chapter 1 -}}
+      <h2 id="chapter-{{ $chapter }}">{{ if eq $label "ALMOST" }}Almost Lover{{ else }}{{ $label }}{{ end }}</h2>
+    {{- else if or $caption (hasPrefix $text "▲") -}}
+      <p class="caption">{{ $.RenderString (strings.TrimPrefix "▲" $text) }}</p>
+      {{- $caption = false -}}
     {{- else if hasPrefix $text "◎" -}}
       <p class="aside">{{ strings.TrimPrefix "◎" $text }}</p>
     {{- else -}}
       {{- $.RenderString (dict "display" "block") $text -}}
     {{- end -}}
-    {{- if and $quote (in (slice "—迟子建" "——黎戈" "——三毛") $text) -}}
+    {{- if and $quote (in (slice "—迟子建" "——黎戈" "——三毛" "/ 太宰治" "而美好的事物永不消逝。") $label) -}}
       </blockquote>{{- $quote = false -}}
     {{- end -}}
+    {{- if eq $text "直到人生的最后时光！" }}</div>{{ end -}}
   {{- end -}}
   {{- if $quote }}</blockquote>{{ end -}}
 {{- end -}}

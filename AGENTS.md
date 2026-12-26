@@ -110,6 +110,8 @@ npm run release
 - 贴画随相关段落滚走。短文通常一张，长文只在转折处点缀，照片密集处留白，避免跨篇重复和叠加底图。宽屏让大幅贴画自然散落，变化大小、角度和间距；窄屏只留页角。首页轮播的花与箭头须留出间距，检查手机、平板及宽屏。照片装裱按组轮换，同组统一，至少保留五种样式。
 - 本地打开 `themes/shiyi/assets/paint/index.html` 搜索并复制素材名。新稿可设置 `stickers: [study/novel, flora/lotus]`，第二张可省略；历史稿在 `journal.yaml` 的 `stickers` 中配置首尾，`passages` 用唯一段首匹配中间贴画。`margin.html` 仅发布引用的素材。图鉴至少保留 200 张独立作品，优先选有手绘纹理和柔和边缘的插画，避免生硬矢量感。新增素材使用 480×480 透明 WebP，同步更新 `paint/library.js` 和测试。
 - `themes/shiyi/data/journal.yaml` 记录已审核历史稿的展示标题与装饰图文件名前缀；`_partials/journal.html` 只为清单内文章整理段落、引用和照片。新增或重新拉取素材后逐篇核对，不自动过滤未审核文章。保留原稿、图片和微信导出逻辑，避免仅因博客排版触发回传。
+- Journal 按年倒序，每页最多 6 篇，同年均分，宽屏双页、手机单页。根据窗口宽高调整书本比例，使用带纤维颗粒的哑光纸纹 `assets/paper.webp` 和半透明彩色年份贴，避免镜面高光。保留装订和书脊层次；翻页时纸背与阴影随折痕移动，支持拖动、松手回落和减少动效。年份标签、页码跳转、文章返回定位共用 `list.html` 的静态页，关闭脚本仍须可读全部文章。检查跨年翻页、浏览器后退、键盘和窄屏。历史稿的 `edits` 可按篇调整分类、忽略模板文字、合并标题和在指定句首分段；照片说明和章节定位须随正文核对。
+- 书页和跳页目录共用的纸纹由 [ambientCG Paper001](https://ambientcg.com/a/Paper001)（[CC0 1.0](https://docs.ambientcg.com/license/)）的颜色与法线贴图调色、合成和裁切而成。修改目录时检查当前页标记、方向键、Home / End、Esc 关闭和焦点返回。
 - 本地与 Pages 共用 `hugo.toml`。`themes/shiyi/data/scrapbook.toml` 配置标题、便笺和照片。`post` 为 `content/posts/` 下的目录名，`file` 为配图文件名，`caption` 为照片标题。首项是首页首图，引用的文章必须公开。
 - `themes/shiyi/layouts/baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分管首页、列表、正文。`_partials/stickers.html` 存放 SVG 插画，主题内 `assets/shiyi.css` 和 `assets/shiyi.js` 控制样式和交互。`themes/shiyi/content/photos/index.md` 提供相册页。Caveat 和 Caveat Brush 从本地加载，附 SIL OFL 许可。
 - 根目录 `layouts/` 仅挂载共享图标、微信导出模板 `home.json` 和短代码。在 `layouts/shortcodes/` 添加 HTML 组件，例如 `{{< note >}}提示文字{{< /note >}}`。保持全局原始 HTML 执行关闭。

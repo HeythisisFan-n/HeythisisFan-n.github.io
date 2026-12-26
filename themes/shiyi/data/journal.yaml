@@ -1,13 +1,46 @@
 # Only the reviewed imports use these print layouts. Keep the WeChat originals intact.
 titles:
+  wx-4879aa68f76ea353073a: 悠长假期
+  wx-4c4d58fa82299504e19c: 漫步云端的人
+  wx-b6e5840e9a8cb0993e77: 听听宇宙的声音
+  wx-d4f2e65655e7e03ccb33: 七零八碎的我
+  wx-d5a2e46142c5b76e0fc9: 今天开心吗？
+  wx-8f39028beebaf9012ccf: 七夕
+  wx-7c546dd2fbedbf7c403d: 十九岁生日
+  wx-7fb82643a95520426c52: 从茶叶中提取咖啡因
+  wx-a78ce903af29245539ee: 祝小史生日快乐
+  wx-aa6e5883329ba90d927a: 一起做快乐小孩
+  wx-afbc56a415db05ddfc62: 我的第一个 Vlog
+  wx-d94a5bd9e5a2c6dd1b5d: 想多一些这样的日子
   wx-70854993596d771ca802: 学期总结
   wx-7ee705cd8ed4f50f706b: 被坚定地选择
-  wx-936a11deab7d0b9e0378: 答应自己
+  wx-936a11deab7d0b9e0378: 答应自己 · 短笺
   wx-2750887e1742cf697ed5: 告别式
   wx-3efdffc4dc4a0a50cba6: 原来云知道
 
 # 首图与可选的尾图。短笺只放一张，留出完整的阅读空间。
 stickers:
+  wx-4879aa68f76ea353073a: [travel/instant-camera, fruit/watermelon]
+  wx-4c4d58fa82299504e19c: [places/snowpeak]
+  wx-64d4442167b4f1d89a31: [animals/swallow]
+  wx-789d19694afe7f51d1fb: [flora/sunflower, animals/dove]
+  wx-7c546dd2fbedbf7c403d: [food/cake]
+  wx-7fb82643a95520426c52: [study/flask]
+  wx-8b44a9e745fd2f7317f1: [animals/bear, food/cupcake]
+  wx-8f39028beebaf9012ccf: [flora/rose]
+  wx-a78ce903af29245539ee: [keepsakes/balloons]
+  wx-a98fab949716718e6e55: [home/lamp, home/pillow]
+  wx-aa6e5883329ba90d927a: [sky/kite]
+  wx-afbc56a415db05ddfc62: [keepsakes/film]
+  wx-b6e5840e9a8cb0993e77: [sky/saturn]
+  wx-bb60921f659b79d15acb: [food/lemonade]
+  wx-d4f2e65655e7e03ccb33: [keepsakes/beads]
+  wx-d5a2e46142c5b76e0fc9: [home/tea]
+  wx-d94a5bd9e5a2c6dd1b5d: [travel/bike]
+  wx-da842569f67b515f6057: [keepsakes/gift]
+  wx-eea66f9fe8900345df2e: [places/campus, study/books]
+  wx-ef130292ba54a325c692: [home/candle, places/surf]
+  wx-fc7cb74bf0a712cbd305: [flora/fern-leaf, travel/ticket]
   wx-17916e9b8425a5501bfa: [sky/eclipse, travel/plane]        # 从此昼夜不相逢
   wx-1b413a1572ae89dd70fe: [study/checklist]                  # 答应自己
   wx-2750887e1742cf697ed5: [keepsakes/letters, sky/wind]     # 告别式
@@ -27,6 +60,16 @@ stickers:
 
 # 按段首文字定位，随段落移动。每项为 [段首, 页边, 插画]。
 passages:
+  wx-8b44a9e745fd2f7317f1:
+    - [关于日常, right, animals/rabbit]
+    - [关于照片, left, keepsakes/locket]
+    - [听说我小时候烫了卷发的她, right, keepsakes/ribbon]
+  wx-eea66f9fe8900345df2e:
+    - [想吃冰激凌, right, food/icecream]
+  wx-fc7cb74bf0a712cbd305:
+    - [给大家安利芋圆珍珠奶茶做法, right, home/cocoa]
+  wx-789d19694afe7f51d1fb:
+    - [与自己和解, right, places/lake]
   wx-e4eef9305b2636eb7c51:
     - [她坐在百里香, left, flora/lavender]
   wx-40a1a68505b58310cb4f:
@@ -42,6 +85,15 @@ passages:
 
 # File prefixes: borders, QR codes, sliced copies of the same photo and stickers.
 omit:
+  wx-1b413a1572ae89dd70fe: []
+  wx-4879aa68f76ea353073a: [a2c068, 5ba13e, b1cc25, 38d5e8, a6069b, 38b6df, 697fdd, b78631, dffa04, '681789']
+  wx-789d19694afe7f51d1fb: [80d7e2, 1da018]
+  wx-8b44a9e745fd2f7317f1: [f329f1, 6a304f, 5d6e35, d4c8c9, 77fbec, c64297]
+  wx-a98fab949716718e6e55: [872b14, 18ca38, 96cb4c, 7a6463, a64cf2, b686ed, 6454c1, 00f37e]
+  # Keep the uncropped flowers here; the same sunset already appears in 十八岁所见.
+  wx-eea66f9fe8900345df2e: [e5cee4, ece485, a2f6ff, dd0bfb, 2be1a7, 79624e, 43fc57, '901c50', 5cc992]
+  wx-ef130292ba54a325c692: [832fc0, '545058', 13a71d, 7ab1be, 74b634, '146e01']
+  wx-fc7cb74bf0a712cbd305: [54a456, '020494', 0d71e6, c302a0]
   wx-17916e9b8425a5501bfa: [d530bb, dfc343]
   wx-2750887e1742cf697ed5: [a318ef, 865b40, 0bdd58]
   wx-40a1a68505b58310cb4f: [d33b66]
@@ -57,7 +109,42 @@ omit:
   wx-7ee705cd8ed4f50f706b: []
   wx-936a11deab7d0b9e0378: []
 
-headings: [关于时以, 关于我, 来日方长, 原来, 一切终将过去, 春, 夏, 秋, 冬, 冰瀑, 一抹红, 同心锁, 红山塔, 滑冰场, 入校, 上课, 20岁, 一些景]
+headings:
+  [关于时以, 关于我, 来日方长, 原来, 一切终将过去, 春, 夏, 秋, 冬, 冰瀑, 一抹红, 同心锁, 红山塔, 滑冰场, 入校, 上课, 20岁, 一些景,
+   关于出生, 关于成长, 关于日常, 关于照片, 写在最后, 暗夜的喧嚣, 一朵云做的岛, 懒, 与自己和解, 变勇敢,
+   一些绿, 去见你, 芝华塔尼欧, 日常, 关于校园, 关于了凡, 好久不见, 你好，21岁, 我来到这个世界为的是看太阳,
+   和漂亮小史~, 和静雯姐姐~, 和妹妹~, 居家片段~]
+edits:
+  wx-53ce9b9dbc32a3f83da4:
+    kind: 短笺
+  wx-a98fab949716718e6e55:
+    breaks: [夜晚的副作用也会, 我弃用了陪伴我多, 我是个极度拧巴的]
+  wx-70854993596d771ca802:
+    skip: [SUMMER, '2021']
+    breaks: [上网课的日子可能, 实验结束发现白大, 生日提前一周的时]
+  wx-af0285070d16d9bc33ef:
+    skip: ['THANKS FOR READING :)']
+    breaks: [就是每次开完药回, 第一次见面的时候]
+  wx-17916e9b8425a5501bfa:
+    breaks: [我遇到的那个人，]
+  wx-ef130292ba54a325c692:
+    kind: 随笔
+    breaks: [我想，一方面是因]
+  wx-8b44a9e745fd2f7317f1:
+    breaks: [等待检查结果的时, 至于为什么发现得, 但当护士把我妹抱, 印象特别深刻的是, 你以为我妹这么凶, 我妹还很聪明，想]
+    skip: ['1', '\_', 写在, 时以, 长按二维码关注我, 想和你分享小日常]
+    rename: {最后: 写在最后}
+  wx-4879aa68f76ea353073a:
+    skip: [悠长, 假期~, 永, '\-持续更新']
+    rename: {远迎着光走~: 永远迎着光走~}
+  wx-789d19694afe7f51d1fb:
+    breaks: [不过说实话，这种, 终于，在积攒了足, 临近期末时发生了, 这次，是在自己的, 今年夏天，我没来]
+    skip: [NO.01, NO.02, NO.03, '\-持续更新']
+  wx-eea66f9fe8900345df2e:
+    skip: [☆★☆★☆, 关于, THE, 𐂂时以]
+    rename: {校园: 关于校园, 了凡: 关于了凡}
+  wx-fc7cb74bf0a712cbd305:
+    skip: [五, '❀ ͜҉', AMERICA, SAY HI, 月, '͜҉ ͜✿', '去/见/风/景 去/见/你', ꜱᴍɪʟᴇ, ˙˘˙, ☆, ♡, ┏┅┅┅┅┅┅┅┅☆, ┗┅┅┅┅┅┅┅┅┛, '~ THE END ~', 时以]
 skip:
   - 新建文本，单击两次进入编辑
   - 如果喜欢就点击右下角『在看』哦

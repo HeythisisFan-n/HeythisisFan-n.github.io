@@ -1,12 +1,56 @@
 {{ define "main" }}
-<h1 class="index-title"><svg viewBox="-6 -6 112 112" aria-hidden="true"><use href="#book"/></svg>{{ .Title }} <span>Journal</span></h1>
-<div class="spread">
-{{ range .Pages.GroupByDate "2006" }}
-<section>
-<h2>{{ .Key }} <small>{{ len .Pages }} 篇</small></h2>
-{{ range .Pages }}<a class="row" href="{{ .RelPermalink }}"><time>{{ .Date.Format "01.02" }}</time><span>{{ partial "entry-title.html" . }}</span></a>{{ end }}
-{{ if le (len .Pages) 7 }}<svg class="pressed" aria-hidden="true" viewBox="0 0 110 110"><use href="#daisy"/></svg>{{ end }}
-</section>
-{{ end }}
+{{ $years := .Pages.GroupByDate "2006" }}
+{{ $paper := resources.Get "paper.webp" | fingerprint }}
+<div class="journal" style="--paper-grain:url('{{ $paper.RelPermalink }}')">
+  <h1 class="index-title"><svg viewBox="-6 -6 112 112" aria-hidden="true"><use href="#book"/></svg>{{ .Title }} <span>Journal</span></h1>
+  <nav class="years" aria-label="按年份翻阅">
+    {{ range $years }}<a href="#y{{ .Key }}-1" aria-label="{{ .Key }} 年，共 {{ len .Pages }} 篇">{{ .Key }}</a>{{ end }}
+  </nav>
+  <div class="binding">
+  <div class="spread">
+  {{ $number := 0 }}
+  {{ range $years }}
+    {{ $year := .Key }}
+    {{ $entries := .Pages }}
+    {{ $total := len $entries }}
+    {{ $count := div (add $total 5) 6 }}
+    {{ $offset := 0 }}
+    {{ range $part := seq $count }}
+      {{ $size := div $total $count }}
+      {{ if le $part (mod $total $count) }}{{ $size = add $size 1 }}{{ end }}
+      {{ $number = add $number 1 }}
+      <section class="leaf {{ if modBool $number 2 }}recto{{ else }}verso{{ end }}" id="y{{ $year }}-{{ $part }}" data-year="{{ $year }}">
+        <h2>{{ $year }} <small>{{ if gt $count 1 }}第 {{ $part }} / {{ $count }} 页 · {{ end }}共 {{ $total }} 篇</small></h2>
+        {{ range first $size (after $offset $entries) }}
+          {{ $edits := index site.Data.journal.edits .File.ContentBaseName }}
+          <a class="row" href="{{ .RelPermalink }}" id="entry-{{ .File.ContentBaseName }}">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+            <span>{{ partial "entry-title.html" . }}</span>
+            <small>{{ if $edits.kind }}{{ $edits.kind }}{{ else if strings.Contains .RawContent "{{< video " }}影像{{ else if strings.Contains .RawContent "![" }}图文{{ else if lt .WordCount 180 }}短笺{{ else }}随笔{{ end }}</small>
+          </a>
+        {{ end }}
+        {{ if le $size 3 }}
+          <div class="keepsake">
+            {{ with resources.Get "paint/home/window.webp" }}<img class="pressed" src="{{ .RelPermalink }}" alt="">{{ end }}
+            {{ if eq $year "2024" }}<p>一朵云做的岛</p>{{ end }}
+          </div>
+        {{ end }}
+        <div class="folio" aria-hidden="true">— {{ printf "%02d" $number }} —</div>
+      </section>
+      {{ $offset = add $offset $size }}
+    {{ end }}
+  {{ end }}
+  </div>
+  </div>
+  <nav class="pager" aria-label="日记翻页" hidden>
+    <button type="button">← 上一页</button>
+    <div class="jump">
+      <button type="button" aria-expanded="false" aria-controls="page-list">
+        <span aria-live="polite"></span> <small>目录</small>
+      </button>
+      <div id="page-list" hidden></div>
+    </div>
+    <button type="button">下一页 →</button>
+  </nav>
 </div>
 {{ end }}

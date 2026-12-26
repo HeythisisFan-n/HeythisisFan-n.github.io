@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1 class="index-title">标签 <span>Tags</span></h1>
+{{ range .Pages }}
+  <a class="row" href="{{ .RelPermalink }}">{{ .Title }} · {{ len .Pages }} 篇</a>
+{{ else }}
+  <p class="all">还没有标签，<a href="{{ "posts/" | relURL }}">去翻翻日记 →</a></p>
+{{ end }}
+{{ end }}

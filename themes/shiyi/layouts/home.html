@@ -9,7 +9,8 @@
   </div>
   <aside class="note">
     <h2>Dear diary,</h2>
-    <p>{{ $book.note }}<br>{{ $book.line }}</p>
+    <p>{{ $book.note }}</p>
+    <p>{{ $book.line }}</p>
     <span aria-hidden="true">♡</span>
     <svg class="butterfly" aria-hidden="true" viewBox="0 0 120 100"><use href="#butterfly"/></svg>
   </aside>
@@ -30,7 +31,7 @@
         {{ $image := $page.Resources.GetMatch .file }}
         <a class="slide" href="{{ $page.RelPermalink }}" {{ if $i }}hidden{{ end }}>
           <img src="{{ $image.RelPermalink }}" alt="{{ .caption }}" {{ if $i }}loading="lazy"{{ end }}>
-          <span>{{ .caption }} · {{ $page.Title }}</span>
+          <span>{{ .caption }}<span class="slide-source"> · {{ partial "entry-title.html" $page }}</span></span>
         </a>
       {{ end }}
       <div class="turn">
