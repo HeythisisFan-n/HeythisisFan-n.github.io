@@ -1,12 +1,13 @@
 @font-face{font-family:Brush;src:url(../fonts/brush.ttf);font-display:swap}
 @font-face{font-family:Pen;src:url(../fonts/caveat.ttf);font-display:swap}
-:root{--ink:#573920;--rust:#a44522;--honey:#c88139;--paper:#fffdf6;--shadow:0 3px 5px #62371424,0 1px 2px #5d351720}
+:root{--ink:#573920;--rust:#a44522;--honey:#c88139;--paper:#fffdf6;--shadow:0 3px 5px #62371424,0 1px 2px #5d351720;
+  --text-font:Georgia,"KaiTi","STKaiti","Songti SC",serif}
 *{box-sizing:border-box}
 html{overflow-x:hidden}
 body{margin:0;overflow-x:clip;color:var(--ink);background-color:#f7f3e9;
   display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
   background-image:linear-gradient(#b4825421 1px,transparent 1px),linear-gradient(90deg,#b4825421 1px,transparent 1px);
-  background-size:16px 16px;font:16px/1.65 Georgia,"KaiTi","STKaiti","Songti SC",serif}
+  background-size:16px 16px;font:16px/1.65 var(--text-font)}
 body:after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.105;mix-blend-mode:multiply;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='166' height='166'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23f)' d='M0 0h166v166H0z'/%3E%3C/svg%3E")}
 header{background:#c9833e;box-shadow:0 2px #9f5e2324;color:#fff9e9}
@@ -20,6 +21,9 @@ header a[aria-current]{position:relative;color:white}
 header a[aria-current]:after{content:"";position:absolute;inset:auto -5% -2px;height:3px;border-top:2px solid #ffe3ae;border-radius:50%;rotate:-3deg}
 :focus-visible{outline:2px dashed #975037;outline-offset:3px}
 h1,h2,p{margin:0}
+.note p,.update span,.slide>span,.leaf .row span,.leaf small,.photos span,.prose .caption,.prose .aside,
+.chapters a,.neighbors small,.endnote a,.video-note,.profile .mast a,.jump small{
+  -webkit-text-stroke:.3px currentColor}
 main{width:min(1160px,86%);margin:clamp(36px,4.5vh,58px) auto 0}
 .desk{display:grid;grid-template-columns:29% 1fr 41%;gap:42px 32px;align-items:stretch}
 .title{grid-column:1/3;position:relative;align-self:center;text-align:center;transform:rotate(-3deg);padding-bottom:6px}
@@ -29,26 +33,32 @@ main{width:min(1160px,86%);margin:clamp(36px,4.5vh,58px) auto 0}
 .title div:after{transform:rotate(-4deg)}
 .spark,.peeking,.butterfly,.sprig,.daisy,.stamp{position:absolute;pointer-events:none;z-index:2}
 .spark{width:10%;left:-6%;top:-22%;transform:rotate(7deg)}
-.note,.updates,.print,.sheet,.photos a{background:var(--paper);box-shadow:var(--shadow)}
-.note{padding:17px 21px 22px 33px;position:relative;transform:rotate(1.8deg);background-image:linear-gradient(90deg,transparent 23px,#d790783f 23px 24px,transparent 24px),repeating-linear-gradient(transparent 0 27px,#abc2c552 27px 28px);background-position:0 0,0 -4px}
+/* Tilt the paper independently so small text stays on the pixel grid. */
+.note,.updates,.print{position:relative;isolation:isolate}
+.note:after,.updates:after,.print:after,.photos a:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.note:after,.updates:after,.print:after,.sheet,.photos a:after{background:var(--paper);box-shadow:var(--shadow)}
+.note{padding:17px 21px 22px 33px}
+.note:after{rotate:1.8deg;background-image:linear-gradient(90deg,transparent 23px,#d790783f 23px 24px,transparent 24px),repeating-linear-gradient(transparent 0 27px,#abc2c552 27px 28px);background-position:0 0,0 -4px}
 .note h2{font:32px/36px Pen,cursive;color:var(--rust)}
 .note p{line-height:28px;font-size:15px;text-wrap:balance}
 .note span{position:absolute;right:35px;top:13px;transform:rotate(14deg);font:32px Pen;color:#c94c2a}
 .note:before,.print:before{content:"";position:absolute;width:110px;height:30px;left:50%;top:-14px;background:#ddba7c9c;clip-path:polygon(0 0,100% 0,98% 15%,100% 30%,98% 45%,100% 60%,98% 75%,100% 90%,99% 100%,0 100%,2% 83%,0 68%,2% 54%,0 40%,2% 26%);transform:translateX(-50%) rotate(-5deg);z-index:2}
 .butterfly{right:-53px;bottom:-30px;width:108px;transform:rotate(26deg);filter:drop-shadow(1px 3px 2px #55331f44)}
-.updates{position:relative;border-radius:13px;padding:24px 23px 13px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-1deg)}
-.updates:before{content:"";position:absolute;inset:7px;border:1.5px dashed #cb945f99;border-radius:9px;pointer-events:none}
+.updates{padding:24px 23px 13px;display:flex;flex-direction:column;justify-content:space-between}
+.updates:after{rotate:-1deg;border-radius:13px}
+.updates:before{content:"";position:absolute;inset:7px;rotate:-1deg;border:1.5px dashed #cb945f99;border-radius:9px;pointer-events:none}
 .peeking{width:91px;top:-55px;right:12px;transform:rotate(4deg)}
 .updates h2,.sheet h2{font:36px/1 Pen,cursive;color:var(--rust);text-align:center;margin-bottom:10px}
 .updates b{font-size:19px;vertical-align:middle;color:#e9a037}
 .update,.row{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px dotted #b9966d99}
 time{color:#9d522c;font:13px 'Courier New',monospace;white-space:nowrap}
-.update span{font-size:15px;line-height:1.45;overflow-wrap:anywhere;text-wrap:balance}
+.update span{font-size:16px;line-height:1.45;overflow-wrap:anywhere;text-wrap:balance}
 .all{gap:6px;font-size:14px;font-weight:bold;padding:11px 0 4px;color:var(--rust)}
 .all span,.turn button{font:26px/1 Pen,cursive}
 .sprig{width:81px;bottom:-26px;left:-36px;transform:rotate(-26deg);filter:drop-shadow(2px 3px 1px #593b2438)}
 .frame{grid-column:2/-1;position:relative;min-width:0;display:flex}
-.print{width:100%;padding:12px 12px 0;position:relative;transform:rotate(.65deg);display:flex;flex-direction:column}
+.print{width:100%;padding:12px 12px 0;display:flex;flex-direction:column}
+.print:after{rotate:.65deg}
 .print:before{background:repeating-linear-gradient(45deg,#bd683a77 0 6px,#eebb8099 6px 12px);transform:rotate(-16deg);left:-25px;top:5px}
 .slide:not([hidden]){display:flex;flex:1;flex-direction:column}
 .slide img{width:100%;height:0;min-height:0;flex:1;object-fit:cover;filter:saturate(1.07)}
@@ -106,8 +116,8 @@ footer{margin-top:auto;font:17px Pen;text-align:center;color:#906849;padding:36p
 .neighbors,.chapters{display:flex;gap:12px 24px;margin-top:18px}
 .neighbors a{max-width:48%;line-height:1.5}
 .neighbors .newer{margin-left:auto;text-align:right}
-.neighbors small{display:block;color:var(--rust);margin-bottom:4px}
-.chapters{flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#864f2d}
+.neighbors small{display:block;color:var(--rust);margin-bottom:4px;font-size:15px}
+.chapters{flex-wrap:wrap;gap:6px 18px;font-size:16px;color:#864f2d}
 .chapters a{border-bottom:1px dotted #b9966d}
 .avatar{float:right;margin:0 0 12px 16px;border:5px solid white;box-shadow:var(--shadow);transform:rotate(5deg)}
 .sheet h2{margin:34px auto 10px;text-align:left}
@@ -116,8 +126,8 @@ footer{margin-top:auto;font:17px Pen;text-align:center;color:#906849;padding:36p
 .prose{margin:22px 0 32px;font-size:clamp(17px,1.52vw,20px);line-height:1.9;counter-reset:chapter}
 .prose p{margin:.8em 0}
 .prose strong,.prose h2{background:linear-gradient(transparent 65%,#f6d99288 65% 92%,transparent 92%);width:fit-content}
-.prose h2{margin:2em 0 .65em;font: bold 1.28em/1.45 "KaiTi","STKaiti",serif;counter-increment:chapter;scroll-margin-top:1em}
-.prose .caption{font-size:.86em;line-height:1.65;color:#805438;text-align:center;margin:-.8em auto .6em}
+.prose h2{margin:2em 0 .65em;font:bold 1.28em/1.45 var(--text-font);counter-increment:chapter;scroll-margin-top:1em}
+.prose .caption{font-size:max(15px,.86em);line-height:1.65;color:#805438;text-align:center;margin:-.8em auto .6em}
 .prose .caption:before{content:"✧ ";color:#a96936}
 .prose .verse{border-left:2px solid #deb984;padding-left:1em;margin:1em 0}
 .prose .verse p{margin:.12em 0}
@@ -170,12 +180,13 @@ html:has(.viewer[open]){overflow:hidden}
 .index-title svg{width:1.9em;overflow:visible;filter:drop-shadow(0 3px 1px #57392036)}
 .index-title span{font:1.18em Pen;color:var(--rust);rotate:-7deg;letter-spacing:0}
 .archive{width:calc(100% - 152px);max-width:clamp(874px,124svh,1180px)}
-@media(min-width:951px) and (max-height:850px){
-  .archive{max-width:clamp(830px,calc(180svh - 500px),1054px)}
+@media(min-width:951px) and (max-height:1000px){
+  .archive{max-width:clamp(830px,calc(155svh - 365px),1180px)}
 }
 @media(min-width:951px) and (max-height:740px){
-  .spread>.leaf{min-height:445px}
-  .spread .leaf{--rule:46px;padding-block:24px 46px}
+  .spread>.leaf{min-height:clamp(382px,calc(100svh - 258px),445px)}
+  .spread .leaf{--rule:clamp(39px,calc(10svh - 25px),46px);padding-block:clamp(14px,calc(14svh - 76px),24px) 44px}
+  .spread .pressed{max-width:27svh}
 }
 .journal{scroll-margin-top:16px;container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr)}
 .journal .index-title{width:100%;margin-bottom:clamp(15px,2.2svh,26px)}
@@ -196,7 +207,7 @@ html:has(.viewer[open]){overflow:hidden}
 .pager button:disabled{opacity:.45;cursor:default}
 .jump{position:relative;z-index:4}
 .jump button{display:flex;align-items:center;gap:7px;color:var(--ink);font:24px/1 Pen}
-.jump small{font:14px "KaiTi","STKaiti",serif;color:var(--rust)}
+.jump small{font:14px var(--text-font);color:var(--rust)}
 .jump button:after{content:"";width:6px;height:6px;border:solid var(--rust);border-width:1.5px 1.5px 0 0;rotate:-45deg;margin-top:4px}
 .jump button[aria-expanded=true]:after{rotate:135deg;margin-top:-3px}
 #page-list{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 0;width:min(286px,92vw);overflow-y:auto;
@@ -230,10 +241,10 @@ html:has(.viewer[open]){overflow:hidden}
 .leaf.recto{background-position:0 0,0 0,117px 235px}
 .leaf h2{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;color:#96472a;font:clamp(42px,5.3cqw,56px)/1 Pen;
   border-bottom:3px double #b7926377}
-.leaf small{font:14px Georgia,"KaiTi",serif;color:#896245}
+.leaf small{font:14px var(--text-font);color:#896245}
 .leaf .row{font-size:clamp(16px,1.95cqw,20px);gap:clamp(10px,1.5cqw,16px);padding:7px 0;min-height:var(--rule);
   align-items:center;line-height:1.45;overflow-wrap:anywhere;border-bottom:1px solid #8e9f9c54}
-.leaf .row small{margin-left:auto;white-space:nowrap;font-size:12px;color:#806047;letter-spacing:.06em}
+.leaf .row small{margin-left:auto;white-space:nowrap;font-size:14px;color:#735039;letter-spacing:.04em}
 .row:target span{background:#fae7b2}
 .folio{position:absolute;bottom:17px;left:0;right:0;color:#916640;text-align:center;font:20px Pen}
 .leaf time{font:1.03em Pen;color:#995936}
@@ -259,12 +270,13 @@ html:has(.viewer[open]){overflow:hidden}
 .leaf img{-webkit-user-drag:none}
 .album{max-width:1220px}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,48px) clamp(22px,2.6vw,40px);margin:0 auto 30px}
-.photos a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:3.4% 3.4% 0;position:relative;rotate:-2deg;color:var(--ink);font-size:clamp(16px,1.35vw,19px)}
-.photos a:nth-child(2n){rotate:2.5deg}
-.photos a:nth-child(3n+2){translate:0 6%;rotate:1deg}
-.photos a:nth-child(3n+1):before,.photos a:nth-child(5):before{content:"";position:absolute;top:-3%;left:32%;width:37%;height:9%;rotate:-7deg;background:#d5b177a6}
+.photos a{--tilt:-2deg;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:3.4% 3.4% 0;position:relative;isolation:isolate;color:var(--ink);font-size:clamp(16px,min(1.35vw,2.1svh),19px)}
+.photos a:nth-child(2n){--tilt:2.5deg}
+.photos a:nth-child(3n+2){top:6%;--tilt:1deg}
+.photos a:after,.photos img{rotate:var(--tilt)}
+.photos a:nth-child(3n+1):before,.photos a:nth-child(5):before{content:"";position:absolute;z-index:1;top:-3%;left:32%;width:37%;height:9%;rotate:-7deg;background:#d5b177a6}
 .photos a:nth-child(5):before{rotate:9deg;background:repeating-linear-gradient(45deg,#71958088 0 6px,#b7c9a088 6px 12px)}
-.photos img{width:100%;display:block;grid-column:1/-1;aspect-ratio:1.42;object-fit:cover}
+.photos img{width:100%;display:block;grid-column:1/-1;aspect-ratio:1.42;object-fit:cover;transform-origin:center calc(50% + 1.25em)}
 .photos span{display:inline-block;padding:.72em 0}
 .photos time{font:1.1em Pen}
 .profile .mast{padding-top:10px;padding-bottom:24px}
@@ -276,9 +288,9 @@ html:has(.viewer[open]){overflow:hidden}
 .brief .prose ol{padding-left:1.45em}
 .brief .prose li::marker{color:var(--rust);font-family:Pen}
 body:has(.brief) footer{padding-top:52px}
-@media(max-width:1050px){
+@media(max-width:930px){
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .photos a:nth-child(3n+2){translate:none}
+  .photos a:nth-child(3n+2){top:auto}
 }
 @media(min-width:1050px){
   .title h1{font-size:min(5.7vw,78px)}
@@ -296,20 +308,67 @@ body:has(.brief) footer{padding-top:52px}
   .peeking{width:104px;top:-62px}
   .daisy{width:132px}
 }
-@media(max-width:1160px){
+@media(max-width:1160px), (max-height:980px){
   .note p{margin-right:50px}
   .butterfly{width:80px;right:-38px;bottom:-27px}
 }
 @media(max-width:930px){
   .desk{grid-template-columns:32% 1fr 43%;gap:40px 22px}
   .note{padding-left:29px;padding-right:6px}
-  .note p,.update span{font-size:14px}
+  .note p{font-size:14px}
   .updates{padding:19px 16px 11px}
   .update{gap:7px;padding:8px 0}
   .slide>span{margin-right:182px;font-size:14px;letter-spacing:0}
   .turn{right:64px;gap:0}
   .daisy{width:90px;right:-46px;bottom:20px}
   .stamp{right:-32px}
+}
+/* Fit the desktop scrapbook to the space left by browser chrome and display scaling. */
+@media(min-width:761px) and (max-height:1060px){
+  header nav{height:clamp(40px,5svh,50px);font-size:clamp(22px,2.6svh,26px)}
+  main{margin-top:clamp(24px,3.8svh,40px)}
+  footer{padding-block:clamp(6px,calc(5svh - 28px),25px)}
+  .home,.album{max-width:clamp(890px,119svh,1160px)}
+  .photos{gap:clamp(26px,4svh,40px) clamp(22px,3svh,32px)}
+  .sheet{padding-block:clamp(26px,4svh,42px)}
+  .sheet h1{font-size:clamp(29px,3.9svh,36px)}
+  .brief{margin-top:clamp(30px,6svh,64px)}
+  .brief .prose{font-size:clamp(18px,min(1.6vw,2.65svh),22px);margin-block:1.3em}
+  body:has(.brief) footer{padding-top:clamp(14px,3svh,32px)}
+  .home{container-type:inline-size}
+  .desk{row-gap:clamp(30px,4.5svh,42px)}
+  .title h1{font-size:6.7cqw}
+  .title div{font-size:clamp(15px,1.9cqw,22px);margin-top:1.2svh}
+  .note{padding:clamp(10px,calc(3svh - 9px),22px) 12px clamp(9px,calc(4svh - 17px),26px) 32px}
+  .note h2{font-size:clamp(29px,3.4cqw,39px);line-height:32px}
+  .note p,.update span,.slide>span,.shortcuts a{font-size:clamp(14px,1.55cqw,18px)}
+  .update span{font-size:clamp(16px,1.65cqw,18px)}
+  .frame{height:min(46cqw,clamp(298px,calc(55svh - 50px),525px))}
+  .updates{padding:clamp(16px,2.4svh,26px) 7% 12px}
+  .updates h2{font-size:clamp(30px,3.6cqw,42px);margin-bottom:4px}
+  .update{padding:clamp(5px,calc(2svh - 8px),12px) 0;gap:8px}
+  .update time{font-size:clamp(13px,1.3cqw,15px)}
+  .peeking{width:clamp(64px,8cqw,94px);top:clamp(-56px,-4.8cqw,-38px);right:25%}
+  .sprig{width:clamp(52px,7cqw,81px);left:-11%}
+  .daisy{width:clamp(86px,11cqw,132px);right:-5.5cqw}
+  .shortcuts{margin-top:clamp(19px,3svh,32px);max-width:83%}
+  .shortcuts svg{width:clamp(50px,calc(11svh - 20px),94px)}
+  .index-title{font-size:clamp(25px,min(3vw,4svh),39px)}
+}
+@media(min-width:761px) and (max-height:740px){
+  .updates{padding-block:13px 9px}
+  .home .all{padding-block:5px 2px;font-size:14px}
+  .shortcuts svg{margin-bottom:2px}
+}
+@media(min-width:761px) and (max-height:1060px) and (max-width:1010px){
+  .slide-source{display:none}
+  .note p{margin-right:30px}
+  .butterfly{width:64px;right:-23px}
+}
+@media(min-width:761px) and (max-width:930px) and (max-height:740px){
+  .note{padding-inline:27px 5px}
+  .note p{margin-right:0}
+  .butterfly{width:48px;right:-39px;bottom:-25px}
 }
 @media(max-width:760px){
   header nav{gap:clamp(5px,2.4vw,11px);font-size:clamp(17px,5.2vw,20px)}
@@ -360,13 +419,13 @@ body:has(.brief) footer{padding-top:52px}
   .turning .leaf{width:100%}
   .pressed{width:min(72%,196px)}
   .photos{grid-template-columns:1fr}
-  .photos a:nth-child(odd){rotate:-1.5deg}
-  .photos a:nth-child(even){rotate:1.5deg}
+  .photos a:nth-child(odd){--tilt:-1.5deg}
+  .photos a:nth-child(even){--tilt:1.5deg}
   .sheet{width:94%;background-image:none;padding:34px 6%}
   .avatar{width:68px;height:68px;margin:0 0 4px 8px}
   .profile .avatar{margin:0 0 8px 6px;border-width:4px}
   .profile .mast h1:after{font-size:1em}
-  .profile .mast a{font-size:13px}
+  .profile .mast a{font-size:15px}
   .brief .prose{font-size:17px}
   .brief{margin-top:42px}
   .prints{gap:8px}
@@ -378,21 +437,26 @@ body:has(.brief) footer{padding-top:52px}
   .update{gap:8px}
   .update span{font-size:15px}
 }
+@media(max-width:760px) and (max-height:740px){
+  .journal .spread>.leaf{min-height:clamp(420px,100svh - 260px,460px)}
+  .journal .leaf{--rule:43px;padding-block:16px 50px}
+  .pressed{max-width:26svh}
+  .pager{margin-top:14px}
+}
 @keyframes settle{from{opacity:0;translate:0 12px;rotate:-1deg}}
 @keyframes flutter{50%{rotate:9deg;translate:3px -7px}}
 @keyframes peek{50%{translate:0 -7px;rotate:-6deg}}
 @keyframes turn{from{opacity:.35;translate:var(--step,8px) 0}}
 @media(prefers-reduced-motion:no-preference){
-  .title,.note,.updates,.print,.sheet,.shortcuts,.prints.reveal,.photos a{animation:settle .48s ease-out backwards}
-  .note,.updates{animation-delay:.08s}
-  .shortcuts{animation-delay:.16s}
+  .title,.shortcuts svg,.prints.reveal,.photos img{animation:settle .48s ease-out backwards}
+  .shortcuts svg{animation-delay:.16s}
   .butterfly{animation:flutter 1.4s .6s ease-in-out 2}
   .note:hover .butterfly{animation:flutter 1s ease-in-out}
   .updates:hover .peeking{animation:peek .65s ease}
-  .slide:not([hidden]){animation:turn .35s ease-out}
-  .photos a,.prints a,.update,.row,.turn button{transition:transform .24s,box-shadow .24s}
-  .photos a:is(:hover,:focus-visible),.prints a:is(:hover,:focus-visible){transform:translateY(-4px) rotate(-1deg);box-shadow:0 7px 12px #63381233}
-  .row:hover,.update:hover{transform:translateX(4px)}
+  .slide:not([hidden]) img{animation:turn .35s ease-out}
+  .photos a:after,.prints a,.turn button{transition:transform .24s,box-shadow .24s}
+  .photos a:is(:hover,:focus-visible):after{box-shadow:0 7px 12px #63381233}
+  .prints a:is(:hover,:focus-visible){transform:translateY(-4px) rotate(-1deg);box-shadow:0 7px 12px #63381233}
 }
 @media(prefers-reduced-motion:reduce){.shortcuts svg{transition:none}}
 

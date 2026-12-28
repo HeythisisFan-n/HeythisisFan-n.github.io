@@ -20,6 +20,6 @@
   <a href="{{ "about/" | relURL }}" aria-label="关于我"{{ if .Params.source }} aria-current="page"{{ end }}>About</a><i>✦</i>
   <a href="{{ "index.xml" | relURL }}">RSS</a>
 </nav></header>
-<main class="{{ if .IsHome }}home{{ else if .IsNode }}archive{{ else if eq .Layout "photos" }}album{{ else }}sheet{{ if .Params.source }} profile{{ else if and (lt .WordCount 180) (not (strings.Contains .RawContent "![")) }} brief{{ end }}{{ end }}">{{ block "main" . }}{{ end }}</main>
+<main class="{{ if .IsHome }}home{{ else if .IsNode }}archive{{ else if eq .Layout "photos" }}album{{ else }}sheet{{ if .Params.source }} profile{{ else if and (lt .WordCount 180) (not (strings.Contains .RawContent "![")) (not (strings.Contains .RawContent "{{< video ")) }} brief{{ end }}{{ end }}">{{ block "main" . }}{{ end }}</main>
 <footer>✧ &nbsp; © {{ now.Year }} Shiyi &nbsp; · &nbsp; <a href="https://github.com/HeythisisFan-n">GitHub</a> &nbsp; ✧</footer>
 </body></html>
