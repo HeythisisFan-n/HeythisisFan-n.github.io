@@ -23,22 +23,13 @@
 .shelf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 4%}
 .sparse .shelf-grid{display:flex;justify-content:center;flex-wrap:wrap}
 .sparse .shelf-item{width:min(30%,clamp(162px,24svh,210px))}
-.shelf-open{display:block;overflow-wrap:anywhere}
-.shelf-cover{display:block;position:relative;aspect-ratio:2/3;box-shadow:var(--shadow);background:var(--paper)}
-.book .shelf-cover{aspect-ratio:3/4;border-radius:3px 0 0 3px}
+.shelf-open{display:block;overflow-wrap:anywhere;text-align:center}
+.shelf-cover{display:grid;place-items:center;aspect-ratio:2/3}
+.book .shelf-cover{aspect-ratio:3/4}
 .music .shelf-cover{aspect-ratio:1}
-.shelf-cover img{display:block;width:100%;height:100%;object-fit:contain}
-.shelf-cover.illustrated{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5%;
-  background:linear-gradient(#e6d6b533,#b9d5c288),var(--paper-grain) center/500px}
-.book .illustrated{background:linear-gradient(90deg,#82391d40,transparent 3%,#80402633 5%,transparent 7%),
-  linear-gradient(#eeacac66,#fff8ed55),var(--paper-grain) center/500px}
-.music .illustrated{background:linear-gradient(#eed4a466,#f3e6cd40),var(--paper-grain) center/500px}
-.illustrated img{width:84%;height:60%}
-.illustrated b{width:90%;text-align:center;font-size:clamp(16px,1.5vw,21px);line-height:1.35;text-wrap:balance}
-.music .illustrated b{font:clamp(16px,1.6vw,22px)/1.1 Pen,var(--text-font)}
-.shelf-name{display:block;margin-top:10px;font-size:17px;line-height:1.45;-webkit-text-stroke:.3px currentColor}
-.sr-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.shelf-open time{display:block;text-align:center;font:20px/1.35 Pen;color:#864926;margin-top:9px}
+.shelf-cover img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;filter:drop-shadow(0 4px 4px #43291738)}
+.shelf-name{display:block;margin-top:14px;font-size:17px;line-height:1.45;text-wrap:balance;-webkit-text-stroke:.3px currentColor}
+.shelf-open time{display:block;font:20px/1.35 Pen;color:#864926;margin-top:2px}
 .shelf-item .shelf-note:not(:target){display:none}
 .shelf-note{overflow-wrap:anywhere;line-height:1.85}
 .shelf-note small,.shelf-note time{font:15px var(--text-font);color:#866343;letter-spacing:.04em}
@@ -51,7 +42,6 @@
 html:has(.shelf-dialog[open]){overflow:hidden}
 .shelf-dialog button{cursor:pointer;color:#79573b;padding:0;background:none;border:none;position:absolute;top:3px;right:5px;width:42px;height:42px;font:24px Georgia}
 .shelf-detail{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:8%}
-.shelf-detail .illustrated img{height:80%}
 @media(max-width:940px){
   .shelf{width:min(90%,760px)}
   .shelf-layout{display:block;margin-top:18px}

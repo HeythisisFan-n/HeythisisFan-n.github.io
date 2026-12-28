@@ -28,7 +28,6 @@ const shelfDialog = document.querySelector('.shelf-dialog')
 if (shelfDialog?.showModal) {
   function showWork(work) {
     const cover = work.querySelector('.shelf-cover').cloneNode(true)
-    cover.querySelector('b')?.remove()
     const note = work.nextElementSibling.cloneNode(true)
     note.removeAttribute('id')
     note.querySelector('h3').id = 'work-title'

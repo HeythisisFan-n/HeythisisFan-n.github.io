@@ -40,16 +40,14 @@
         <div class="shelf-grid">
           {{ range $n, $entry := where $entries "group" . }}
             {{ $id := printf "work-%s-%d" .group $n }}
-            {{ $file := .cover | default (printf "paint/%s.webp" .art) }}
             <div class="shelf-item">
               <a href="#{{ $id }}" class="shelf-open">
-                <span class="shelf-cover{{ if not .cover }} illustrated{{ end }}" aria-hidden="true">
-                  {{ with resources.Get $file }}
-                    <img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">
-                  {{ else }}{{ errorf "收藏封面不存在：%s" $file }}{{ end }}
-                  {{ if not .cover }}<b>{{ .title }}</b>{{ end }}
+                <span class="shelf-cover">
+                  {{ with resources.Get .cover }}
+                    <img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
+                  {{ else }}{{ errorf "收藏封面不存在：%s" .title }}{{ end }}
                 </span>
-                <span class="shelf-name{{ if not .cover }} sr-title{{ end }}">{{ .title }}</span>
+                <span class="shelf-name">{{ .title }}</span>
                 {{ if not $todo }}<time datetime="{{ .day }}">{{ replace .day "-" "." }}</time>{{ end }}
               </a>
               <div id="{{ $id }}" class="shelf-note">

@@ -155,9 +155,9 @@ test('收藏夹按类、按年展示，只有关闭按钮，封面和日记链�
   const dataDir = mkdtempSync(join(out,'data-'))
   writeFileSync(config,`dataDir = ${JSON.stringify(dataDir.replaceAll('\\','/'))}`)
   data.film = [
-    {title:'Earlier',date:'2021-01-01',art:'places/cliff'},
-    {title:'Planned',date:'2020-01-01',art:'places/cliff',todo:true},
-    {title:'Later',date:'2022-01-01',art:'places/cliff'},
+    {title:'Earlier',date:'2021-01-01',cover:'covers/shawshank.webp'},
+    {title:'Planned',date:'2020-01-01',cover:'covers/shawshank.webp',todo:true},
+    {title:'Later',date:'2022-01-01',cover:'covers/shawshank.webp'},
   ]
   writeFileSync(join(dataDir,'shelf.yaml'),YAML.stringify(data))
   execFileSync('hugo',['--config',`hugo.toml,${config}`,'--panicOnWarning','-d',join(out,'fixture')])
