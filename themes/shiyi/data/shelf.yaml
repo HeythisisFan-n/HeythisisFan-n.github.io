@@ -1,6 +1,525 @@
 # post 引用日记，默认使用日记日期；独立条目填写 date: "YYYY-MM-DD"。
 # 待办另加 todo: true。cover 为主题 assets/ 下的真实封面，source 记录出处。
 film:
+  - title: 机器人之梦
+    kind: 电影
+    date: "2025-05-19"
+    cover: covers/film/tmdb-838240.webp
+    source: https://www.themoviedb.org/movie/838240
+  - title: 盗梦空间
+    kind: 电影
+    date: "2025-03-26"
+    cover: covers/film/tmdb-27205.webp
+    source: https://www.themoviedb.org/movie/27205
+  - title: 好东西
+    kind: 电影
+    date: "2025-03-15"
+    cover: covers/film/tmdb-1260951.webp
+    source: https://www.themoviedb.org/movie/1260951
+  - title: 白日梦想家
+    kind: 电影
+    date: "2023-02-13"
+    cover: covers/film/tmdb-116745.webp
+    source: https://www.themoviedb.org/movie/116745
+  - title: 星际穿越
+    kind: 电影
+    date: "2023-02-08"
+    cover: covers/film/tmdb-157336.webp
+    source: https://www.themoviedb.org/movie/157336
+  - title: 人之怒
+    kind: 电影
+    date: "2023-02-07"
+    cover: covers/film/tmdb-637649.webp
+    source: https://www.themoviedb.org/movie/637649
+  - title: 异星觉醒
+    kind: 电影
+    date: "2023-01-31"
+    cover: covers/film/tmdb-395992.webp
+    source: https://www.themoviedb.org/movie/395992
+  - title: 惊天危机
+    kind: 电影
+    date: "2023-01-03"
+    cover: covers/film/tmdb-117251.webp
+    source: https://www.themoviedb.org/movie/117251
+  - title: 借刀杀人
+    kind: 电影
+    date: "2023-01-02"
+    cover: covers/film/tmdb-1538.webp
+    source: https://www.themoviedb.org/movie/1538
+  - title: 月球陨落
+    kind: 电影
+    date: "2022-11-13"
+    cover: covers/film/tmdb-406759.webp
+    source: https://www.themoviedb.org/movie/406759
+    note: "Moonfall (2022)"
+  - title: 波斯语课
+    kind: 电影
+    date: "2022-10-05"
+    cover: covers/film/tmdb-581577.webp
+    source: https://www.themoviedb.org/movie/581577
+  - title: 四海
+    kind: 电影
+    date: "2022-10-03"
+    cover: covers/film/tmdb-827689.webp
+    source: https://www.themoviedb.org/movie/827689
+  - title: 坏种
+    kind: 电影
+    date: "2022-09-30"
+    cover: covers/film/tt4823992.webp
+    source: https://www.imdb.com/title/tt4823992/
+  - title: 超验骇客
+    kind: 电影
+    date: "2022-09-18"
+    cover: covers/film/tmdb-157353.webp
+    source: https://www.themoviedb.org/movie/157353
+  - title: 最后的城堡
+    kind: 电影
+    date: "2022-08-19"
+    cover: covers/film/tmdb-2100.webp
+    source: https://www.themoviedb.org/movie/2100
+  - title: 爱丽丝梦游仙境
+    kind: 电影
+    date: "2022-08-17"
+    cover: covers/film/tmdb-12155.webp
+    source: https://www.themoviedb.org/movie/12155
+  - title: 奇幻森林
+    kind: 电影
+    date: "2022-08-14"
+    cover: covers/film/tmdb-278927.webp
+    source: https://www.themoviedb.org/movie/278927
+  - title: 虎胆追凶
+    kind: 电影
+    date: "2022-02-12"
+    cover: covers/film/tmdb-395990.webp
+    source: https://www.themoviedb.org/movie/395990
+  - title: 阳光姐妹淘
+    kind: 电影
+    date: "2022-02-12"
+    cover: covers/film/tmdb-829933.webp
+    source: https://www.themoviedb.org/movie/829933
+  - title: 混沌行走
+    kind: 电影
+    date: "2022-02-10"
+    cover: covers/film/tmdb-412656.webp
+    source: https://www.themoviedb.org/movie/412656
+  - title: 奇迹·笨小孩
+    kind: 电影
+    date: "2022-02-06"
+    cover: covers/film/tmdb-803266.webp
+    source: https://www.themoviedb.org/movie/803266
+  - title: 花木兰
+    kind: 电影
+    date: "2022-02-06"
+    cover: covers/film/tmdb-337401.webp
+    source: https://www.themoviedb.org/movie/337401
+  - title: 巨额来电
+    kind: 电影
+    date: "2022-02-04"
+    cover: covers/film/tmdb-481563.webp
+    source: https://www.themoviedb.org/movie/481563
+  - title: 喜宝
+    kind: 电影
+    date: "2022-02-04"
+    cover: covers/film/tmdb-748680.webp
+    source: https://www.themoviedb.org/movie/748680
+  - title: 后天
+    kind: 电影
+    date: "2022-01-18"
+    cover: covers/film/tmdb-435.webp
+    source: https://www.themoviedb.org/movie/435
+  - title: 无姓之人
+    kind: 电影
+    date: "2022-01-18"
+    cover: covers/film/tmdb-31011.webp
+    source: https://www.themoviedb.org/movie/31011
+  - title: 上帝的口袋
+    kind: 电影
+    date: "2022-01-14"
+    cover: covers/film/tt2920808.webp
+    source: https://www.imdb.com/title/tt2920808/
+  - title: 银翼杀手2049
+    kind: 电影
+    date: "2022-01-14"
+    cover: covers/film/tmdb-335984.webp
+    source: https://www.themoviedb.org/movie/335984
+  - title: 沙丘
+    kind: 电影
+    date: "2022-01-13"
+    cover: covers/film/tmdb-438631.webp
+    source: https://www.themoviedb.org/movie/438631
+  - title: 飞向未来
+    kind: 电影
+    date: "2022-01-13"
+    cover: covers/film/tmdb-2280.webp
+    source: https://www.themoviedb.org/movie/2280
+  - title: 西雅图夜未眠
+    kind: 电影
+    date: "2022-01-07"
+    cover: covers/film/tmdb-858.webp
+    source: https://www.themoviedb.org/movie/858
+  - title: 掠食城市
+    kind: 电影
+    date: "2022-01-07"
+    cover: covers/film/tmdb-428078.webp
+    source: https://www.themoviedb.org/movie/428078
+  - title: 以年为单位的恋爱
+    kind: 电影
+    date: "2022-01-06"
+    cover: covers/film/tmdb-927125.webp
+    source: https://www.themoviedb.org/movie/927125
+  - title: 破局
+    kind: 电影
+    date: "2022-01-06"
+    cover: covers/film/tmdb-473256.webp
+    source: https://www.themoviedb.org/movie/473256
+  - title: 三生三世十里桃花
+    kind: 电影
+    date: "2022-01-06"
+    cover: covers/film/tmdb-463197.webp
+    source: https://www.themoviedb.org/movie/463197
+  - title: 生存家族
+    kind: 电影
+    date: "2022-01-05"
+    cover: covers/film/tmdb-429918.webp
+    source: https://www.themoviedb.org/movie/429918
+  - title: 误杀
+    kind: 电影
+    date: "2022-01-04"
+    cover: covers/film/tmdb-652783.webp
+    source: https://www.themoviedb.org/movie/652783
+  - title: 李茂扮太子
+    kind: 电影
+    date: "2022-01-02"
+    cover: covers/film/tmdb-903125.webp
+    source: https://www.themoviedb.org/movie/903125
+  - title: 穿过寒冬拥抱你
+    kind: 电影
+    date: "2021-12-31"
+    cover: covers/film/tmdb-920912.webp
+    source: https://www.themoviedb.org/movie/920912
+  - title: 玻璃城堡
+    kind: 电影
+    date: "2021-12-27"
+    cover: covers/film/tmdb-336000.webp
+    source: https://www.themoviedb.org/movie/336000
+  - title: 实习生
+    kind: 电影
+    date: "2021-12-27"
+    cover: covers/film/tmdb-257211.webp
+    source: https://www.themoviedb.org/movie/257211
+  - title: 七磅
+    kind: 电影
+    date: "2021-12-27"
+    cover: covers/film/tmdb-11321.webp
+    source: https://www.themoviedb.org/movie/11321
+  - title: 贝拉的魔法
+    kind: 电影
+    date: "2021-12-25"
+    cover: covers/film/tt1839654.webp
+    source: https://www.imdb.com/title/tt1839654/
+  - title: 一个叫欧维的男人决定去死
+    kind: 电影
+    date: "2021-12-24"
+    cover: covers/film/tmdb-348678.webp
+    source: https://www.themoviedb.org/movie/348678
+  - title: 雪国列车
+    kind: 电影
+    date: "2021-12-23"
+    cover: covers/film/tmdb-110415.webp
+    source: https://www.themoviedb.org/movie/110415
+  - title: 生死倒数
+    kind: 电影
+    date: "2021-12-22"
+    cover: covers/film/tt2094018.webp
+    source: https://www.imdb.com/title/tt2094018/
+  - title: 艾娃
+    kind: 电影
+    date: "2021-12-22"
+    cover: covers/film/tmdb-539885.webp
+    source: https://www.themoviedb.org/movie/539885
+  - title: 通勤营救
+    kind: 电影
+    date: "2021-12-21"
+    cover: covers/film/tmdb-399035.webp
+    source: https://www.themoviedb.org/movie/399035
+  - title: 全球风暴
+    kind: 电影
+    date: "2021-12-20"
+    cover: covers/film/tmdb-274855.webp
+    source: https://www.themoviedb.org/movie/274855
+  - title: 心灵奇旅
+    kind: 电影
+    date: "2020-12-31"
+    cover: covers/film/tmdb-508442.webp
+    source: https://www.themoviedb.org/movie/508442
+    note: "Soul (2020)"
+  - title: 意外空间
+    kind: 电影
+    date: "2020-12-30"
+    cover: covers/film/tt3528756.webp
+    source: https://www.imdb.com/title/tt3528756/
+    note: "El Incidente (2014)"
+  - title: 哈特的战争
+    kind: 电影
+    date: "2020-12-30"
+    cover: covers/film/tmdb-10592.webp
+    source: https://www.themoviedb.org/movie/10592
+    note: "Hart’s War (2002)"
+  - title: 初生
+    kind: 电影
+    date: "2020-12-26"
+    cover: covers/film/tt5326138.webp
+    source: https://www.imdb.com/title/tt5326138/
+    note: "Firstborn (2017)"
+  - title: 拯救大兵瑞恩
+    kind: 电影
+    date: "2020-12-25"
+    cover: covers/film/tmdb-857.webp
+    source: https://www.themoviedb.org/movie/857
+    note: "Saving Private Ryan (1998)"
+  - title: 唐人街
+    kind: 电影
+    date: "2020-12-25"
+    cover: covers/film/tmdb-829.webp
+    source: https://www.themoviedb.org/movie/829
+    note: "Chinatown (1974)"
+  - title: 拆弹专家2
+    kind: 电影
+    date: "2020-12-25"
+    cover: covers/film/tt9597838.webp
+    source: https://www.imdb.com/title/tt9597838/
+  - title: 辛德勒的名单
+    kind: 电影
+    date: "2020-12-24"
+    cover: covers/film/tmdb-424.webp
+    source: https://www.themoviedb.org/movie/424
+    note: "Schindler’s List (1993)"
+  - title: 穿条纹睡衣的男孩
+    kind: 电影
+    date: "2020-12-24"
+    cover: covers/film/tmdb-14574.webp
+    source: https://www.themoviedb.org/movie/14574
+    note: "The Boy in the Striped Pajamas (2008)"
+  - title: 惊天绑架团
+    kind: 电影
+    date: "2020-12-24"
+    cover: covers/film/tt2917388.webp
+    source: https://www.imdb.com/title/tt2917388/
+    note: "Kidnapping Freddy Heineken (2015)"
+  - title: 死亡契约
+    kind: 电影
+    date: "2020-12-24"
+    cover: covers/film/tmdb-1441.webp
+    source: https://www.themoviedb.org/movie/1441
+    note: "The Contract (2006)"
+  - title: 毒家新闻
+    kind: 电影
+    date: "2020-12-23"
+    cover: covers/film/tmdb-10629.webp
+    source: https://www.themoviedb.org/movie/10629
+    note: "Veronica Guerin (2003)"
+  - title: 美丽人生
+    kind: 电影
+    date: "2020-12-23"
+    cover: covers/film/tmdb-637.webp
+    source: https://www.themoviedb.org/movie/637
+    note: "La vita è bella (1997)"
+  - title: 猫鼠游戏
+    kind: 电影
+    date: "2020-12-22"
+    cover: covers/film/tmdb-640.webp
+    source: https://www.themoviedb.org/movie/640
+  - title: 隐藏人物
+    kind: 电影
+    date: "2020-12-22"
+    cover: covers/film/tmdb-381284.webp
+    source: https://www.themoviedb.org/movie/381284
+  - title: 借口公司
+    kind: 电影
+    date: "2020-12-22"
+    cover: covers/film/tmdb-398929.webp
+    source: https://www.themoviedb.org/movie/398929
+  - title: 暗黑之地
+    kind: 电影
+    date: "2020-12-21"
+    cover: covers/film/tt2402101.webp
+    source: https://www.imdb.com/title/tt2402101/
+  - title: 皮囊之下
+    kind: 电影
+    date: "2020-12-21"
+    cover: covers/film/tmdb-97370.webp
+    source: https://www.themoviedb.org/movie/97370
+  - title: 勇气
+    kind: 电影
+    date: "2020-12-20"
+    cover: covers/film/tmdb-72213.webp
+    source: https://www.themoviedb.org/movie/72213
+  - title: 追梦赤子心
+    kind: 电影
+    date: "2020-12-20"
+    cover: covers/film/tmdb-14534.webp
+    source: https://www.themoviedb.org/movie/14534
+  - title: 菲利普斯船长
+    kind: 电影
+    date: "2020-12-20"
+    cover: covers/film/tmdb-109424.webp
+    source: https://www.themoviedb.org/movie/109424
+  - title: 万能钥匙
+    kind: 电影
+    date: "2020-12-20"
+    cover: covers/film/tmdb-9913.webp
+    source: https://www.themoviedb.org/movie/9913
+  - title: 幸福终点站
+    kind: 电影
+    date: "2020-12-19"
+    cover: covers/film/tmdb-594.webp
+    source: https://www.themoviedb.org/movie/594
+  - title: 老幸运
+    kind: 电影
+    date: "2020-12-19"
+    cover: covers/film/tmdb-407449.webp
+    source: https://www.themoviedb.org/movie/407449
+  - title: 紧急救援
+    kind: 电影
+    date: "2020-12-19"
+    cover: covers/film/tmdb-613658.webp
+    source: https://www.themoviedb.org/movie/613658
+  - title: 喵星人
+    kind: 电影
+    date: "2020-12-18"
+    cover: covers/film/tmdb-466924.webp
+    source: https://www.themoviedb.org/movie/466924
+  - title: 第二滴血
+    kind: 电影
+    date: "2020-12-17"
+    cover: covers/film/tmdb-13258.webp
+    source: https://www.themoviedb.org/movie/13258
+  - title: 人鬼情未了
+    kind: 电影
+    date: "2020-12-17"
+    cover: covers/film/tmdb-138853.webp
+    source: https://www.themoviedb.org/movie/138853
+    note: "日版（2010）"
+  - title: 从心开始
+    kind: 电影
+    date: "2020-12-15"
+    cover: covers/film/tmdb-2355.webp
+    source: https://www.themoviedb.org/movie/2355
+    note: "Reign Over Me (2007)"
+  - title: 灵动鬼影实录4
+    kind: 电影
+    date: "2020-12-14"
+    cover: covers/film/tmdb-82990.webp
+    source: https://www.themoviedb.org/movie/82990
+    note: "Paranormal Activity 4"
+  - title: 灵动鬼影实录5
+    kind: 电影
+    date: "2020-12-14"
+    cover: covers/film/tmdb-146301.webp
+    source: https://www.themoviedb.org/movie/146301
+    note: "Paranormal Activity 5"
+  - title: 夏日女孩
+    kind: 电影
+    date: "2020-12-13"
+    cover: covers/film/tt1329355.webp
+    source: https://www.imdb.com/title/tt1329355/
+    note: "Model Ball (2008)"
+  - title: 否认
+    kind: 电影
+    date: "2020-12-13"
+    cover: covers/film/tmdb-402298.webp
+    source: https://www.themoviedb.org/movie/402298
+    note: "Denial (2016)"
+  - title: 尽善尽美
+    kind: 电影
+    date: "2020-12-12"
+    cover: covers/film/tmdb-2898.webp
+    source: https://www.themoviedb.org/movie/2898
+    note: "As Good as It Gets (1997)"
+  - title: 降临
+    kind: 电影
+    date: "2020-12-11"
+    cover: covers/film/tmdb-329865.webp
+    source: https://www.themoviedb.org/movie/329865
+    note: "Arrival (2016)"
+  - title: 无名之辈
+    kind: 电影
+    date: "2020-12-10"
+    cover: covers/film/tmdb-554205.webp
+    source: https://www.themoviedb.org/movie/554205
+    note: "2018"
+  - title: 西西里的美丽传说
+    kind: 电影
+    date: "2020-12-10"
+    cover: covers/film/tmdb-10867.webp
+    source: https://www.themoviedb.org/movie/10867
+    note: "Malèna (2000)"
+  - title: 录取通知
+    kind: 电影
+    date: "2020-12-05"
+    cover: covers/film/tmdb-9788.webp
+    source: https://www.themoviedb.org/movie/9788
+    note: "Accepted (2006)"
+  - title: 落魄大厨
+    kind: 电影
+    date: "2020-12-05"
+    cover: covers/film/tmdb-212778.webp
+    source: https://www.themoviedb.org/movie/212778
+    note: "Chef (2014)"
+  - title: 如果声音不记得
+    kind: 电影
+    date: "2020-12-04"
+    cover: covers/film/tmdb-757583.webp
+    source: https://www.themoviedb.org/movie/757583
+    note: "2020"
+  - title: 密室逃生
+    kind: 电影
+    date: "2020-12-04"
+    cover: covers/film/tmdb-522681.webp
+    source: https://www.themoviedb.org/movie/522681
+    note: "Escape Room (2019)"
+  - title: 雨人
+    kind: 电影
+    date: "2020-12-03"
+    cover: covers/film/tmdb-380.webp
+    source: https://www.themoviedb.org/movie/380
+    note: "Rain Man (1988)"
+  - title: 西西里鬼故事
+    kind: 电影
+    date: "2020-12-03"
+    cover: covers/film/tt5375434.webp
+    source: https://www.imdb.com/title/tt5375434/
+    note: "Sicilian Ghost Story (2017)"
+  - title: 自杀小队
+    kind: 电影
+    date: "2020-12-03"
+    cover: covers/film/tmdb-297761.webp
+    source: https://www.themoviedb.org/movie/297761
+    note: "Suicide Squad (2016)"
+  - title: 沉睡魔咒
+    kind: 电影
+    date: "2020-12-02"
+    cover: covers/film/tmdb-102651.webp
+    source: https://www.themoviedb.org/movie/102651
+    note: "Maleficent (2014)"
+  - title: 美丽心灵
+    kind: 电影
+    date: "2020-12-02"
+    cover: covers/film/tmdb-453.webp
+    source: https://www.themoviedb.org/movie/453
+    note: "A Beautiful Mind (2001)"
+  - title: 遗愿清单
+    kind: 电影
+    date: "2020-12-01"
+    cover: covers/film/tmdb-7350.webp
+    source: https://www.themoviedb.org/movie/7350
+    note: "The Bucket List (2007)"
+  - title: 心灵捕手
+    kind: 电影
+    date: "2020-12-01"
+    cover: covers/film/tmdb-489.webp
+    source: https://www.themoviedb.org/movie/489
+    note: "Good Will Hunting (1997)"
   - title: 肖申克的救赎
     kind: 电影
     cover: covers/shawshank.webp

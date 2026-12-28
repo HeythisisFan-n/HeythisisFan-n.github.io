@@ -145,6 +145,25 @@ test('收藏夹按类、按年展示，只有关闭按钮，封面和日记链�
     const dates = all('.shelf-open time').map(el=>el.getAttribute('datetime'))
     assert.deepEqual(dates,[...dates].sort().reverse())
     const records = data[category] ?? []
+    const seen = new Set()
+    const byDay = new Map()
+    for (const record of records) {
+      assert.match(record.source, /^https:\/\//, record.title)
+      assert.match(record.cover, /^covers\/.+\.webp$/, record.title)
+      const key = JSON.stringify([record.title, record.source, record.date ?? record.post, !!record.todo])
+      assert.ok(!seen.has(key), `重复收藏：${key}`)
+      seen.add(key)
+      if (!record.date || record.todo) continue
+      assert.match(record.date, /^\d{4}-\d{2}-\d{2}$/)
+      if (!byDay.has(record.date)) byDay.set(record.date, [])
+      byDay.get(record.date).push(record.cover)
+    }
+    for (const [day,covers] of byDay) {
+      const rendered = all(`.shelf-open time[datetime="${day}"]`)
+        .map(el => el.parentNode.querySelector('img').getAttribute('src').slice(1))
+        .filter(cover => covers.includes(cover))
+      assert.deepEqual(rendered,covers,`同日收藏顺序：${day}`)
+    }
     assert.equal(all('.shelf-open').length,records.length)
     assert.equal(all('#y-todo .shelf-open').length,records.filter(e=>e.todo).length)
     assert.equal(all('#y-todo time').length,0)

@@ -21,6 +21,7 @@
 | 写作、配图、历史文章 | `content/posts/<slug>/index.md`、`archetypes/default.md` | `npm run dev`、`npm run wx -- preview` |
 | 首页、归档、文章页 | `themes/shiyi/layouts/` 下的 `home.html`、`list.html`、`single.html`、`baseof.html` | `npm run build`，检查窄屏、内链与 RSS |
 | 默认主题与相册 | `hugo.toml`、`themes/shiyi/data/scrapbook.toml` | `npm run shiyi`；移动或删除文章前检查相册引用 |
+| 书影音清单、观影截图 | [收藏夹导入与排版](#收藏夹导入与排版)、`themes/shiyi/data/shelf.yaml` | `npm test`、`npm run build`，按年核对数量和同日顺序，检查手机与桌面 |
 | 组件、HTML 扩展、配色 | `themes/shiyi/layouts/_partials/`、`layouts/shortcodes/`、`themes/shiyi/assets/shiyi.css` | 预览组件与正文，避免启用全局 unsafe |
 | 站点元数据、域名 | `hugo.toml`、`content/about/` | 检查 canonical、RSS 和微信原文 URL |
 | 公众号接口、导入、去重 | `scripts/wechat.mjs`、`wechat.toml`、`layouts/home.json` | `npm ci --ignore-scripts`、`npm test`、`npm run wx -- preview` |
@@ -104,12 +105,31 @@ npm run release
 - 出现 `pending` 先检查微信草稿箱。确认未写入时，备份状态文件后删除对应 URL 的 `pending` 字段；已写入时先核对草稿 ID 与内容再恢复关联，避免重复上传。
 - `40164` 检查出口 IP 白名单；`48001` 检查具体接口权限，已发表列表受限时按上文审核永久素材。
 
+## 收藏夹导入与排版
+
+首页手绘「收藏夹」和顶部 Shelf 均指向 `/shelf/`。影视、图书、音乐分别对应 `themes/shiyi/data/shelf.yaml` 中的 `film`、`book`、`music`，无综合页。只维护静态数据和本地封面，不为清单新建日记，不进入首页更新、RSS 或微信同步。修改清单后重新构建部署才会对访客生效。
+
+1. **转录**：先按年份、月日整理截图或文字。无日期的续行沿用上一日期，跨年重新确定年份。`date` 是观看、阅读或收听日期，使用带引号的 `YYYY-MM-DD`；片名旁的年份是发行信息。保留原清单同日顺序、续集编号和版本说明。不要把彩色字、分隔语或空白日期推断为状态、评分或作品。看不清或有多个版本时列出待确认项。
+2. **核对与合并**：根据片名、外文名、发行年份、地区和演职员核对作品页与实际海报。按作品版本和记录日期查重，不覆盖已有日记链接、短评或不同日期的重看记录。同日按原顺序相邻写入。引用公开日记时用 `post` 填目录名，可省略 `date` 沿用日记日期。`note` 可放原清单的外文名、年份或本人短评，不编造感想。`todo: true` 置顶，完成后移除并更新日期。
+3. **封面**：核对来源及使用权限，选真实海报、书封或发行封面。电影优先用对应版本的竖版海报，等比缩至约 400×600 像素内的 WebP，不放大、不预裁、不用贴画。保存到 `themes/shiyi/assets/covers/film/`，可用 `tmdb-编号.webp` 或 `tt编号.webp` 命名。`cover` 相对主题 `assets/`，`source` 记录作品或封面出处。仅提交选定的缩略图，原始截图、候选图片和下载缓存放在 `.local/`。示例（已有记录，勿重复添加）：
+
+   ```yaml
+   film:
+     - title: 心灵奇旅
+       kind: 电影
+       date: "2020-12-31"
+       cover: covers/film/tmdb-508442.webp
+       source: https://www.themoviedb.org/movie/508442
+       note: Soul (2020)
+   ```
+
+4. **排版**：沿用 `themes/shiyi/layouts/shelf.html`、`assets/shelf.css` 和 `assets/shelf.js`。每类一条长封面墙，To Do 在前，历史按年、日倒序，空组隐藏。桌面四列、平板三列、手机两列，少量条目居中。电影 2:3、书封 7:10、音乐 1:1；同类等宽等高，缩略图等比裁边，详情完整显示原图。同排标题顶端和日期对齐，长标题允许换行。保留纸纹详情与关闭操作，避免冗余状态、编辑、上下一件和计数。
+5. **验收**：对照输入逐年复核新增数、日期、同日顺序及首尾记录。运行 `npm test`、`npm run build`、`npm run wx -- preview`。用 `npm run shiyi` 在 320、390、768 和 1440 像素宽度检查海报加载、裁边、长标题、年份书签跳转和滚动高亮；检查详情、Esc、关闭后焦点和滚动位置。发布前报告仍需确认的版本。
+
 ## 主题与部署
 
 - 桌面首页按浏览器可用宽高调整版心、轮播和留白，检查 1920×960、1536×755、1280×720 下能否一屏显示至页脚，保留 2K 大屏比例。手机、相册及长文允许自然滚动，避免裁切内容。
 - 首页、归档、相册和正文共用 `--text-font` 的楷体风格，同类小字统一适度加深笔画。首页倾斜纸张和入场动效与文字分层，保持文字水平、静止，检查加载前后笔画是否稳定。
-- Shelf 是静态收藏夹，入口 `/shelf/`，分影视、图书、音乐，无综合页。按类维护 `themes/shiyi/data/shelf.yaml` 的 `film`、`book`、`music`。每项填 `title` 和 `date: "YYYY-MM-DD"`，或用 `post` 引用已公开日记目录并沿用日记日期。使用真实电影海报、书封或发行封面，核对版本和使用权限，缩小后放入主题 `assets/covers/`，用 `cover: covers/文件名.webp` 引用、`source` 记录出处，不用贴画代替。`kind`（如剧集）、`note`（短评）可选。`todo: true` 置顶，完成后移除该字段并更新日期。不要发布虚构样稿。收藏不进入日记、首页更新、RSS 或微信同步。
-- Shelf 每类一条长封面墙，To Do 在前，历史记录按年、日倒序。空组隐藏，年份书签随滚动定位。同类封面等宽等高，同排标题顶端和日期对齐；缩略图等比裁边，检查标题与主体，详情保留完整原图。保持封面与详情简洁，不显示冗余状态、修改清单按钮、上下一件或计数。检查窄屏导航、年份跳转、Esc 和关闭后的焦点返回。
 - 保持简约手账风格，调整布局先参考成熟设计，检查宽屏与手机的比例、留白及动效；尊重 `prefers-reduced-motion`。About 的 `source` 指向《我是时以》，改路径时同步更新。
 - 贴画随相关段落滚走。短文通常一张，长文只在转折处点缀，照片密集处留白，避免跨篇重复和叠加底图。宽屏让大幅贴画自然散落，变化大小、角度和间距；窄屏只留页角。首页轮播的花与箭头须留出间距，检查手机、平板及宽屏。照片装裱按组轮换，同组统一，至少保留五种样式。
 - 本地打开 `themes/shiyi/assets/paint/index.html` 搜索并复制素材名。新稿可设置 `stickers: [study/novel, flora/lotus]`，第二张可省略；历史稿在 `journal.yaml` 的 `stickers` 中配置首尾，`passages` 用唯一段首匹配中间贴画。`margin.html` 仅发布引用的素材。图鉴至少保留 200 张独立作品，优先选有手绘纹理和柔和边缘的插画，避免生硬矢量感。新增素材使用 480×480 透明 WebP，同步更新 `paint/library.js` 和测试。
