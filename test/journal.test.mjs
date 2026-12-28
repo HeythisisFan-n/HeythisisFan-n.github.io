@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import domino from '@mixmark-io/domino'
@@ -121,4 +121,47 @@ test('手账正文保留照片、移除模板装饰，关于页复用自我介�
   const post = page(about.querySelector('.mast a').getAttribute('href'))
   assert.match(about.querySelector('.prose').textContent, /关于时以/)
   assert.equal(about.querySelector('.prose').innerHTML, post.querySelector('.prose').innerHTML)
+})
+
+test('收藏夹按类、按年展示，只有关闭按钮，封面和日记链接可访问', t => {
+  const out = mkdtempSync(join(tmpdir(), 'shiyi-shelf-'))
+  t.after(() => rmSync(out, {recursive:true, force:true}))
+  execFileSync('hugo', ['--minify', '--panicOnWarning', '-d', out])
+  const data = YAML.parse(readFileSync('themes/shiyi/data/shelf.yaml', 'utf8'))
+  for (const [category,path] of Object.entries({film:'shelf',book:'shelf/books',music:'shelf/music'})) {
+    const doc = domino.createDocument(readFileSync(join(out,path,'index.html'),'utf8'))
+    const all = selector => Array.from(doc.querySelectorAll(selector))
+    assert.deepEqual(all('.shelf-tabs a').map(a => a.textContent), ['影视','图书','音乐'])
+    assert.equal(doc.querySelector('.shelf-tabs [aria-current]').getAttribute('href'),`/${path}/`)
+    assert.equal(all('.shelf button').length,1)
+    assert.equal(doc.querySelector('.shelf-dialog button').getAttribute('aria-label'),'关闭')
+    const groups = all('.shelf-wall section').map(s => s.id)
+    assert.deepEqual(groups,[...new Set(groups)].sort().reverse())
+    if (groups.length > 1) assert.deepEqual(all('.shelf-years a').map(a=>a.getAttribute('href')),groups.map(g=>'#'+g))
+    const dates = all('.shelf-open time').map(el=>el.getAttribute('datetime'))
+    assert.deepEqual(dates,[...dates].sort().reverse())
+    const records = data[category] ?? []
+    assert.equal(all('.shelf-open').length,records.length)
+    assert.equal(all('#y-todo .shelf-open').length,records.filter(e=>e.todo).length)
+    assert.equal(all('#y-todo time').length,0)
+    for (const link of all('.shelf-open')) {
+      assert.ok(doc.getElementById(link.getAttribute('href').slice(1)))
+      assert.ok(existsSync(join(out,link.querySelector('img').getAttribute('src'))))
+    }
+    for (const link of all('.shelf-note a')) assert.ok(existsSync(join(out,link.getAttribute('href'),'index.html')))
+  }
+  // Exercise To Do even when the published shelves have no pending entries.
+  const config = join(out,'fixture.toml')
+  const dataDir = mkdtempSync(join(out,'data-'))
+  writeFileSync(config,`dataDir = ${JSON.stringify(dataDir.replaceAll('\\','/'))}`)
+  data.film = [
+    {title:'Earlier',date:'2021-01-01',art:'places/cliff'},
+    {title:'Planned',date:'2020-01-01',art:'places/cliff',todo:true},
+    {title:'Later',date:'2022-01-01',art:'places/cliff'},
+  ]
+  writeFileSync(join(dataDir,'shelf.yaml'),YAML.stringify(data))
+  execFileSync('hugo',['--config',`hugo.toml,${config}`,'--panicOnWarning','-d',join(out,'fixture')])
+  const doc = domino.createDocument(readFileSync(join(out,'fixture/shelf/index.html'),'utf8'))
+  assert.deepEqual(Array.from(doc.querySelectorAll('.shelf-wall section'),s=>s.id),['y-todo','y-2022','y-2021'])
+  assert.equal(doc.querySelector('#y-todo time'),null)
 })

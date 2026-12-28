@@ -1,0 +1,29 @@
+# post 引用日记，默认使用日记日期；独立条目填写 date: "YYYY-MM-DD"。
+# 待办另加 todo: true。cover 可指定 assets/ 下的图片，替代 art 插画封面。
+film:
+  - title: 肖申克的救赎
+    kind: 电影
+    art: places/cliff
+    post: wx-fc7cb74bf0a712cbd305
+    note: 是近期最喜欢的电影了叭！（好像最近也没看电影hhh，嘘！）
+book:
+  - title: 茵梦湖
+    art: places/pond
+    post: wx-e4eef9305b2636eb7c51
+    note: 看完第一篇就开始感叹怎么会有这样诗意而伤感、细腻又独特的作品。
+  - title: 时有女子
+    art: flora/wisteria
+    post: wx-17916e9b8425a5501bfa
+    note: 突然记起很久以前看《时有女子》，里面有句话被泛滥地引用，但确实是温暖得荡气回肠。
+music:
+  - title: Bridge over Troubled Water
+    art: places/bridge
+    post: wx-4879aa68f76ea353073a
+    note: 《悠长假期》视频配乐 · Shannon & Keast
+  - title: Yesterday
+    art: home/radio
+    post: wx-4879aa68f76ea353073a
+    note: 《悠长假期》视频配乐 · The Beatles Tribute
+  - title: 人生的旋转木马
+    art: keepsakes/airmail
+    post: wx-6cfe75e9f66f6bc3112a

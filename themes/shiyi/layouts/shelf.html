@@ -1,0 +1,74 @@
+{{ define "main" }}
+{{ $category := .Params.category }}
+{{ $entries := slice }}
+{{ range index site.Data.shelf $category }}
+  {{ $day := .date }}
+  {{ if .post }}
+    {{ with site.GetPage (printf "/posts/%s" .post) }}
+      {{ if not $day }}{{ $day = .Date.Format "2006-01-02" }}{{ end }}
+    {{ else }}{{ errorf "收藏引用的日记不存在：%s" .post }}{{ end }}
+  {{ end }}
+  {{ if not $day }}{{ errorf "收藏缺少日期：%s" .title }}{{ end }}
+  {{ $day = (time.AsTime $day).Format "2006-01-02" }}
+  {{ $group := cond (default false .todo) "todo" (substr $day 0 4) }}
+  {{ $entries = $entries | append (merge . (dict "day" $day "group" $group)) }}
+{{ end }}
+{{ $entries = sort $entries "day" "desc" }}
+{{ $groups := slice }}
+{{ if where $entries "group" "todo" }}{{ $groups = $groups | append "todo" }}{{ end }}
+{{ range $entries }}
+  {{ if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}
+{{ end }}
+<h1 class="index-title">我的收藏夹 <span>Shelf</span></h1>
+<nav class="shelf-tabs" aria-label="收藏类型">
+  {{ range slice (slice "film" "影视" "shelf/") (slice "book" "图书" "shelf/books/") (slice "music" "音乐" "shelf/music/") }}
+    <a href="{{ index . 2 | relURL }}"{{ if eq $category (index . 0) }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
+  {{ end }}
+</nav>
+{{ $paper := resources.Get "paper.webp" | fingerprint }}
+<div class="shelf-layout {{ $category }}{{ if le (len $entries) 3 }} sparse{{ end }}" style="--paper-grain:url('{{ $paper.RelPermalink }}')">
+  {{ if gt (len $groups) 1 }}
+    <nav class="shelf-years" aria-label="年份导航">
+      {{ range $groups }}<a href="#y-{{ . }}">{{ cond (eq . "todo") "To Do" . }}</a>{{ end }}
+    </nav>
+  {{ end }}
+  <div class="shelf-wall">
+    {{ range $groups }}
+      {{ $todo := eq . "todo" }}
+      <section id="y-{{ . }}">
+        <h2>{{ cond $todo "To Do" . }}</h2>
+        <div class="shelf-grid">
+          {{ range $n, $entry := where $entries "group" . }}
+            {{ $id := printf "work-%s-%d" .group $n }}
+            {{ $file := .cover | default (printf "paint/%s.webp" .art) }}
+            <div class="shelf-item">
+              <a href="#{{ $id }}" class="shelf-open">
+                <span class="shelf-cover{{ if not .cover }} illustrated{{ end }}" aria-hidden="true">
+                  {{ with resources.Get $file }}
+                    <img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">
+                  {{ else }}{{ errorf "收藏封面不存在：%s" $file }}{{ end }}
+                  {{ if not .cover }}<b>{{ .title }}</b>{{ end }}
+                </span>
+                <span class="shelf-name{{ if not .cover }} sr-title{{ end }}">{{ .title }}</span>
+                {{ if not $todo }}<time datetime="{{ .day }}">{{ replace .day "-" "." }}</time>{{ end }}
+              </a>
+              <div id="{{ $id }}" class="shelf-note">
+                {{ if or .kind (not $todo) }}<small>{{ with .kind }}{{ . }}{{ if not $todo }} · {{ end }}{{ end }}{{ if not $todo }}<time datetime="{{ .day }}" title="{{ if .date }}记录日期{{ else }}日记日期{{ end }}">{{ replace .day "-" "." }}</time>{{ end }}</small>{{ end }}
+                <h3>{{ .title }}</h3>
+                {{ with .note }}<p>{{ . }}</p>{{ end }}
+                {{ with .post }}{{ with site.GetPage (printf "/posts/%s" .) }}
+                  <a href="{{ .RelPermalink }}">{{ partial "entry-title.html" . }} ↗</a>
+                {{ end }}{{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </section>
+    {{ else }}<p>还没有收藏。</p>{{ end }}
+  </div>
+</div>
+<dialog class="shelf-dialog {{ $category }}" style="--paper-grain:url('{{ $paper.RelPermalink }}')" aria-labelledby="work-title">
+  <button type="button" aria-label="关闭">×</button>
+  <div class="shelf-detail" aria-live="polite"></div>
+</dialog>
+{{ end }}

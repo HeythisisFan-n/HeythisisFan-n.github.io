@@ -371,7 +371,7 @@ body:has(.brief) footer{padding-top:52px}
   .butterfly{width:48px;right:-39px;bottom:-25px}
 }
 @media(max-width:760px){
-  header nav{gap:clamp(5px,2.4vw,11px);font-size:clamp(17px,5.2vw,20px)}
+  header nav{gap:clamp(4px,calc(5vw - 12px),11px);font-size:clamp(17px,5.2vw,20px)}
   main{margin-top:35px;width:86%;max-width:520px}
   .desk{display:flex;flex-direction:column;gap:30px}
   .title h1{font-size:clamp(30px,9.6vw,53px)}
