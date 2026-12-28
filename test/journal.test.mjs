@@ -128,6 +128,10 @@ test('收藏夹按类、按年展示，只有关闭按钮，封面和日记链�
   t.after(() => rmSync(out, {recursive:true, force:true}))
   execFileSync('hugo', ['--minify', '--panicOnWarning', '-d', out])
   const data = YAML.parse(readFileSync('themes/shiyi/data/shelf.yaml', 'utf8'))
+  const home = domino.createDocument(readFileSync(join(out,'index.html'),'utf8'))
+  const shortcut = home.querySelector('.shortcuts a[href="/shelf/"]')
+  assert.equal(shortcut.textContent.trim(),'收藏夹')
+  assert.ok(home.querySelector(shortcut.querySelector('use').getAttribute('href')))
   for (const [category,path] of Object.entries({film:'shelf',book:'shelf/books',music:'shelf/music'})) {
     const doc = domino.createDocument(readFileSync(join(out,path,'index.html'),'utf8'))
     const all = selector => Array.from(doc.querySelectorAll(selector))

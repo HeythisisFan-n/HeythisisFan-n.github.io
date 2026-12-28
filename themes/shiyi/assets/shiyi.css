@@ -394,7 +394,10 @@ body:has(.brief) footer{padding-top:52px}
   .update span{font-size:16px}
   .print:before{width:78px;left:-13px}
   .sprig{width:64px;left:-19px}
-  .shortcuts{order:4;justify-content:space-between}
+  .shortcuts{order:4;display:grid;grid-template-columns:repeat(6,1fr)}
+  @media(max-width:520px){
+    .shortcuts{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  }
   .shortcuts svg{width:clamp(42px,13vw,65px)}
   .shortcuts a{font-size:13px;letter-spacing:0}
   .index-title{gap:.28em}
