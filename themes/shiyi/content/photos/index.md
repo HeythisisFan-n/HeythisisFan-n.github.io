@@ -1,4 +1,5 @@
 ---
 title: 光影相册
-layout: photos
+layout: moments
+category: 照片
 ---

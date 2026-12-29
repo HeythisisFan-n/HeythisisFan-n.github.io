@@ -2,7 +2,7 @@
 
 先执行 `git status --short`，保护未提交修改。所有命令从仓库根目录运行。
 
-[任务路由](#任务路由) · [开发环境](#开发环境) · [写作与发布](#写作与发布) · [微信同步](#微信同步) · [冲突与恢复](#冲突与恢复) · [主题与部署](#主题与部署)
+[任务路由](#任务路由) · [开发环境](#开发环境) · [写作与发布](#写作与发布) · [片刻](#片刻) · [微信同步](#微信同步) · [冲突与恢复](#冲突与恢复) · [主题与部署](#主题与部署)
 
 ## 长期规范
 
@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | 写作、配图、历史文章 | `content/posts/<slug>/index.md`、`archetypes/default.md` | `npm run dev`、`npm run wx -- preview` |
 | 首页、归档、文章页 | `themes/shiyi/layouts/` 下的 `home.html`、`list.html`、`single.html`、`baseof.html` | `npm run build`，检查窄屏、内链与 RSS |
-| 默认主题与相册 | `hugo.toml`、`themes/shiyi/data/scrapbook.toml` | `npm run shiyi`；移动或删除文章前检查相册引用 |
+| 默认主题、片刻和相册 | `hugo.toml`、[片刻](#片刻)、`themes/shiyi/layouts/moments.html`、`themes/shiyi/data/scrapbook.toml` | `npm run shiyi`；移动或删除文章前检查精选照片引用 |
 | 书影音清单、观影截图 | [收藏夹导入与排版](#收藏夹导入与排版)、`themes/shiyi/data/shelf.yaml` | `npm test`、`npm run build`，按年核对数量和同日顺序，检查手机与桌面 |
 | 组件、HTML 扩展、配色 | `themes/shiyi/layouts/_partials/`、`layouts/shortcodes/`、`themes/shiyi/assets/shiyi.css` | 预览组件与正文，避免启用全局 unsafe |
 | 站点元数据、域名 | `hugo.toml`、`content/about/` | 检查 canonical、RSS 和微信原文 URL |
@@ -64,6 +64,24 @@ npm run release
 ```
 
 `release` 要求 `main` 工作区干净且包含远端最新提交。依次拉取微信、检查工作区、构建网站、写入草稿箱、推送 `main`。拉取产生变化时，先检查并提交，再重新运行。最后在微信后台预览、确认并发表。不会自动群发、删除或修改已发表原文。两端操作可能只有一端成功，推送失败时保留 `.wechat/`，排查后重试。只部署网站用 `git push origin main`。
+
+## 片刻
+
+```sh
+hugo new content moments/after-rain/index.md
+```
+
+每则一个目录，名称用于日期链接，使用简短且唯一的英文名称，避开 `notes`、`videos` 和年月书签占用的 `y-YYYY`、`m-YYYY-MM`。保留 `date`，在正文写一句话或一段配文，标题可省略。用 `npm run dev` 预览 `/moments/`；准备公开时将 `draft` 设为 `false`。媒体直接放在 `index.md` 旁边，模板自动识别，无需在正文插图或写视频短代码。
+
+| 形式 | 同目录媒体 | 展示 |
+| --- | --- | --- |
+| 短笺 | 无 | 纸纹便笺，可选 `stickers: [study/pencil]` 在页角贴一张图 |
+| 照片 | 一张 JPG、PNG 或 WebP | 照片下方显示配文，点图看原图 |
+| 影像 | 一段 MP4，可另附一张封面图 | 胶片边框、原生播放器和配文；推荐 H.264/AAC |
+
+独立片刻仅在博客「片刻」展示，不进入首页更新、日记本、RSS 或微信同步。发布前检查原图和视频的隐私信息。日记本中归类为短笺和影像的文章、`scrapbook.toml` 里的精选照会自动汇入，日期沿用日记日期，点标题或图注可读原文。独立照片不进入首页轮播。
+
+首页相机和顶部 Moments 指向 `/moments/`。全部按日期倒序混排，短笺 `/moments/notes/`、照片 `/photos/`、影像 `/moments/videos/` 分别提供静态分类页。桌面双栏、手机单栏。修改后检查 320、390、768 和 1440 像素宽度、关闭脚本的分类链接、图片预览与 Esc、视频播放、草稿过滤和微信预览。
 
 ## 微信同步
 
@@ -128,6 +146,7 @@ npm run release
 
 ## 主题与部署
 
+- 片刻和收藏夹的各分类共用 `_partials/date-groups.html`、`_partials/date-nav.html` 和 `assets/date-nav.css`、`assets/date-nav.js`。按年分段，保留连续排版。桌面右侧在当前年份书签下单列竖排有记录的月份，手机顶部用两行纸签，年份、月份各横排一行。`#y-YYYY` 跳至年份标题，`#m-YYYY-MM` 跳至当月第一条，To Do 置顶且无月份。检查同排跨月、页尾、后退、滚动高亮及关闭脚本后的跳转。
 - 桌面首页按浏览器可用宽高调整版心、轮播和留白，检查 1920×960、1536×755、1280×720 下能否一屏显示至页脚，保留 2K 大屏比例。手机、相册及长文允许自然滚动，避免裁切内容。
 - 首页、归档、相册和正文共用 `--text-font` 的楷体风格，同类小字统一适度加深笔画。首页倾斜纸张和入场动效与文字分层，保持文字水平、静止，检查加载前后笔画是否稳定。
 - 保持简约手账风格，调整布局先参考成熟设计，检查宽屏与手机的比例、留白及动效；尊重 `prefers-reduced-motion`。About 的 `source` 指向《我是时以》，改路径时同步更新。
@@ -138,6 +157,7 @@ npm run release
 - 书页和跳页目录共用的纸纹由 [ambientCG Paper001](https://ambientcg.com/a/Paper001)（[CC0 1.0](https://docs.ambientcg.com/license/)）的颜色与法线贴图调色、合成和裁切而成。修改目录时检查当前页标记、方向键、Home / End、Esc 关闭和焦点返回。
 - 本地与 Pages 共用 `hugo.toml`。`themes/shiyi/data/scrapbook.toml` 配置标题、便笺和照片。`post` 为 `content/posts/` 下的目录名，`file` 为配图文件名，`caption` 为照片标题。首项是首页首图，引用的文章必须公开。
 - `themes/shiyi/layouts/baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分管首页、列表、正文。`_partials/stickers.html` 存放 SVG 插画，主题内 `assets/shiyi.css` 和 `assets/shiyi.js` 控制样式和交互。`themes/shiyi/content/photos/index.md` 提供相册页。Caveat 和 Caveat Brush 使用本地完整 WOFF2，保留两份 SIL OFL 许可。
+- 轮播、相册和日记装裱共用 `_partials/photo.html`，宽图按需生成 640 和 1440 像素 WebP，保留原图链接，不放大或转换 GIF。首张轮播图直接加载，其他照片懒加载。有封面的网页视频等待点击播放，保持微信导出内容不变。
 - 根目录 `layouts/` 仅保留共享图标、微信导出模板 `home.json` 和短代码。在 `layouts/shortcodes/` 添加 HTML 组件，例如 `{{< note >}}提示文字{{< /note >}}`。保持全局原始 HTML 执行关闭。
 - 头像方形原图存放在 `.local/avatar.jpg`，禁止上传。运行 `powershell -NoProfile -File scripts/icons.ps1` 生成去除原始元数据的 `static/icons/` 和 `static/favicon.ico`。`-CenterX`、`-CenterY` 控制裁切中心，默认 `0.46`、`0.4`。检查小尺寸裁切与 `layouts/_partials/icons.html` 引用。构建无需原图。
 - Pages 的 Source 选 **GitHub Actions**。`.github/workflows/pages.yml` 对 PR 仅构建，推送 `main` 后部署 `public/`。用 `gh run list --workflow pages.yml` 查看记录，`gh run view <ID> --log-failed` 排错。首次用 gh 推送工作流需 `workflow` 权限。

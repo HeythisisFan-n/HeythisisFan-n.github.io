@@ -21,7 +21,7 @@ header a[aria-current]{position:relative;color:white}
 header a[aria-current]:after{content:"";position:absolute;inset:auto -5% -2px;height:3px;border-top:2px solid #ffe3ae;border-radius:50%;rotate:-3deg}
 :focus-visible{outline:2px dashed #975037;outline-offset:3px}
 h1,h2,p{margin:0}
-.note p,.update span,.slide>span,.leaf .row span,.leaf small,.photos span,.prose .caption,.prose .aside,
+.note p,.update span,.slide>span,.leaf .row span,.leaf small,.prose .caption,.prose .aside,
 .chapters a,.neighbors small,.endnote a,.video-note,.profile .mast a,.jump small{
   -webkit-text-stroke:.3px currentColor}
 main{width:min(1160px,86%);margin:clamp(36px,4.5vh,58px) auto 0}
@@ -35,8 +35,8 @@ main{width:min(1160px,86%);margin:clamp(36px,4.5vh,58px) auto 0}
 .spark{width:10%;left:-6%;top:-22%;transform:rotate(7deg)}
 /* Tilt the paper independently so small text stays on the pixel grid. */
 .note,.updates,.print{position:relative;isolation:isolate}
-.note:after,.updates:after,.print:after,.photos a:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.note:after,.updates:after,.print:after,.sheet,.photos a:after{background:var(--paper);box-shadow:var(--shadow)}
+.note:after,.updates:after,.print:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.note:after,.updates:after,.print:after,.sheet{background:var(--paper);box-shadow:var(--shadow)}
 .note{padding:17px 21px 22px 33px}
 .note:after{rotate:1.8deg;background-image:linear-gradient(90deg,transparent 23px,#d790783f 23px 24px,transparent 24px),repeating-linear-gradient(transparent 0 27px,#abc2c552 27px 28px);background-position:0 0,0 -4px}
 .note h2{font:32px/36px Pen,cursive;color:var(--rust)}
@@ -269,17 +269,6 @@ html:has(.viewer[open]){overflow:hidden}
 .spread:has(.turning)>.leaf{pointer-events:none}
 .spread:has(.turning){cursor:grabbing}
 .leaf img{-webkit-user-drag:none}
-.album{max-width:1220px}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,48px) clamp(22px,2.6vw,40px);margin:0 auto 30px}
-.photos a{--tilt:-2deg;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:3.4% 3.4% 0;position:relative;isolation:isolate;color:var(--ink);font-size:clamp(16px,min(1.35vw,2.1svh),19px)}
-.photos a:nth-child(2n){--tilt:2.5deg}
-.photos a:nth-child(3n+2){top:6%;--tilt:1deg}
-.photos a:after,.photos img{rotate:var(--tilt)}
-.photos a:nth-child(3n+1):before,.photos a:nth-child(5):before{content:"";position:absolute;z-index:1;top:-3%;left:32%;width:37%;height:9%;rotate:-7deg;background:#d5b177a6}
-.photos a:nth-child(5):before{rotate:9deg;background:repeating-linear-gradient(45deg,#71958088 0 6px,#b7c9a088 6px 12px)}
-.photos img{width:100%;display:block;grid-column:1/-1;aspect-ratio:1.42;object-fit:cover;transform-origin:center calc(50% + 1.25em)}
-.photos span{display:inline-block;padding:.72em 0}
-.photos time{font:1.1em Pen}
 .profile .mast{padding-top:10px;padding-bottom:24px}
 .profile .avatar{margin:-10px 8px 0 1em;border-width:7px;box-shadow:0 10px white,0 13px 6px #4f2f1c29}
 .profile .mast h1:after{content:"Shiyi";font:1.24em Pen;margin-left:.4em;color:var(--rust);display:inline-block;rotate:-6deg}
@@ -289,10 +278,6 @@ html:has(.viewer[open]){overflow:hidden}
 .brief .prose ol{padding-left:1.45em}
 .brief .prose li::marker{color:var(--rust);font-family:Pen}
 body:has(.brief) footer{padding-top:52px}
-@media(max-width:930px){
-  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .photos a:nth-child(3n+2){top:auto}
-}
 @media(min-width:1050px){
   .title h1{font-size:min(5.7vw,78px)}
   .title div{font-size:min(1.65vw,22px)}
@@ -329,8 +314,7 @@ body:has(.brief) footer{padding-top:52px}
   header nav{height:clamp(40px,5svh,50px);font-size:clamp(22px,2.6svh,26px)}
   main{margin-top:clamp(24px,3.8svh,40px)}
   footer{padding-block:clamp(6px,calc(5svh - 28px),25px)}
-  .home,.album{max-width:clamp(890px,119svh,1160px)}
-  .photos{gap:clamp(26px,4svh,40px) clamp(22px,3svh,32px)}
+  .home{max-width:clamp(890px,119svh,1160px)}
   .sheet{padding-block:clamp(26px,4svh,42px)}
   .sheet h1{font-size:clamp(29px,3.9svh,36px)}
   .brief{margin-top:clamp(30px,6svh,64px)}
@@ -372,7 +356,7 @@ body:has(.brief) footer{padding-top:52px}
   .butterfly{width:48px;right:-39px;bottom:-25px}
 }
 @media(max-width:760px){
-  header nav{gap:clamp(4px,calc(5vw - 12px),11px);font-size:clamp(17px,5.2vw,20px)}
+  header nav{gap:clamp(3px,calc(4vw - 10px),11px);font-size:clamp(17px,5.2vw,20px)}
   main{margin-top:35px;width:86%;max-width:520px}
   .desk{display:flex;flex-direction:column;gap:30px}
   .title h1{font-size:clamp(30px,9.6vw,53px)}
@@ -422,9 +406,6 @@ body:has(.brief) footer{padding-top:52px}
   .turning{clip-path:inset(-25% -10% -15% 0)}
   .turning .leaf{width:100%}
   .pressed{width:min(72%,196px)}
-  .photos{grid-template-columns:1fr}
-  .photos a:nth-child(odd){--tilt:-1.5deg}
-  .photos a:nth-child(even){--tilt:1.5deg}
   .sheet{width:94%;background-image:none;padding:34px 6%}
   .avatar{width:68px;height:68px;margin:0 0 4px 8px}
   .profile .avatar{margin:0 0 8px 6px;border-width:4px}
@@ -452,14 +433,13 @@ body:has(.brief) footer{padding-top:52px}
 @keyframes peek{50%{translate:0 -7px;rotate:-6deg}}
 @keyframes turn{from{opacity:.35;translate:var(--step,8px) 0}}
 @media(prefers-reduced-motion:no-preference){
-  .title,.shortcuts svg,.prints.reveal,.photos img{animation:settle .48s ease-out backwards}
+  .title,.shortcuts svg,.prints.reveal{animation:settle .48s ease-out backwards}
   .shortcuts svg{animation-delay:.16s}
   .butterfly{animation:flutter 1.4s .6s ease-in-out 2}
   .note:hover .butterfly{animation:flutter 1s ease-in-out}
   .updates:hover .peeking{animation:peek .65s ease}
   .slide:not([hidden]) img{animation:turn .35s ease-out}
-  .photos a:after,.prints a,.turn button{transition:transform .24s,box-shadow .24s}
-  .photos a:is(:hover,:focus-visible):after{box-shadow:0 7px 12px #63381233}
+  .prints a,.turn button{transition:transform .24s,box-shadow .24s}
   .prints a:is(:hover,:focus-visible){transform:translateY(-4px) rotate(-1deg);box-shadow:0 7px 12px #63381233}
 }
 @media(prefers-reduced-motion:reduce){.shortcuts svg{transition:none}}

@@ -283,17 +283,19 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   prints.forEach(group => observer.observe(group))
 }
 
-if (prints.length && window.HTMLDialogElement) {
+const links = document.querySelectorAll('.prints a, .moment-photo')
+if (links.length && window.HTMLDialogElement) {
   const viewer = document.createElement('dialog')
   viewer.className = 'viewer'
   viewer.setAttribute('aria-label', '照片预览')
   viewer.innerHTML = '<button aria-label="关闭预览">×</button><img alt=""><div><button aria-label="上一张">←</button><output aria-live="polite"></output><button aria-label="下一张">→</button></div>'
   document.body.append(viewer)
-  const links = [...document.querySelectorAll('.prints a')]
   let photo = 0
   function display(index) {
     photo = (index + links.length) % links.length
-    viewer.querySelector('img').src = links[photo].href
+    const image = viewer.querySelector('img')
+    image.src = links[photo].href
+    image.alt = links[photo].querySelector('img').alt
     viewer.querySelector('output').textContent = `${photo + 1} / ${links.length}`
   }
   viewer.querySelector('div').hidden = links.length < 2

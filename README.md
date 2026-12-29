@@ -1,6 +1,6 @@
 # 时以的剪贴簿
 
-[博客首页](https://heythisisfan-n.github.io/) · [日记归档](https://heythisisfan-n.github.io/posts/) · [光影相册](https://heythisisfan-n.github.io/photos/) · [订阅 RSS](https://heythisisfan-n.github.io/index.xml)
+[博客首页](https://heythisisfan-n.github.io/) · [日记归档](https://heythisisfan-n.github.io/posts/) · [片刻](https://heythisisfan-n.github.io/moments/) · [订阅 RSS](https://heythisisfan-n.github.io/index.xml)
 
 一本收集照片、日记和小小心事的个人博客。用 Hugo 和自制的 [Shiyi 主题](themes/shiyi/) 构建，托管在 GitHub Pages。
 

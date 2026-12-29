@@ -1,0 +1,12 @@
+{{- $edits := index site.Data.journal.edits .File.ContentBaseName -}}
+{{- $kind := "随笔" -}}
+{{- if $edits.kind -}}
+  {{- $kind = $edits.kind -}}
+{{- else if strings.Contains .RawContent "{{< video " -}}
+  {{- $kind = "影像" -}}
+{{- else if strings.Contains .RawContent "![" -}}
+  {{- $kind = "图文" -}}
+{{- else if lt .WordCount 180 -}}
+  {{- $kind = "短笺" -}}
+{{- end -}}
+{{- return $kind -}}

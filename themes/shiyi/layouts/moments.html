@@ -1,0 +1,79 @@
+{{ define "main" }}
+{{ $category := .Params.category | default "全部" }}
+{{ $items := slice }}
+{{ range where site.RegularPages "Section" "posts" }}
+  {{ $kind := partial "entry-kind.html" . }}
+  {{ if in (slice "短笺" "影像") $kind }}
+    {{ $items = $items | append (dict "kind" $kind "page" . "day" .Date) }}
+  {{ end }}
+{{ end }}
+{{ range site.Data.scrapbook.photos }}
+  {{ $page := site.GetPage (printf "/posts/%s" .post) }}
+  {{ $items = $items | append (dict "kind" "照片" "page" $page "day" $page.Date "image" ($page.Resources.GetMatch .file) "caption" .caption) }}
+{{ end }}
+{{ range (site.GetPage "/moments").RegularPages }}
+  {{ $photos := .Resources.ByType "image" }}
+  {{ $movies := .Resources.Match "*.mp4" }}
+  {{ if or (gt (len $photos) 1) (gt (len $movies) 1) (ne (len .Resources) (add (len $movies) (len $photos))) }}
+    {{ errorf "%s：每则片刻只放一张照片或一段 MP4，视频可另附一张封面。" .File.Path }}
+  {{ end }}
+  {{ if and (not .Draft) (or .Date.IsZero (not (strings.TrimSpace .Plain))) }}
+    {{ errorf "%s：公开片刻需要填写日期和正文或配文。" .File.Path }}
+  {{ end }}
+  {{ $kind := "短笺" }}
+  {{ if $movies }}{{ $kind = "影像" }}{{ else if $photos }}{{ $kind = "照片" }}{{ end }}
+  {{ $items = $items | append (dict "kind" $kind "page" . "day" .Date "image" (index $photos 0) "video" (index $movies 0)) }}
+{{ end }}
+{{ if ne $category "全部" }}{{ $items = where $items "kind" $category }}{{ end }}
+{{ $groups := partial "date-groups.html" $items }}
+
+<h1 class="index-title">{{ with resources.Get "paint/keepsakes/airmail.webp" }}<img src="{{ .RelPermalink }}" width="480" height="480" alt="">{{ end }}片刻 <span>Moments</span></h1>
+<nav class="moment-tabs" aria-label="片刻分类">
+  {{ range slice (slice "全部" "moments/") (slice "短笺" "moments/notes/") (slice "照片" "photos/") (slice "影像" "moments/videos/") }}
+    <a href="{{ index . 1 | relURL }}"{{ if eq $category (index . 0) }} aria-current="page"{{ end }}>{{ index . 0 }}</a>
+  {{ end }}
+</nav>
+{{ $paper := resources.Get "paper.webp" | fingerprint }}
+<div class="date-layout" style="--paper-grain:url('{{ $paper.RelPermalink }}')">
+  {{ partial "date-nav.html" $groups }}
+  <div class="date-wall">
+    {{ range $groups }}
+      <section id="y-{{ .id }}">
+        <h2>{{ .title }}</h2>
+        <div class="scraps">
+          {{ range .items }}
+            {{ $page := .page }}
+            {{ $post := eq $page.Section "posts" }}
+            {{ $id := $page.File.ContentBaseName }}
+            {{ if .caption }}{{ $id = printf "%s-%s" $id (.image.Name | urlize) }}{{ end }}
+            <article class="scrap" data-kind="{{ .kind }}" id="{{ $id }}">
+              {{ with .monthStart }}<span class="month-start" id="m-{{ . }}"></span>{{ end }}
+              {{ if eq .kind "照片" }}
+                {{ $label := or .caption (strings.TrimSpace $page.Plain) }}
+                <a class="moment-photo" href="{{ .image.RelPermalink }}" aria-label="查看原图 · {{ $label }}">
+                  {{ partial "photo.html" (dict "image" .image "alt" $label "sizes" "(max-width: 760px) 86vw, 430px") }}
+                </a>
+              {{ end }}
+              <div class="scrap-line">
+                <a href="#{{ $id }}"><time datetime="{{ .day.Format "2006-01-02" }}">{{ .day.Format "2006.01.02" }}</time></a>
+                {{ if $post }}<a href="{{ $page.RelPermalink }}">{{ .caption | default (partial "entry-title.html" $page) }}</a>
+                {{ else if eq .kind "照片" }}<span>{{ strings.TrimSpace $page.Plain }}</span>
+                {{ else }}{{ with $page.Title }}<span>{{ . }}</span>{{ end }}{{ end }}
+              </div>
+              {{ if ne .kind "照片" }}
+                {{ if .video }}{{ partial "player.html" (dict "video" .video "poster" .image) }}{{ end }}
+                <div class="scrap-text">{{ if $post }}{{ partial "journal.html" $page }}{{ else }}{{ $page.Content }}{{ end }}</div>
+                {{ if eq .kind "短笺" }}
+                  {{ with $page.Params.stickers | default (index site.Data.journal.stickers $id) }}
+                    {{ partial "margin.html" (slice "corner" (index . 0)) }}
+                  {{ end }}
+                {{ end }}
+              {{ end }}
+            </article>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

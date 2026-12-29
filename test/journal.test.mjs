@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import domino from '@mixmark-io/domino'
@@ -49,6 +49,7 @@ test('手账正文保留照片、移除模板装饰，关于页复用自我介�
     return src
   }
   for (const img of Array.from(page('').querySelectorAll('.slide img'))) checkPhoto(img)
+  for (const img of Array.from(page('photos').querySelectorAll('.moment-photo img'))) checkPhoto(img)
   const counts = new Map()
   const entries = new Set()
   const photosByContent = new Map()
@@ -165,6 +166,56 @@ function checkDateNav(doc) {
   assert.deepEqual(Array.from(doc.querySelectorAll('.date-months a'),a=>a.getAttribute('href')),[...first.keys()].map(id=>'#'+id))
   for (const [id,item] of first) assert.equal(doc.getElementById(id).parentNode,item,id)
 }
+
+test('片刻按年月混排三种记录和旧日记，隐藏草稿，独立记录不进入 RSS 和微信导出', t => {
+  const dir = mkdtempSync(join(tmpdir(),'shiyi-moments-'))
+  t.after(() => rmSync(dir,{recursive:true,force:true}))
+  const content = join(dir,'moments')
+  const config = join(dir,'fixture.toml')
+  writeFileSync(config,`[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = ${JSON.stringify(content.replaceAll('\\','/'))}
+target = "content/moments"`)
+  for (const [id,day,text] of [['note',1,'晚安'],['photo',3,'一朵云'],['film',2,'晚霞'],['draft',4,'未发布']]) {
+    const folder = join(content,id)
+    mkdirSync(folder,{recursive:true})
+    writeFileSync(join(folder,'index.md'),`---\ndate: 2025-0${day}-01\ndraft: ${id === 'draft'}\n---\n${text}`)
+    if (id !== 'note') copyFileSync('static/icons/avatar.png',join(folder,'photo.png'))
+    if (id === 'film') writeFileSync(join(folder,'sky.mp4'),'video')
+  }
+  const out = join(dir,'public')
+  execFileSync('hugo',['--config',`hugo.toml,${config}`,'--minify','--panicOnWarning','-d',out])
+  const page = path => domino.createDocument(readFileSync(join(out,path,'index.html'),'utf8'))
+  const main = page('moments')
+  checkDateNav(main)
+  const items = Array.from(main.querySelectorAll('.scrap'))
+  const dates = items.map(e=>e.querySelector('time').getAttribute('datetime'))
+  assert.deepEqual(dates,[...dates].sort().reverse())
+  assert.equal(new Set(items.map(e=>e.id)).size,items.length)
+  assert.deepEqual(items.filter(e=>['photo','film','note'].includes(e.id)).map(e=>e.id),['photo','film','note'])
+  assert.equal(main.querySelector('#draft'),null)
+  assert.ok(!existsSync(join(out,'moments/draft/photo.png')))
+  assert.equal(main.querySelector('#note .scrap-text').textContent.trim(),'晚安')
+  assert.equal(main.querySelector('#photo img').getAttribute('alt'),'一朵云')
+  assert.equal(main.querySelector('#film video').getAttribute('poster'),'/moments/film/photo.png')
+  assert.equal(main.querySelector('#film source').getAttribute('src'),'/moments/film/sky.mp4')
+  for (const path of ['moments/photo/photo.png','moments/film/photo.png','moments/film/sky.mp4'])
+    assert.ok(existsSync(join(out,path)),path)
+  for (const [kind,path] of [['短笺','moments/notes'],['照片','photos'],['影像','moments/videos']]) {
+    const tab = page(path)
+    checkDateNav(tab)
+    assert.equal(tab.querySelector('.moment-tabs [aria-current]').textContent,kind)
+    assert.deepEqual(Array.from(tab.querySelectorAll('.scrap'),e=>e.id),items.filter(e=>e.getAttribute('data-kind')===kind).map(e=>e.id))
+    assert.ok(tab.querySelector('.scrap-line a[href^="/posts/"]'))
+  }
+  assert.equal(page('').querySelector('.shortcuts a[href="/moments/"]').textContent.trim(),'片刻')
+  assert.doesNotMatch(readFileSync(join(out,'index.xml'),'utf8'),/\/moments\//)
+  execFileSync('hugo',['--config',`hugo.toml,${config},wechat.toml`,'--panicOnWarning','-d',out])
+  const posts = JSON.parse(readFileSync(join(out,'index.json'),'utf8'))
+  assert.ok(posts.length && posts.every(p=>p.path.startsWith('posts/')))
+})
 
 test('收藏夹按类、按年月展示，只有关闭按钮，封面和日记链接可访问', t => {
   const out = mkdtempSync(join(tmpdir(), 'shiyi-shelf-'))

@@ -22,11 +22,10 @@
       <section class="leaf {{ if modBool $number 2 }}recto{{ else }}verso{{ end }}" id="y{{ $year }}-{{ $part }}" data-year="{{ $year }}">
         <h2>{{ $year }} <small>{{ if gt $count 1 }}第 {{ $part }} / {{ $count }} 页 · {{ end }}共 {{ $total }} 篇</small></h2>
         {{ range first $size (after $offset $entries) }}
-          {{ $edits := index site.Data.journal.edits .File.ContentBaseName }}
           <a class="row" href="{{ .RelPermalink }}" id="entry-{{ .File.ContentBaseName }}">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
             <span>{{ partial "entry-title.html" . }}</span>
-            <small>{{ if $edits.kind }}{{ $edits.kind }}{{ else if strings.Contains .RawContent "{{< video " }}影像{{ else if strings.Contains .RawContent "![" }}图文{{ else if lt .WordCount 180 }}短笺{{ else }}随笔{{ end }}</small>
+            <small>{{ partial "entry-kind.html" . }}</small>
           </a>
         {{ end }}
         {{ if le $size 3 }}
