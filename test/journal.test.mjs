@@ -143,7 +143,30 @@ test('手账正文保留照片、移除模板装饰，关于页复用自我介�
   assert.equal(about.querySelector('.prose').innerHTML, post.querySelector('.prose').innerHTML)
 })
 
-test('收藏夹按类、按年展示，只有关闭按钮，封面和日记链接可访问', t => {
+function checkDateNav(doc) {
+  const sections = Array.from(doc.querySelectorAll('.date-wall > section'))
+  const years = sections.map(s => s.id)
+  assert.deepEqual(years,[...new Set(years)].sort().reverse())
+  assert.deepEqual(Array.from(doc.querySelectorAll('.date-year'),a=>a.getAttribute('href')),years.map(y=>'#'+y))
+  const first = new Map()
+  for (const section of sections) {
+    for (const item of Array.from(section.querySelectorAll('.shelf-item,.scrap'))) {
+      const date = item.querySelector('time')?.getAttribute('datetime')
+      if (section.id === 'y-todo') {
+        assert.equal(date,undefined)
+        continue
+      }
+      assert.equal(section.id,'y-'+date.slice(0,4))
+      const month = 'm-'+date.slice(0,7)
+      if (!first.has(month)) first.set(month,item)
+    }
+  }
+  assert.deepEqual(Array.from(doc.querySelectorAll('.month-start'),el=>el.id),[...first.keys()])
+  assert.deepEqual(Array.from(doc.querySelectorAll('.date-months a'),a=>a.getAttribute('href')),[...first.keys()].map(id=>'#'+id))
+  for (const [id,item] of first) assert.equal(doc.getElementById(id).parentNode,item,id)
+}
+
+test('收藏夹按类、按年月展示，只有关闭按钮，封面和日记链接可访问', t => {
   const out = mkdtempSync(join(tmpdir(), 'shiyi-shelf-'))
   t.after(() => rmSync(out, {recursive:true, force:true}))
   execFileSync('hugo', ['--minify', '--panicOnWarning', '-d', out])
@@ -159,9 +182,7 @@ test('收藏夹按类、按年展示，只有关闭按钮，封面和日记链�
     assert.equal(doc.querySelector('.shelf-tabs [aria-current]').getAttribute('href'),`/${path}/`)
     assert.equal(all('.shelf button').length,1)
     assert.equal(doc.querySelector('.shelf-dialog button').getAttribute('aria-label'),'关闭')
-    const groups = all('.shelf-wall section').map(s => s.id)
-    assert.deepEqual(groups,[...new Set(groups)].sort().reverse())
-    if (groups.length > 1) assert.deepEqual(all('.shelf-years a').map(a=>a.getAttribute('href')),groups.map(g=>'#'+g))
+    checkDateNav(doc)
     const dates = all('.shelf-open time').map(el=>el.getAttribute('datetime'))
     assert.deepEqual(dates,[...dates].sort().reverse())
     const records = data[category] ?? []
@@ -205,6 +226,6 @@ test('收藏夹按类、按年展示，只有关闭按钮，封面和日记链�
   writeFileSync(join(dataDir,'shelf.yaml'),YAML.stringify(data))
   execFileSync('hugo',['--config',`hugo.toml,${config}`,'--panicOnWarning','-d',join(out,'fixture')])
   const doc = domino.createDocument(readFileSync(join(out,'fixture/shelf/index.html'),'utf8'))
-  assert.deepEqual(Array.from(doc.querySelectorAll('.shelf-wall section'),s=>s.id),['y-todo','y-2022','y-2021'])
-  assert.equal(doc.querySelector('#y-todo time'),null)
+  checkDateNav(doc)
+  assert.deepEqual(Array.from(doc.querySelectorAll('.date-year'),a=>a.textContent),['To Do','2022','2021'])
 })

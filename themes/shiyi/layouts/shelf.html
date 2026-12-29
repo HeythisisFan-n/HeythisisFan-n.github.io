@@ -10,15 +10,9 @@
   {{ end }}
   {{ if not $day }}{{ errorf "收藏缺少日期：%s" .title }}{{ end }}
   {{ $day = (time.AsTime $day).Format "2006-01-02" }}
-  {{ $group := cond (default false .todo) "todo" (substr $day 0 4) }}
-  {{ $entries = $entries | append (merge . (dict "day" $day "group" $group)) }}
+  {{ $entries = $entries | append (merge . (dict "day" $day)) }}
 {{ end }}
-{{ $entries = sort $entries "day" "desc" }}
-{{ $groups := slice }}
-{{ if where $entries "group" "todo" }}{{ $groups = $groups | append "todo" }}{{ end }}
-{{ range $entries }}
-  {{ if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}
-{{ end }}
+{{ $groups := partial "date-groups.html" $entries }}
 <h1 class="index-title">我的收藏夹 <span>Shelf</span></h1>
 <nav class="shelf-tabs" aria-label="收藏类型">
   {{ range slice (slice "film" "影视" "shelf/") (slice "book" "图书" "shelf/books/") (slice "music" "音乐" "shelf/music/") }}
@@ -26,21 +20,19 @@
   {{ end }}
 </nav>
 {{ $paper := resources.Get "paper.webp" | fingerprint }}
-<div class="shelf-layout {{ $category }}{{ if le (len $entries) 3 }} sparse{{ end }}" style="--paper-grain:url('{{ $paper.RelPermalink }}')">
-  {{ if gt (len $groups) 1 }}
-    <nav class="shelf-years" aria-label="年份导航">
-      {{ range $groups }}<a href="#y-{{ . }}">{{ cond (eq . "todo") "To Do" . }}</a>{{ end }}
-    </nav>
-  {{ end }}
-  <div class="shelf-wall">
+<div class="date-layout {{ $category }}{{ if le (len $entries) 3 }} sparse{{ end }}" style="--paper-grain:url('{{ $paper.RelPermalink }}')">
+  {{ partial "date-nav.html" $groups }}
+  <div class="date-wall">
     {{ range $groups }}
-      {{ $todo := eq . "todo" }}
-      <section id="y-{{ . }}">
-        <h2>{{ cond $todo "To Do" . }}</h2>
+      {{ $year := .id }}
+      {{ $todo := eq $year "todo" }}
+      <section id="y-{{ $year }}">
+        <h2>{{ .title }}</h2>
         <div class="shelf-grid">
-          {{ range $n, $entry := where $entries "group" . }}
-            {{ $id := printf "work-%s-%d" .group $n }}
+          {{ range $n, $entry := .items }}
+            {{ $id := printf "work-%s-%d" $year $n }}
             <div class="shelf-item">
+              {{ with .monthStart }}<span class="month-start" id="m-{{ . }}"></span>{{ end }}
               <a href="#{{ $id }}" class="shelf-open">
                 <span class="shelf-cover">
                   {{ with resources.Get .cover }}

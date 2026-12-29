@@ -1,29 +1,16 @@
-.shelf{width:min(calc(100% - 206px),clamp(760px,110svh,1020px));max-width:none}
+.shelf{width:min(calc(100% - 244px),clamp(760px,110svh,1020px));max-width:none}
 .shelf .index-title{margin-bottom:16px}
 .shelf-tabs{display:flex;justify-content:center;gap:clamp(10px,3vw,34px);font-size:20px}
 .shelf-tabs a{position:relative;padding:2px 14px;isolation:isolate;-webkit-text-stroke:.3px currentColor}
 .shelf-tabs [aria-current]{color:var(--rust)}
 .shelf-tabs [aria-current]:before{content:"";position:absolute;inset:4px 0 2px;rotate:-3deg;background:#ecc366aa;z-index:-1;
   clip-path:polygon(2% 0,100% 4%,97% 100%,0 95%)}
-.shelf-layout{display:grid;grid-template-columns:minmax(0,1fr) 0;align-items:start;margin:26px auto 0}
-.shelf-layout.sparse{max-width:700px}
-.shelf-wall{grid-area:1/1}
-.shelf-wall section{scroll-margin-top:24px;margin-bottom:36px}
-.shelf-wall h2{display:flex;align-items:center;gap:16px;font:32px/1.2 Pen;color:var(--rust);margin-bottom:18px}
-.shelf-wall h2:after,.sparse h2:before{content:"";flex:1;border-top:1px dashed #bd9269}
-.shelf-years{grid-area:1/2;position:sticky;top:18svh;display:flex;flex-direction:column;gap:4px;margin-left:22px;width:76px;
-  padding-block:5px;border-left:1px dashed #b58e65;max-height:76svh;overflow:auto;scrollbar-width:thin;z-index:2}
-.shelf-years a{position:relative;flex:none;text-align:center;font:23px/42px Pen;color:#78583e;isolation:isolate}
-.shelf-years a:before{content:"";position:absolute;inset:5px 4px 5px 0;background:#ddba7c40;
-  clip-path:polygon(0 0,100% 4%,91% 50%,100% 97%,0 100%);z-index:-1;opacity:0}
-.shelf-years a:hover:before,.shelf-years a[aria-current]:before{opacity:1}
-.shelf-years a[aria-current]:before{background:#ecc765ac}
-.shelf-years a[aria-current]{color:#8c371b}
-.shelf-years a:focus-visible{outline-offset:-3px}
+.shelf .date-layout{margin-bottom:36px}
+.date-layout.sparse{max-width:700px}
 .shelf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 4%}
 .sparse .shelf-grid{display:flex;justify-content:center;flex-wrap:wrap}
 .sparse .shelf-item{width:min(30%,clamp(162px,24svh,210px))}
-.shelf-item{display:flex;flex-direction:column}
+.shelf-item{position:relative;display:flex;flex-direction:column}
 .shelf-open{display:flex;flex:1;flex-direction:column;overflow-wrap:anywhere;text-align:center}
 .shelf-cover{position:relative;display:block;aspect-ratio:2/3}
 .book .shelf-cover{aspect-ratio:7/10}
@@ -32,7 +19,7 @@
 .shelf-name{display:block;margin-top:14px;font-size:17px;line-height:1.45;text-wrap:balance;-webkit-text-stroke:.3px currentColor}
 .shelf-open img{object-fit:cover}
 .book .shelf-open img{object-position:50% 65%}
-.shelf-open time{font:20px/1.35 Pen;color:#864926;margin-top:auto;padding-top:2px}
+.shelf-open time{font:20px/1.35 Pen;color:#864926;margin-top:auto;padding-top:2px;align-self:center}
 .shelf-item .shelf-note:not(:target){display:none}
 .shelf-note{overflow-wrap:anywhere;line-height:1.85}
 .shelf-note small,.shelf-note time{font:15px var(--text-font);color:#866343;letter-spacing:.04em}
@@ -47,12 +34,6 @@ html:has(.shelf-dialog[open]){overflow:hidden}
 .shelf-detail{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:8%}
 @media(max-width:940px){
   .shelf{width:min(90%,760px)}
-  .shelf-layout{display:block;margin-top:18px}
-  .shelf-years{top:0;width:100%;margin:0 0 18px;padding:3px 5px;flex-direction:row;
-    background:#f8f2e4 var(--paper-grain) center/730px;border:0;border-block:1px dashed #c9a777;box-shadow:0 4px 6px #63402115}
-  .shelf-years a{min-width:60px;flex:1 0 auto;font-size:22px}
-  .shelf-years a:before{inset:7px 0;clip-path:polygon(2% 3%,100% 0,97% 96%,0 100%)}
-  .shelf-wall section{scroll-margin-top:68px}
   .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:560px){
@@ -67,5 +48,4 @@ html:has(.shelf-dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
   .shelf-cover{transition:transform .22s}
   .shelf-open:is(:hover,:focus-visible) .shelf-cover{transform:translateY(-5px) rotate(-1deg)}
-  html:has(.shelf){scroll-behavior:smooth}
 }

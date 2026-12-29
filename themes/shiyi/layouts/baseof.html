@@ -11,7 +11,9 @@
   {{ with resources.Get "shiyi.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   {{ with resources.Get "shiyi.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
   {{ if eq .Layout "shelf" }}
+    {{ with resources.Get "date-nav.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
     {{ with resources.Get "shelf.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+    {{ with resources.Get "date-nav.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
     {{ with resources.Get "shelf.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
   {{ end }}
 </head>
