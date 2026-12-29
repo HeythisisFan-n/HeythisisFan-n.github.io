@@ -52,7 +52,9 @@
       <div class="prints" data-mount="{{ index $mounts (mod $group (len $mounts)) }}">
         {{- range . -}}
           {{- $photoNumber = add $photoNumber 1 -}}
-          <a href="{{ .RelPermalink }}" aria-label="查看原图 · {{ partial "entry-title.html" $ }} · {{ $photoNumber }}" style="--ratio:{{ div (float .Width) .Height }}"{{ if gt .Height (mul .Width 2) }} class="long-print"{{ end }}><img loading="lazy" decoding="async" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""></a>
+          <a href="{{ .RelPermalink }}" aria-label="查看原图 · {{ partial "entry-title.html" $ }} · {{ $photoNumber }}" style="--ratio:{{ div (float .Width) .Height }}"{{ if gt .Height (mul .Width 2) }} class="long-print"{{ end }}>
+            {{- partial "photo.html" (dict "image" . "alt" "" "sizes" "(max-width: 760px) 82vw, 740px") -}}
+          </a>
         {{- end -}}
       </div>
       {{- $group = add $group 1 -}}

@@ -1,0 +1,7 @@
+{{- $web := site.Home.OutputFormats.Get "HTML" -}}
+<figure class="post-video"><video controls playsinline preload="{{ if and $web .poster }}none{{ else }}metadata{{ end }}"
+    {{- if $web }} loading="lazy"{{ with .poster }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}
+    {{- with .poster }} poster="{{ .RelPermalink }}"{{ end }}>
+    <source src="{{ .video.RelPermalink }}" type="video/mp4">
+  </video>
+</figure>

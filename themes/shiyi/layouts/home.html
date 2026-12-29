@@ -30,7 +30,7 @@
         {{ $page := site.GetPage (printf "/posts/%s" .post) }}
         {{ $image := $page.Resources.GetMatch .file }}
         <a class="slide" href="{{ $page.RelPermalink }}" {{ if $i }}hidden{{ end }}>
-          <img src="{{ $image.RelPermalink }}" alt="{{ .caption }}" {{ if $i }}loading="lazy"{{ end }}>
+          {{ partial "photo.html" (dict "image" $image "alt" .caption "eager" (eq $i 0) "sizes" "(max-width: 760px) 86vw, 770px") }}
           <span>{{ .caption }}<span class="slide-source"> · {{ partial "entry-title.html" $page }}</span></span>
         </a>
       {{ end }}

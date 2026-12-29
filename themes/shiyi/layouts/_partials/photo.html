@@ -1,0 +1,10 @@
+{{- $image := .image -}}
+<img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .alt }}" decoding="async"
+  {{- if not .eager }} loading="lazy"{{ end }}
+  {{- if and (gt $image.Width 640) (ne $image.MediaType.SubType "gif") }}
+    {{- $small := $image.Resize "640x webp q82" -}}
+    {{- $large := $image -}}
+    {{- if gt $image.Width 1440 }}{{ $large = $image.Resize "1440x webp q82" }}{{ end }}
+    srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+    sizes="{{ if not .eager }}auto, {{ end }}{{ .sizes }}"
+  {{- end }}>

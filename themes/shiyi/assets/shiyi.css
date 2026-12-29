@@ -1,5 +1,5 @@
-@font-face{font-family:Brush;src:url(../fonts/brush.ttf);font-display:swap}
-@font-face{font-family:Pen;src:url(../fonts/caveat.ttf);font-display:swap}
+@font-face{font-family:Brush;src:url(../fonts/brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pen;src:url(../fonts/caveat.woff2) format("woff2");font-display:swap}
 :root{--ink:#573920;--rust:#a44522;--honey:#c88139;--paper:#fffdf6;--shadow:0 3px 5px #62371424,0 1px 2px #5d351720;
   --text-font:Georgia,"KaiTi","STKaiti","Songti SC",serif}
 *{box-sizing:border-box}
@@ -163,9 +163,10 @@ footer{margin-top:auto;font:17px Pen;text-align:center;color:#906849;padding:36p
 .prints[data-mount=washi] a:after{right:-10px;bottom:6px}
 .prints[data-mount=linen] a{padding:clamp(8px,1.2vw,13px);background:#ecd7bb;border-radius:5px}
 .prints[data-mount=linen] a:before{content:"";inset:3px;border:1px dashed #ac734f;border-radius:4px}
-.prints img{display:block;max-height: min(65vh,580px);width:auto;object-fit:contain;margin:auto}
+.prints img{display:block;margin:auto}
+.prints a:not(.long-print) img{max-width:min(100%,var(--ratio) * min(65vh,580px))}
 .prints a.long-print{flex:none;min-width:0;width:min(100%,340px);margin-inline:max(0px,50% - 170px)}
-.prints .long-print img{max-height:none;width:100%}
+.prints .long-print img{width:100%}
 .viewer{padding:8px;border:0;box-shadow:var(--shadow);cursor:zoom-out}
 .viewer::backdrop{background:#2d1e15cb}
 .viewer img{display:block;max-width:88vw;max-height:calc(90dvh - 64px);margin:auto}

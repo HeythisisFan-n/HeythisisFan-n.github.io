@@ -36,6 +36,19 @@ test('手账正文保留照片、移除模板装饰，关于页复用自我介�
   const mounts = new Set()
   const used = new Set()
   const archive = page('posts')
+  for (const font of ['brush','caveat'])
+    assert.equal(readFileSync(join(out,`fonts/${font}.woff2`)).toString('ascii',0,4),'wOF2')
+  function checkPhoto(img) {
+    const src = img.getAttribute('src')
+    assert.ok(existsSync(join(out,src)))
+    if (Number(img.getAttribute('width')) > 640 && !src.endsWith('.gif')) {
+      const small = img.getAttribute('srcset').split(',')[0]
+      assert.match(small,/\.webp 640w$/)
+      assert.ok(existsSync(join(out,small.split(' ')[0])))
+    }
+    return src
+  }
+  for (const img of Array.from(page('').querySelectorAll('.slide img'))) checkPhoto(img)
   const counts = new Map()
   const entries = new Set()
   const photosByContent = new Map()
@@ -59,7 +72,10 @@ test('手账正文保留照片、移除模板装饰，关于页复用自我介�
       if (row.querySelector('small').textContent === '影像') {
         const video = post.querySelector('video')
         assert.ok(existsSync(join(out, video.querySelector('source').getAttribute('src'))))
-        if (video.hasAttribute('poster')) assert.ok(existsSync(join(out, video.getAttribute('poster'))))
+        if (video.hasAttribute('poster')) {
+          assert.equal(video.getAttribute('preload'),'none')
+          assert.ok(existsSync(join(out, video.getAttribute('poster'))))
+        }
       }
     }
   }
@@ -94,7 +110,11 @@ test('手账正文保留照片、移除模板装饰，关于页复用自我介�
     const prose = page(path).querySelector('.prose')
     assert.ok(prose.textContent.trim(), id)
     assert.doesNotMatch(prose.textContent, /新建文本，单击|固定布局|点击右下角|欢迎关注|长按二维码|持续更新|NO\.0[123]|\bEND\b/)
-    const images = Array.from(prose.querySelectorAll('.prints img'), img => img.getAttribute('src'))
+    const images = Array.from(prose.querySelectorAll('.prints img'), img => {
+      const src = checkPhoto(img)
+      assert.equal(img.parentNode.getAttribute('href'),src)
+      return src
+    })
     assert.deepEqual(images, Array.from(expected, name => `/${path}${name}`), id)
     for (const src of images) {
       const bytes = readFileSync(join(out,src)).toString('base64')
