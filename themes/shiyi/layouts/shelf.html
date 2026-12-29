@@ -1,6 +1,8 @@
 {{ define "main" }}
 {{ $category := .Params.category }}
-{{ $entries := slice }}
+{{ $dated := slice }}
+{{ $ongoing := slice }}
+{{ $todo := slice }}
 {{ range index site.Data.shelf $category }}
   {{ $day := .date }}
   {{ if .post }}
@@ -8,24 +10,30 @@
       {{ if not $day }}{{ $day = .Date.Format "2006-01-02" }}{{ end }}
     {{ else }}{{ errorf "收藏引用的日记不存在：%s" .post }}{{ end }}
   {{ end }}
+  {{ if .todo }}{{ $todo = $todo | append . }}{{ continue }}{{ end }}
+  {{ if .ongoing }}{{ $ongoing = $ongoing | append . }}{{ continue }}{{ end }}
   {{ if not $day }}{{ errorf "收藏缺少日期：%s" .title }}{{ end }}
   {{ $day = (time.AsTime $day).Format "2006-01-02" }}
-  {{ $entries = $entries | append (merge . (dict "day" $day)) }}
+  {{ $dated = $dated | append (merge . (dict "day" $day)) }}
 {{ end }}
-{{ $groups := partial "date-groups.html" $entries }}
+{{ $groups := slice }}
+{{ with $todo }}{{ $groups = $groups | append (dict "id" "todo" "title" "To Do" "items" .) }}{{ end }}
+{{ with $ongoing }}{{ $groups = $groups | append (dict "id" "ongoing" "title" "一直在玩" "items" .) }}{{ end }}
+{{ $groups = $groups | append (partial "date-groups.html" $dated) }}
+{{ $sparse := true }}
+{{ range $groups }}{{ if gt (len .items) 3 }}{{ $sparse = false }}{{ end }}{{ end }}
 <h1 class="index-title">我的收藏夹 <span>Shelf</span></h1>
 <nav class="shelf-tabs" aria-label="收藏类型">
-  {{ range slice (slice "film" "影视" "shelf/") (slice "book" "图书" "shelf/books/") (slice "music" "音乐" "shelf/music/") }}
+  {{ range slice (slice "film" "影视" "shelf/") (slice "book" "图书" "shelf/books/") (slice "music" "音乐" "shelf/music/") (slice "game" "游戏" "shelf/games/") }}
     <a href="{{ index . 2 | relURL }}"{{ if eq $category (index . 0) }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
   {{ end }}
 </nav>
 {{ $paper := resources.Get "paper.webp" | fingerprint }}
-<div class="date-layout {{ $category }}{{ if le (len $entries) 3 }} sparse{{ end }}" style="--paper-grain:url('{{ $paper.RelPermalink }}')">
+<div class="date-layout {{ $category }}{{ if $sparse }} sparse{{ end }}" style="--paper-grain:url('{{ $paper.RelPermalink }}')">
   {{ partial "date-nav.html" $groups }}
   <div class="date-wall">
     {{ range $groups }}
       {{ $year := .id }}
-      {{ $todo := eq $year "todo" }}
       <section id="y-{{ $year }}">
         <h2>{{ .title }}</h2>
         <div class="shelf-grid">
@@ -40,10 +48,10 @@
                   {{ else }}{{ errorf "收藏封面不存在：%s" .title }}{{ end }}
                 </span>
                 <span class="shelf-name">{{ .title }}</span>
-                {{ if not $todo }}<time datetime="{{ .day }}">{{ replace .day "-" "." }}</time>{{ end }}
+                {{ with .day }}<time datetime="{{ . }}">{{ replace . "-" "." }}</time>{{ end }}
               </a>
               <div id="{{ $id }}" class="shelf-note">
-                {{ if or .kind (not $todo) }}<small>{{ with .kind }}{{ . }}{{ if not $todo }} · {{ end }}{{ end }}{{ if not $todo }}<time datetime="{{ .day }}" title="{{ if .date }}记录日期{{ else }}日记日期{{ end }}">{{ replace .day "-" "." }}</time>{{ end }}</small>{{ end }}
+                {{ if or .kind .day }}<small>{{ .kind }}{{ if and .kind .day }} · {{ end }}{{ if .day }}<time datetime="{{ .day }}" title="{{ if .date }}记录日期{{ else }}日记日期{{ end }}">{{ replace .day "-" "." }}</time>{{ end }}</small>{{ end }}
                 <h3>{{ .title }}</h3>
                 {{ with .note }}<p>{{ . }}</p>{{ end }}
                 {{ with .post }}{{ with site.GetPage (printf "/posts/%s" .) }}

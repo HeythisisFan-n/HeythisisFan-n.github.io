@@ -7,6 +7,8 @@
   clip-path:polygon(2% 0,100% 4%,97% 100%,0 95%)}
 .shelf .date-layout{margin-bottom:36px}
 .date-layout.sparse{max-width:700px}
+.game #y-ongoing h2{font:24px/1.6 var(--text-font);-webkit-text-stroke:.3px}
+.game .date-year[href="#y-ongoing"]{font-family:var(--text-font);font-size:16px;-webkit-text-stroke:.3px}
 .shelf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 4%}
 .sparse .shelf-grid{display:flex;justify-content:center;flex-wrap:wrap}
 .sparse .shelf-item{width:min(30%,clamp(162px,24svh,210px))}
@@ -35,6 +37,10 @@ html:has(.shelf-dialog[open]){overflow:hidden}
 @media(max-width:940px){
   .shelf{width:min(90%,760px)}
   .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:940px) and (scripting:none){
+  .game .date-nav{grid-template-columns:repeat(2,1fr)}
+  .game .date-year{grid-area:1/auto}
 }
 @media(max-width:560px){
   .shelf-tabs{font-size:18px}

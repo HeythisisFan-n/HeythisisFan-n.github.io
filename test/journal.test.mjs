@@ -147,16 +147,18 @@ test('手账正文保留照片、移除模板装饰，关于页复用自我介�
 function checkDateNav(doc) {
   const sections = Array.from(doc.querySelectorAll('.date-wall > section'))
   const years = sections.map(s => s.id)
-  assert.deepEqual(years,[...new Set(years)].sort().reverse())
+  const pinned = ['y-todo','y-ongoing'].filter(id=>years.includes(id))
+  const dated = years.filter(id=>/^y-\d{4}$/.test(id))
+  assert.deepEqual(years,[...pinned,...new Set(dated.sort().reverse())])
   assert.deepEqual(Array.from(doc.querySelectorAll('.date-year'),a=>a.getAttribute('href')),years.map(y=>'#'+y))
   const first = new Map()
   for (const section of sections) {
+    if (pinned.includes(section.id)) {
+      assert.equal(section.querySelector('time'),null)
+      continue
+    }
     for (const item of Array.from(section.querySelectorAll('.shelf-item,.scrap'))) {
-      const date = item.querySelector('time')?.getAttribute('datetime')
-      if (section.id === 'y-todo') {
-        assert.equal(date,undefined)
-        continue
-      }
+      const date = item.querySelector('time').getAttribute('datetime')
       assert.equal(section.id,'y-'+date.slice(0,4))
       const month = 'm-'+date.slice(0,7)
       if (!first.has(month)) first.set(month,item)
@@ -217,7 +219,7 @@ target = "content/moments"`)
   assert.ok(posts.length && posts.every(p=>p.path.startsWith('posts/')))
 })
 
-test('收藏夹按类、按年月展示，只有关闭按钮，封面和日记链接可访问', t => {
+test('收藏夹按分类、状态和年月展示，只有关闭按钮，封面和日记链接可访问', t => {
   const out = mkdtempSync(join(tmpdir(), 'shiyi-shelf-'))
   t.after(() => rmSync(out, {recursive:true, force:true}))
   execFileSync('hugo', ['--minify', '--panicOnWarning', '-d', out])
@@ -226,10 +228,12 @@ test('收藏夹按类、按年月展示，只有关闭按钮，封面和日记�
   const shortcut = home.querySelector('.shortcuts a[href="/shelf/"]')
   assert.equal(shortcut.textContent.trim(),'收藏夹')
   assert.ok(home.querySelector(shortcut.querySelector('use').getAttribute('href')))
-  for (const [category,path] of Object.entries({film:'shelf',book:'shelf/books',music:'shelf/music'})) {
+  const paths = {film:'shelf',book:'shelf/books',music:'shelf/music',game:'shelf/games'}
+  for (const [category,path] of Object.entries(paths)) {
     const doc = domino.createDocument(readFileSync(join(out,path,'index.html'),'utf8'))
     const all = selector => Array.from(doc.querySelectorAll(selector))
-    assert.deepEqual(all('.shelf-tabs a').map(a => a.textContent), ['影视','图书','音乐'])
+    assert.deepEqual(all('.shelf-tabs a').map(a => a.textContent), ['影视','图书','音乐','游戏'])
+    assert.deepEqual(all('.shelf-tabs a').map(a=>a.getAttribute('href')),Object.values(paths).map(p=>`/${p}/`))
     assert.equal(doc.querySelector('.shelf-tabs [aria-current]').getAttribute('href'),`/${path}/`)
     assert.equal(all('.shelf button').length,1)
     assert.equal(doc.querySelector('.shelf-dialog button').getAttribute('aria-label'),'关闭')
@@ -245,7 +249,7 @@ test('收藏夹按类、按年月展示，只有关闭按钮，封面和日记�
       const key = JSON.stringify([record.title, record.source, record.date ?? record.post, !!record.todo])
       assert.ok(!seen.has(key), `重复收藏：${key}`)
       seen.add(key)
-      if (!record.date || record.todo) continue
+      if (!record.date || record.todo || record.ongoing) continue
       assert.match(record.date, /^\d{4}-\d{2}-\d{2}$/)
       if (!byDay.has(record.date)) byDay.set(record.date, [])
       byDay.get(record.date).push(record.cover)
@@ -257,20 +261,23 @@ test('收藏夹按类、按年月展示，只有关闭按钮，封面和日记�
       assert.deepEqual(rendered,covers,`同日收藏顺序：${day}`)
     }
     assert.equal(all('.shelf-open').length,records.length)
-    assert.equal(all('#y-todo .shelf-open').length,records.filter(e=>e.todo).length)
-    assert.equal(all('#y-todo time').length,0)
+    for (const [group,label] of [['todo','To Do'],['ongoing','一直在玩']]) {
+      const titles = records.filter(r=>r[group]).map(r=>r.title)
+      assert.deepEqual(all(`#y-${group} .shelf-name`).map(e=>e.textContent),titles)
+      assert.deepEqual(all(`#y-${group} h2`).map(e=>e.textContent),titles.length ? [label] : [])
+    }
     for (const link of all('.shelf-open')) {
       assert.ok(doc.getElementById(link.getAttribute('href').slice(1)))
       assert.ok(existsSync(join(out,link.querySelector('img').getAttribute('src'))))
     }
     for (const link of all('.shelf-note a')) assert.ok(existsSync(join(out,link.getAttribute('href'),'index.html')))
   }
-  // Exercise To Do even when the published shelves have no pending entries.
   const config = join(out,'fixture.toml')
   const dataDir = mkdtempSync(join(out,'data-'))
   writeFileSync(config,`dataDir = ${JSON.stringify(dataDir.replaceAll('\\','/'))}`)
   data.film = [
     {title:'Earlier',date:'2021-01-01',cover:'covers/shawshank.webp'},
+    {title:'Undated',cover:'covers/shawshank.webp',todo:true},
     {title:'Planned',date:'2020-01-01',cover:'covers/shawshank.webp',todo:true},
     {title:'Later',date:'2022-01-01',cover:'covers/shawshank.webp'},
   ]
@@ -279,4 +286,5 @@ test('收藏夹按类、按年月展示，只有关闭按钮，封面和日记�
   const doc = domino.createDocument(readFileSync(join(out,'fixture/shelf/index.html'),'utf8'))
   checkDateNav(doc)
   assert.deepEqual(Array.from(doc.querySelectorAll('.date-year'),a=>a.textContent),['To Do','2022','2021'])
+  assert.deepEqual(Array.from(doc.querySelectorAll('#y-todo .shelf-name'),e=>e.textContent),['Undated','Planned'])
 })

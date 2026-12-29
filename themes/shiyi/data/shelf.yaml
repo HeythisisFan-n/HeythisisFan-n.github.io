@@ -1,6 +1,42 @@
 # post 引用日记，默认使用日记日期；独立条目填写 date: "YYYY-MM-DD"。
-# 待办另加 todo: true。cover 为主题 assets/ 下的真实封面，source 记录出处。
+# 待办用 todo: true，一直在玩的游戏用 ongoing: true，均无需日期，按清单顺序展示。
+# cover 为主题 assets/ 下的真实封面，source 记录出处。
 film:
+  - title: 流浪地球3
+    kind: 电影
+    todo: true
+    cover: covers/film/tmdb-1231322.webp
+    source: https://www.themoviedb.org/movie/1231322
+  - title: Legal High 1
+    kind: 日剧
+    todo: true
+    cover: covers/film/tmdb-46234-s1.webp
+    source: https://www.themoviedb.org/tv/46234-legal-high/season/1
+    note: 胜者即是正义（2012）
+  - title: Legal High 2
+    kind: 日剧
+    todo: true
+    cover: covers/film/tmdb-46234-s2.webp
+    source: https://www.themoviedb.org/tv/46234-legal-high/season/2
+    note: 胜者即是正义2（2013）
+  - title: 非自然死亡
+    kind: 日剧
+    todo: true
+    cover: covers/film/tmdb-75701.webp
+    source: https://www.themoviedb.org/tv/75701
+    note: Unnatural (2018)
+  - title: 致命ID
+    kind: 电影
+    date: "2026-12-20"
+    cover: covers/film/tmdb-2832.webp
+    source: https://www.themoviedb.org/movie/2832
+    note: Identity (2003)
+  - title: 痴迷
+    kind: 电影
+    date: "2026-11-20"
+    cover: covers/film/tmdb-1339713.webp
+    source: https://www.themoviedb.org/movie/1339713
+    note: Obsession (2026)
   - title: 机器人之梦
     kind: 电影
     date: "2025-05-19"
@@ -527,6 +563,11 @@ film:
     post: wx-fc7cb74bf0a712cbd305
     note: 是近期最喜欢的电影了叭！（好像最近也没看电影hhh，嘘！）
 book:
+  - title: 活着
+    todo: true
+    cover: covers/huozhe.webp
+    source: https://openlibrary.org/books/OL33426721M
+    note: 余华
   - title: 茵梦湖
     cover: covers/immensee.webp
     source: https://book.douban.com/subject/27116980/
@@ -552,3 +593,24 @@ music:
     cover: covers/howl.webp
     source: https://joehisaishi.com/discography/992
     post: wx-6cfe75e9f66f6bc3112a
+game:
+  - title: 双人成行
+    todo: true
+    cover: covers/game/steam-1426210.webp
+    source: https://store.steampowered.com/app/1426210/
+    note: It Takes Two
+  - title: 双影奇境
+    todo: true
+    cover: covers/game/steam-2001120.webp
+    source: https://store.steampowered.com/app/2001120/
+    note: Split Fiction
+  - title: 双人成行2
+    todo: true
+    cover: covers/game/steam-4377440.webp
+    source: https://store.steampowered.com/app/4377440/
+    note: It Takes Another Two
+  - title: 光遇
+    ongoing: true
+    cover: covers/game/steam-2325290.webp
+    source: https://store.steampowered.com/app/2325290/
+    note: "Sky: Children of the Light"

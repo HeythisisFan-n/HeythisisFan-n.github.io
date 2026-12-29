@@ -1,20 +1,19 @@
 {{ $years := slice }}
-{{ if where . "todo" true }}{{ $years = slice "todo" }}{{ end }}
 {{ $byYear := newScratch }}
 {{ $previous := "" }}
 {{ range sort . "day" "desc" }}
   {{ $month := time.Format "2006-01" .day }}
-  {{ $year := cond (default false .todo) "todo" (substr $month 0 4) }}
+  {{ $year := substr $month 0 4 }}
   {{ $item := . }}
-  {{ if and (not .todo) (ne $previous $month) }}
+  {{ if ne $previous $month }}
     {{ $item = merge . (dict "monthStart" $month) }}
     {{ $previous = $month }}
+    {{ $years = $years | append $year }}
   {{ end }}
-  {{ $years = $years | append $year }}
   {{ $byYear.Add $year (slice $item) }}
 {{ end }}
 {{ $groups := slice }}
 {{ range uniq $years }}
-  {{ $groups = $groups | append (dict "id" . "title" (cond (eq . "todo") "To Do" .) "items" ($byYear.Get .)) }}
+  {{ $groups = $groups | append (dict "id" . "title" . "items" ($byYear.Get .)) }}
 {{ end }}
 {{ return $groups }}

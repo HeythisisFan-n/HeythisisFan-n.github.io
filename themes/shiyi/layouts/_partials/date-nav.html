@@ -1,8 +1,8 @@
 {{ if . }}
-<nav class="date-nav" aria-label="按年月浏览" style="--years:{{ len . }}">
+<nav class="date-nav" aria-label="{{ if eq page.Params.category "game" }}按游戏分组浏览{{ else }}按年月浏览{{ end }}" style="--years:{{ len . }}">
   {{ range . }}
     <a class="date-year" href="#y-{{ .id }}">{{ .title }}</a>
-    {{ if ne .id "todo" }}
+    {{ if (index .items 0).monthStart }}
       <div class="date-months" role="group" aria-label="{{ .id }} 年">
         {{ $year := .id }}
         {{ range .items }}{{ with .monthStart }}
