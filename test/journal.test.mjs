@@ -216,7 +216,7 @@ target = "content/moments"`)
   assert.doesNotMatch(readFileSync(join(out,'index.xml'),'utf8'),/\/moments\//)
   execFileSync('hugo',['--config',`hugo.toml,${config},wechat.toml`,'--panicOnWarning','-d',out])
   const posts = JSON.parse(readFileSync(join(out,'index.json'),'utf8'))
-  assert.ok(posts.length && posts.every(p=>p.path.startsWith('posts/')))
+  assert.ok(posts.length && posts.every(p=>p.path.replaceAll('\\','/').startsWith('posts/')))
 })
 
 test('收藏夹按分类、状态和年月展示，只有关闭按钮，封面和日记链接可访问', t => {
