@@ -22,7 +22,7 @@
 {{ $groups = $groups | append (partial "date-groups.html" $dated) }}
 {{ $sparse := true }}
 {{ range $groups }}{{ if gt (len .items) 3 }}{{ $sparse = false }}{{ end }}{{ end }}
-<h1 class="index-title">我的收藏夹 <span>Shelf</span></h1>
+<h1 class="index-title">欢喜 <span>Shelf</span></h1>
 <nav class="shelf-tabs" aria-label="收藏类型">
   {{ range slice (slice "film" "影视" "shelf/") (slice "book" "图书" "shelf/books/") (slice "music" "音乐" "shelf/music/") (slice "game" "游戏" "shelf/games/") }}
     <a href="{{ index . 2 | relURL }}"{{ if eq $category (index . 0) }} aria-current="page"{{ end }}>{{ index . 1 }}</a>

@@ -226,7 +226,7 @@ test('收藏夹按分类、状态和年月展示，只有关闭按钮，封面�
   const data = YAML.parse(readFileSync('themes/shiyi/data/shelf.yaml', 'utf8'))
   const home = domino.createDocument(readFileSync(join(out,'index.html'),'utf8'))
   const shortcut = home.querySelector('.shortcuts a[href="/shelf/"]')
-  assert.equal(shortcut.textContent.trim(),'收藏夹')
+  assert.equal(shortcut.textContent.trim(),'欢喜')
   assert.ok(home.querySelector(shortcut.querySelector('use').getAttribute('href')))
   const paths = {film:'shelf',book:'shelf/books',music:'shelf/music',game:'shelf/games'}
   for (const [category,path] of Object.entries(paths)) {

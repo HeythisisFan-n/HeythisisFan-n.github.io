@@ -45,7 +45,7 @@
 </div>
 <nav class="shortcuts" aria-label="手帐入口">
   {{ $urls := slice }}{{ range $posts }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
-  {{ range slice (slice "mirror" "about/" "关于我") (slice "book" "posts/" "日记本") (slice "camera" "moments/" "片刻") (slice "collection" "shelf/" "收藏夹") (slice "dice" "posts/" "随机一篇") (slice "mail" "index.xml" "订阅 RSS") }}
+  {{ range slice (slice "mirror" "about/" "关于我") (slice "book" "posts/" "朝夕") (slice "camera" "moments/" "片刻") (slice "collection" "shelf/" "欢喜") (slice "dice" "posts/" "随机一篇") (slice "mail" "index.xml" "订阅 RSS") }}
   <a href="{{ index . 1 | relURL }}" {{ if eq (index . 0) "dice" }}data-random="{{ $urls | jsonify }}"{{ end }}>
     <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#{{ index . 0 }}"/></svg>
     {{ index . 2 }}

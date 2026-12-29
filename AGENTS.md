@@ -125,7 +125,7 @@ hugo new content moments/after-rain/index.md
 
 ## 收藏夹导入与排版
 
-首页手绘「收藏夹」和顶部 Shelf 均指向 `/shelf/`。影视、图书、音乐、游戏分别对应 `themes/shiyi/data/shelf.yaml` 中的 `film`、`book`、`music`、`game`，游戏页为 `/shelf/games/`，无综合页。只维护静态数据和本地封面，不为清单新建日记，不进入首页更新、RSS 或微信同步。修改清单后重新构建部署才会对访客生效。
+首页手绘「欢喜」和顶部 Shelf 均指向 `/shelf/`。影视、图书、音乐、游戏分别对应 `themes/shiyi/data/shelf.yaml` 中的 `film`、`book`、`music`、`game`，游戏页为 `/shelf/games/`，无综合页。只维护静态数据和本地封面，不为清单新建日记，不进入首页更新、RSS 或微信同步。修改清单后重新构建部署才会对访客生效。
 
 1. **转录**：先按年份、月日整理截图或文字。无日期的续行沿用上一日期，跨年重新确定年份。`date` 是观看、阅读或收听日期，使用带引号的 `YYYY-MM-DD`；片名旁的年份是发行信息。保留原清单同日顺序、续集编号和版本说明。不要把彩色字、分隔语或空白日期推断为状态、评分或作品。看不清或有多个版本时列出待确认项。
 2. **核对与合并**：根据片名、外文名、发行年份、地区和演职员核对作品页与实际海报。按作品版本和记录日期查重，不覆盖已有日记链接、短评或不同日期的重看记录。同日按原顺序相邻写入。引用公开日记时用 `post` 填目录名，可省略 `date` 沿用日记日期。`note` 可放原清单的外文名、年份、作者或本人短评，不编造感想。待办用 `todo: true`，游戏「一直在玩」用 `ongoing: true`，两者互斥，均无需日期，组内沿用清单顺序。转为历史记录时去掉状态并填写实际日期。
@@ -153,7 +153,7 @@ hugo new content moments/after-rain/index.md
 - 贴画随相关段落滚走。短文通常一张，长文只在转折处点缀，照片密集处留白，避免跨篇重复和叠加底图。宽屏让大幅贴画自然散落，变化大小、角度和间距；窄屏只留页角。首页轮播的花与箭头须留出间距，检查手机、平板及宽屏。照片装裱按组轮换，同组统一，至少保留五种样式。
 - 本地打开 `themes/shiyi/assets/paint/index.html` 搜索并复制素材名。新稿可设置 `stickers: [study/novel, flora/lotus]`，第二张可省略；历史稿在 `journal.yaml` 的 `stickers` 中配置首尾，`passages` 用唯一段首匹配中间贴画。`margin.html` 仅发布引用的素材。图鉴至少保留 200 张独立作品，优先选有手绘纹理和柔和边缘的插画，避免生硬矢量感。新增素材使用 480×480 透明 WebP，同步更新 `paint/library.js` 和测试。
 - `themes/shiyi/data/journal.yaml` 记录已审核历史稿的展示标题与装饰图文件名前缀；`_partials/journal.html` 只为清单内文章整理段落、引用和照片。新增或重新拉取素材后逐篇核对，不自动过滤未审核文章。保留原稿、图片和微信导出逻辑，避免仅因博客排版触发回传。
-- Journal 按年倒序，每页最多 6 篇，同年均分，宽屏双页、手机单页。根据窗口宽高调整书本比例，使用带纤维颗粒的哑光纸纹 `assets/paper.webp` 和半透明彩色年份贴，避免镜面高光。保留装订和书脊层次；翻页时纸背与阴影随折痕移动，支持拖动、松手回落和减少动效。年份标签、页码跳转、文章返回定位共用 `list.html` 的静态页，关闭脚本仍须可读全部文章。检查跨年翻页、浏览器后退、键盘和窄屏。历史稿的 `edits` 可按篇调整分类、忽略模板文字、合并标题和在指定句首分段；照片说明和章节定位须随正文核对。
+- 「朝夕」（Journal）按年倒序，每页最多 6 篇，同年均分，宽屏双页、手机单页。根据窗口宽高调整书本比例，使用带纤维颗粒的哑光纸纹 `assets/paper.webp` 和半透明彩色年份贴，避免镜面高光。保留装订和书脊层次；翻页时纸背与阴影随折痕移动，支持拖动、松手回落和减少动效。年份标签、页码跳转、文章返回定位共用 `list.html` 的静态页，关闭脚本仍须可读全部文章。检查跨年翻页、浏览器后退、键盘和窄屏。历史稿的 `edits` 可按篇调整分类、忽略模板文字、合并标题和在指定句首分段；照片说明和章节定位须随正文核对。
 - 书页和跳页目录共用的纸纹由 [ambientCG Paper001](https://ambientcg.com/a/Paper001)（[CC0 1.0](https://docs.ambientcg.com/license/)）的颜色与法线贴图调色、合成和裁切而成。修改目录时检查当前页标记、方向键、Home / End、Esc 关闭和焦点返回。
 - 本地与 Pages 共用 `hugo.toml`。`themes/shiyi/data/scrapbook.toml` 配置标题、便笺和照片。`post` 为 `content/posts/` 下的目录名，`file` 为配图文件名，`caption` 为照片标题。首项是首页首图，引用的文章必须公开。
 - `themes/shiyi/layouts/baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分管首页、列表、正文。`_partials/stickers.html` 存放 SVG 插画，主题内 `assets/shiyi.css` 和 `assets/shiyi.js` 控制样式和交互。`themes/shiyi/content/photos/index.md` 提供相册页。Caveat 和 Caveat Brush 使用本地完整 WOFF2，保留两份 SIL OFL 许可。
