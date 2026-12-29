@@ -11,9 +11,3 @@ summaryLength = 96
 tag = 'tags'
 [params]
 description = '收集生活里的照片、日记和小小的心事。'
-
-# HTML 由主题提供，保留共享图标、短代码和微信导出模板。
-[[module.mounts]]
-source = "layouts"
-target = "layouts"
-includeFiles = ["home.json", "shortcodes/**", "_partials/icons.html"]

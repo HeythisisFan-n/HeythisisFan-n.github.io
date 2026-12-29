@@ -138,6 +138,6 @@ npm run release
 - 书页和跳页目录共用的纸纹由 [ambientCG Paper001](https://ambientcg.com/a/Paper001)（[CC0 1.0](https://docs.ambientcg.com/license/)）的颜色与法线贴图调色、合成和裁切而成。修改目录时检查当前页标记、方向键、Home / End、Esc 关闭和焦点返回。
 - 本地与 Pages 共用 `hugo.toml`。`themes/shiyi/data/scrapbook.toml` 配置标题、便笺和照片。`post` 为 `content/posts/` 下的目录名，`file` 为配图文件名，`caption` 为照片标题。首项是首页首图，引用的文章必须公开。
 - `themes/shiyi/layouts/baseof.html` 管外壳，`home.html`、`list.html`、`single.html` 分管首页、列表、正文。`_partials/stickers.html` 存放 SVG 插画，主题内 `assets/shiyi.css` 和 `assets/shiyi.js` 控制样式和交互。`themes/shiyi/content/photos/index.md` 提供相册页。Caveat 和 Caveat Brush 从本地加载，附 SIL OFL 许可。
-- 根目录 `layouts/` 仅挂载共享图标、微信导出模板 `home.json` 和短代码。在 `layouts/shortcodes/` 添加 HTML 组件，例如 `{{< note >}}提示文字{{< /note >}}`。保持全局原始 HTML 执行关闭。
+- 根目录 `layouts/` 仅保留共享图标、微信导出模板 `home.json` 和短代码。在 `layouts/shortcodes/` 添加 HTML 组件，例如 `{{< note >}}提示文字{{< /note >}}`。保持全局原始 HTML 执行关闭。
 - 头像方形原图存放在 `.local/avatar.jpg`，禁止上传。运行 `powershell -NoProfile -File scripts/icons.ps1` 生成去除原始元数据的 `static/icons/` 和 `static/favicon.ico`。`-CenterX`、`-CenterY` 控制裁切中心，默认 `0.46`、`0.4`。检查小尺寸裁切与 `layouts/_partials/icons.html` 引用。构建无需原图。
 - Pages 的 Source 选 **GitHub Actions**。`.github/workflows/pages.yml` 对 PR 仅构建，推送 `main` 后部署 `public/`。用 `gh run list --workflow pages.yml` 查看记录，`gh run view <ID> --log-failed` 排错。首次用 gh 推送工作流需 `workflow` 权限。
