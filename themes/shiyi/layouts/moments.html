@@ -27,7 +27,7 @@
 {{ if ne $category "全部" }}{{ $items = where $items "kind" $category }}{{ end }}
 {{ $groups := partial "date-groups.html" $items }}
 
-<h1 class="index-title">{{ with resources.Get "paint/keepsakes/airmail.webp" }}<img src="{{ .RelPermalink }}" width="480" height="480" alt="">{{ end }}片刻 <span>Moments</span></h1>
+<h1 class="index-title"><svg viewBox="-6 -6 112 112" aria-hidden="true"><use href="#airmail"/></svg>片刻 <span>Moments</span></h1>
 <nav class="moment-tabs" aria-label="片刻分类">
   {{ range slice (slice "全部" "moments/") (slice "短笺" "moments/notes/") (slice "照片" "photos/") (slice "影像" "moments/videos/") }}
     <a href="{{ index . 1 | relURL }}"{{ if eq $category (index . 0) }} aria-current="page"{{ end }}>{{ index . 0 }}</a>

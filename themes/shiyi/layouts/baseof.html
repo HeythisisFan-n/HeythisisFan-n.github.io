@@ -23,10 +23,10 @@
 {{ partial "stickers.html" . }}
 <header><nav aria-label="主导航">
   <a href="{{ site.Home.RelPermalink }}" aria-label="首页"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a><i>✦</i>
-  <a href="{{ "posts/" | relURL }}" aria-label="朝夕 · 全部日记"{{ if eq .Section "posts" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>Journal</a><i>✦</i>
-  <a href="{{ "shelf/" | relURL }}" aria-label="欢喜 · 书影音和游戏收藏"{{ if eq .Section "shelf" }} aria-current="{{ if .IsSection }}page{{ else }}location{{ end }}"{{ end }}>Shelf</a><i>✦</i>
-  <a href="{{ "moments/" | relURL }}" aria-label="片刻"{{ if eq .Layout "moments" }} aria-current="{{ if .Params.category }}location{{ else }}page{{ end }}"{{ end }}>Moments</a><i>✦</i>
   <a href="{{ "about/" | relURL }}" aria-label="关于我"{{ if .Params.source }} aria-current="page"{{ end }}>About</a><i>✦</i>
+  <a href="{{ "posts/" | relURL }}" aria-label="朝夕 · 全部日记"{{ if eq .Section "posts" }} aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>Journal</a><i>✦</i>
+  <a href="{{ "moments/" | relURL }}" aria-label="片刻"{{ if eq .Layout "moments" }} aria-current="{{ if .Params.category }}location{{ else }}page{{ end }}"{{ end }}>Moments</a><i>✦</i>
+  <a href="{{ "shelf/" | relURL }}" aria-label="欢喜 · 书影音和游戏收藏"{{ if eq .Section "shelf" }} aria-current="{{ if .IsSection }}page{{ else }}location{{ end }}"{{ end }}>Shelf</a><i>✦</i>
   <a href="{{ "index.xml" | relURL }}">RSS</a>
 </nav></header>
 <main class="{{ if .IsHome }}home{{ else if in (slice "shelf" "moments") .Layout }}{{ .Layout }}{{ else if .IsNode }}archive{{ else }}sheet{{ if .Params.source }} profile{{ else if and (lt .WordCount 180) (not (strings.Contains .RawContent "![")) (not (strings.Contains .RawContent "{{< video ")) }} brief{{ end }}{{ end }}">{{ block "main" . }}{{ end }}</main>
